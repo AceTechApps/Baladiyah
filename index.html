@@ -97,7 +97,7 @@
         <div>
           <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center gap-2">
             بلدية قارة
-            <span class="text-xs font-semibold bg-[#B56E45]/90 text-white px-2 py-0.5 rounded-full">تجريبي</span>
+
           </h1>
           <p class="text-xs text-[#E6C79C]">منصة الطلبات والتراخيص والشكاوى — القلمون الشمالي، ريف دمشق</p>
         </div>
@@ -122,7 +122,6 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7">
-    <div class="rounded-xl border border-[#E6C79C] bg-[#F0E8D9] p-3 mb-5 text-xs leading-6"><strong>منصة تعريفية وتجربة محلية:</strong> المعلومات العامة متاحة للجميع، والطلبات داخل الحسابات المخصصة. لا تُرسل البيانات إلى البلدية ولا تتشارك بين الأجهزة. <button type="button" onclick="switchTab('guide')" class="font-bold text-[#B56E45] underline">كيف أستخدم المنصة؟</button></div>
     <div id="globalMessage" class="hidden" role="status" aria-live="polite"></div>
 
 
@@ -131,18 +130,18 @@
   <header class="rounded-2xl border border-[#E6C79C]/40 bg-gradient-to-l from-[#2B3A32] to-[#3D5247] p-6 text-white shadow-md md:p-8">
     <div class="grid gap-6 lg:grid-cols-3 lg:items-center">
       <div class="lg:col-span-2">
-        <p class="mb-3 text-sm font-bold text-[#E6C79C]">بلدية قارة · بوابة تعريفية وتجربة محلية</p>
+        <p class="mb-3 text-sm font-bold text-[#E6C79C]">بلدية قارة · منصة الخدمات والمعلومات</p>
         <h2 class="text-2xl font-extrabold leading-relaxed md:text-3xl">تعرّف إلى الخدمات البلدية، وابدأ من الخدمة التي تحتاجها</h2>
-        <p class="mt-4 max-w-3xl leading-8 text-white/90">استعرض خدمات النظافة والشؤون السكنية والتراخيص والبلاغات الخدمية. يوضح دليل الاستخدام طريقة إنشاء حساب تجريبي وحفظ طلبك ومتابعة مراحله داخل هذا المتصفح.</p>
+        <p class="mt-4 max-w-3xl leading-8 text-white/90">استعرض خدمات النظافة والشؤون السكنية والتراخيص والبلاغات الخدمية. يوضح دليل الاستخدام طريقة إنشاء حساب مواطن وكتابة طلبك وحفظه ومتابعة مراحله في المنصة.</p>
         <div class="mt-6 flex flex-wrap gap-3" role="group" aria-label="بدء استكشاف المنصة">
           <button type="button" class="q-primary" onclick="switchTab('services')" aria-label="استعراض الخدمات البلدية المتاحة في المنصة">استعراض الخدمات</button>
           <button type="button" class="q-secondary" onclick="switchTab('guide')" aria-label="قراءة دليل استخدام منصة قارة">دليل الاستخدام</button>
         </div>
       </div>
-      <aside class="rounded-2xl border border-[#E6C79C]/40 bg-[#F7F4EE] p-5 text-[#2B3A32]" aria-label="حدود النسخة التجريبية">
+      <aside class="rounded-2xl border border-[#E6C79C]/40 bg-[#F7F4EE] p-5 text-[#2B3A32]" aria-label="خطوات البدء بالخدمات">
         <h3 class="text-lg font-extrabold">قبل أن تبدأ</h3>
-        <p class="mt-3 text-sm leading-7">هذه نسخة تجريبية، وليست قناة رسمية لتقديم المعاملات. تُحفظ الحسابات والطلبات في متصفحك فقط؛ لا تُرسل إلى البلدية ولا تتزامن بين الأجهزة.</p>
-        <button type="button" class="q-secondary mt-4" onclick="switchTab('about')" aria-label="التعرف إلى طبيعة المنصة وحدودها">عن المنصة</button>
+        <p class="mt-3 text-sm leading-7">اختر الخدمة المناسبة، وجهّز وصفًا واضحًا للموضوع والمكان. سجّل الدخول بحساب مواطن لفتح نموذج الطلب، ثم راجع بياناته قبل الحفظ.</p>
+        <button type="button" class="q-secondary mt-4" onclick="switchTab('about')" aria-label="التعرف إلى المنصة وطريقة استخدامها">عن المنصة</button>
       </aside>
     </div>
   </header>
@@ -156,14 +155,14 @@
     </article>
     <article class="rounded-2xl border border-[#E6C79C]/60 bg-white p-6 shadow-sm">
       <p class="mb-2 text-sm font-bold text-[#B56E45]">الأخبار والإعلانات</p>
-      <h3 class="text-lg font-extrabold">اطّلع على حالة المحتوى الرسمي</h3>
-      <p class="mt-3 text-sm leading-7">لم تُضف إعلانات بلدية رسمية إلى هذه النسخة بعد. افصل بين الإعلانات الرسمية وإرشادات تجربة المنصة.</p>
+      <h3 class="text-lg font-extrabold">الأخبار والإعلانات البلدية</h3>
+      <p class="mt-3 text-sm leading-7">لم تُضف إعلانات بلدية رسمية بعد. يمكنك الاطّلاع على صفحة الأخبار والإعلانات أو متابعة استكشاف الخدمات.</p>
       <button type="button" class="q-secondary mt-4" onclick="switchTab('news')" aria-label="فتح صفحة الأخبار والإعلانات">الأخبار والإعلانات</button>
     </article>
     <article class="rounded-2xl border border-[#E6C79C]/60 bg-white p-6 shadow-sm">
       <p class="mb-2 text-sm font-bold text-[#B56E45]">التواصل الرسمي</p>
-      <h3 class="text-lg font-extrabold">تحقّق من قناة التواصل</h3>
-      <p class="mt-3 text-sm leading-7">بيانات الاتصال الرسمية غير متحققة في هذه النسخة. تعرّف إلى المعلومات المتاحة قبل مشاركة أي بيانات.</p>
+      <h3 class="text-lg font-extrabold">الموقع ومعلومات الاتصال</h3>
+      <p class="mt-3 text-sm leading-7">افتح موقع البلدية على الخريطة. بيانات الهاتف والبريد الإلكتروني وساعات الاستقبال بانتظار معلومات رسمية متحققة.</p>
       <button type="button" class="q-secondary mt-4" onclick="switchTab('contact')" aria-label="فتح صفحة الاتصال وحالة بيانات التواصل الرسمية">الاتصال</button>
     </article>
   </div>
@@ -179,7 +178,7 @@
     <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <div class="rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4">
         <h4 class="font-extrabold">الزائر</h4>
-        <p class="mt-2 text-sm leading-7">يستعرض المعلومات والخدمات والدليل. يتطلب حفظ طلب تجريبي تسجيل الدخول بحساب مواطن.</p>
+        <p class="mt-2 text-sm leading-7">يستعرض المعلومات والخدمات والدليل. يتطلب حفظ طلب تسجيل الدخول بحساب مواطن.</p>
       </div>
       <div class="rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4">
         <h4 class="font-extrabold">المواطن</h4>
@@ -192,7 +191,7 @@
     </div>
     <div class="mt-5 flex flex-wrap gap-3" role="group" aria-label="الدخول إلى الحساب أو التسجيل">
       <button type="button" class="q-primary" onclick="showAuth('login')" aria-label="تسجيل الدخول إلى حساب محلي">تسجيل الدخول</button>
-      <button type="button" class="q-secondary" onclick="showAuth('register')" aria-label="إنشاء حساب تجريبي في هذا المتصفح">إنشاء حساب تجريبي</button>
+      <button type="button" class="q-secondary" onclick="showAuth('register')" aria-label="فتح خيارات إنشاء حساب في المنصة">إنشاء حساب</button>
     </div>
   </article>
 </section>
@@ -203,15 +202,15 @@
     <h2 class="text-2xl font-extrabold md:text-3xl">الخدمات البلدية</h2>
     <p class="mt-4 leading-8">اختر الخدمة الأقرب إلى موضوعك. يفتح المواطن المسجّل نموذج الطلب مع اختيار الخدمة، ويُوجَّه الزائر إلى الدخول أو التسجيل. حسابات الموظفين مخصّصة للعمل الوظيفي وليست لتقديم طلبات المواطنين.</p>
   </header>
-  <aside class="rounded-2xl border border-[#B56E45]/60 bg-white p-5" aria-label="تنبيه بشأن المعلومات الإرشادية للخدمات">
-    <h3 class="font-extrabold">المعلومات التالية إرشادية للتجربة</h3>
-    <p class="mt-2 text-sm leading-7">هذه اقتراحات لصياغة الطلب، وليست قائمة وثائق رسمية أو قواعد قانونية. لم تُزوّد المنصة بمتطلبات بلدية معتمدة أو رسوم أو مدد إنجاز. استخدم بيانات تجريبية، ولا ترفق وثائق هوية أو مستندات حساسة. حفظ الطلب هنا لا يصدر شهادة أو ترخيصًا رسميًا.</p>
+  <aside class="rounded-2xl border border-[#E6C79C]/60 bg-white p-5" aria-label="مساعدة في كتابة الطلب">
+    <h3 class="font-extrabold">اكتب طلبًا واضحًا</h3>
+    <p class="mt-2 text-sm leading-7">حدّد موضوع الطلب وموقعه، وأضف التفاصيل التي تساعد على فهمه. المعلومات المقترحة أدناه تساعدك في صياغة الطلب؛ متطلبات الوثائق والرسوم ومدد الإنجاز الرسمية غير متاحة في المنصة.</p>
   </aside>
 
   <div class="grid gap-5 md:grid-cols-2">
     <article class="flex flex-col rounded-2xl border border-[#E6C79C]/60 bg-white p-6 shadow-sm">
       <h3 class="text-xl font-extrabold">شكوى نظافة وجمع نفايات</h3>
-      <p class="mt-3 leading-7">لتجربة الإبلاغ عن تراكم النفايات أو مشكلة في نظافة مكان عام.</p>
+      <p class="mt-3 leading-7">لوصف تراكم النفايات أو مشكلة في نظافة مكان عام.</p>
       <div class="mt-4 rounded-xl bg-[#F7F4EE] p-4">
         <h4 class="text-sm font-extrabold">معلومات مقترحة للطلب</h4>
         <p class="mt-2 text-sm leading-7">حدّد الحي ووصف المكان وطبيعة المشكلة ومدى تكرارها. يمكن إرفاق صورة توضيحية غير حساسة عند الحاجة؛ الصور اختيارية.</p>
@@ -220,37 +219,37 @@
     </article>
     <article class="flex flex-col rounded-2xl border border-[#E6C79C]/60 bg-white p-6 shadow-sm">
       <h3 class="text-xl font-extrabold">طلب شهادة سكنية</h3>
-      <p class="mt-3 leading-7">لتجربة تقديم طلب متعلق بالشؤون السكنية ومتابعته داخل المنصة.</p>
+      <p class="mt-3 leading-7">لتنظيم معلومات طلب متعلق بالشؤون السكنية ومتابعته في المنصة.</p>
       <div class="mt-4 rounded-xl bg-[#F7F4EE] p-4">
         <h4 class="text-sm font-extrabold">معلومات مقترحة للطلب</h4>
-        <p class="mt-2 text-sm leading-7">اذكر الحي ووصف عنوان تجريبي والغرض من الطلب. لا يلزم إرفاق إثبات إقامة في هذه التجربة؛ تُراجع متطلبات المعاملة الحقيقية مع الجهة الرسمية.</p>
+        <p class="mt-2 text-sm leading-7">اذكر الحي والعنوان والغرض من طلب الشهادة. اكتب المعلومات اللازمة لفهم موضوعك بوضوح.</p>
       </div>
       <button type="button" class="q-primary mt-5 self-start" onclick="startCitizenService(&#39;طلب شهادة سكنية&#39;)" aria-label="بدء طلب مواطن لخدمة طلب شهادة سكنية">بدء طلب الخدمة</button>
     </article>
     <article class="flex flex-col rounded-2xl border border-[#E6C79C]/60 bg-white p-6 shadow-sm">
       <h3 class="text-xl font-extrabold">ترخيص بناء / ترميم</h3>
-      <p class="mt-3 leading-7">لتجربة تسجيل وصف أعمال بناء أو ترميم ومتابعة مراحل مراجعة الطلب.</p>
+      <p class="mt-3 leading-7">لتسجيل وصف أعمال بناء أو ترميم ومتابعة مراحل الطلب في المنصة.</p>
       <div class="mt-4 rounded-xl bg-[#F7F4EE] p-4">
         <h4 class="text-sm font-extrabold">معلومات مقترحة للطلب</h4>
-        <p class="mt-2 text-sm leading-7">وضّح موقع العمل التجريبي ونوعه ونطاقه. لا ترفق سندات ملكية أو مخططات حساسة؛ لا يجيز الطلب أو القرار المحلي تنفيذ أعمال على أرض الواقع.</p>
+        <p class="mt-2 text-sm leading-7">وضّح موقع العمل ونوعه ونطاقه، وبيّن ما إذا كان يتعلق ببناء جديد أو ترميم قائم.</p>
       </div>
       <button type="button" class="q-primary mt-5 self-start" onclick="startCitizenService(&#39;ترخيص بناء / ترميم&#39;)" aria-label="بدء طلب مواطن لخدمة ترخيص بناء أو ترميم">بدء طلب الخدمة</button>
     </article>
     <article class="flex flex-col rounded-2xl border border-[#E6C79C]/60 bg-white p-6 shadow-sm">
       <h3 class="text-xl font-extrabold">ترخيص محل تجاري</h3>
-      <p class="mt-3 leading-7">لتجربة طلب متعلق بمحل تجاري والتعرّف إلى تسلسل المراجعة في المنصة.</p>
+      <p class="mt-3 leading-7">لتنظيم طلب متعلق بمحل تجاري ومتابعة تسلسله في المنصة.</p>
       <div class="mt-4 rounded-xl bg-[#F7F4EE] p-4">
         <h4 class="text-sm font-extrabold">معلومات مقترحة للطلب</h4>
-        <p class="mt-2 text-sm leading-7">اذكر وصف موقع تجريبي ونوع النشاط المقترح وموضوع الطلب. لم تُعتمد هنا اشتراطات النشاط أو وثائق الترخيص أو رسومه؛ لا تستخدم سجلات تجارية حقيقية للتجربة.</p>
+        <p class="mt-2 text-sm leading-7">اذكر موقع المحل ونوع النشاط المقترح وموضوع الطلب، وأضف وصفًا مختصرًا لما تحتاج إليه.</p>
       </div>
       <button type="button" class="q-primary mt-5 self-start" onclick="startCitizenService(&#39;ترخيص محل تجاري&#39;)" aria-label="بدء طلب مواطن لخدمة ترخيص محل تجاري">بدء طلب الخدمة</button>
     </article>
     <article class="flex flex-col rounded-2xl border border-[#E6C79C]/60 bg-white p-6 shadow-sm md:col-span-2">
       <h3 class="text-xl font-extrabold">إبلاغ عن تسرب مياه / إنارة</h3>
-      <p class="mt-3 leading-7">لتجربة وصف تسرب مياه أو عطل في الإنارة ضمن فئات البلاغات المتاحة.</p>
+      <p class="mt-3 leading-7">لوصف تسرب مياه أو عطل في الإنارة ضمن فئات البلاغات المتاحة.</p>
       <div class="mt-4 rounded-xl bg-[#F7F4EE] p-4">
         <h4 class="text-sm font-extrabold">معلومات مقترحة للطلب</h4>
-        <p class="mt-2 text-sm leading-7">حدّد الحي ومكان المشكلة ونوعها ووقت ملاحظتها إن أمكن. لا تتعامل مع تجهيزات كهربائية أو تسرب خطر لجمع معلومات؛ هذه المنصة لا تستقبل بلاغات طوارئ ولا ترسل فرق معالجة.</p>
+        <p class="mt-2 text-sm leading-7">حدّد الحي ومكان المشكلة ونوعها ووقت ملاحظتها إن أمكن. اكتفِ بما يمكنك ملاحظته من مكان آمن.</p>
       </div>
       <button type="button" class="q-primary mt-5 self-start" onclick="startCitizenService(&#39;إبلاغ عن تسرب مياه / إنارة&#39;)" aria-label="بدء طلب مواطن لخدمة إبلاغ عن تسرب مياه أو إنارة">بدء طلب الخدمة</button>
     </article>
@@ -269,11 +268,11 @@
   </header>
   <div class="rounded-2xl border border-[#E6C79C]/60 bg-white p-6 text-center shadow-sm md:p-10" aria-label="لا توجد إعلانات رسمية مضافة">
     <h3 class="text-xl font-extrabold">لم تُضف إعلانات بلدية رسمية بعد</h3>
-    <p class="mx-auto mt-3 max-w-2xl leading-8">لا تتضمن هذه النسخة أخبارًا رسمية أو مواعيد معاملات أو قرارات بلدية منشورة. لم تُستخدم أخبار أو إعلانات افتراضية لملء هذه الصفحة.</p>
+    <p class="mx-auto mt-3 max-w-2xl leading-8">لا توجد حاليًا أخبار أو مواعيد معاملات أو قرارات بلدية منشورة في هذه الصفحة.</p>
     <button type="button" class="q-secondary mt-5" onclick="switchTab('services')" aria-label="الانتقال إلى المعلومات الإرشادية للخدمات">استعراض الخدمات المتاحة</button>
   </div>
   <article class="rounded-2xl border border-[#E6C79C] bg-[#F7F4EE] p-6">
-    <p class="mb-2 text-sm font-bold text-[#B56E45]">إرشاد للنسخة التجريبية · ليس خبرًا بلديًا</p>
+    <p class="mb-2 text-sm font-bold text-[#B56E45]">إرشادات استخدام المنصة</p>
     <h3 class="text-lg font-extrabold">التنقل بين المعلومات العامة ومساحة الحساب</h3>
     <p class="mt-3 leading-8">تتيح الرئيسية والخدمات وعن المنصة والاتصال والدليل معلومات عامة دون تسجيل. بعد الدخول، يفتح المواطن «طلباتي»، والموظف المعتمد والنشط لوحة الموظفين. يطّلع طالب حساب الموظف قيد الانتظار على حالة انضمامه من الحساب فقط.</p>
     <button type="button" class="q-secondary mt-4" onclick="switchTab('guide')" aria-label="قراءة دليل التنقل بحسب نوع الحساب">قراءة دليل الاستخدام</button>
@@ -284,24 +283,28 @@
   <header class="rounded-2xl border border-[#E6C79C] bg-[#F7F4EE] p-6 md:p-8">
     <p class="mb-2 text-sm font-bold text-[#B56E45]">بلدية قارة · تعريف بالمنصة</p>
     <h2 class="text-2xl font-extrabold md:text-3xl">عن البلدية والمنصة</h2>
-    <p class="mt-4 leading-8">تقدّم هذه البوابة تعريفًا بفئات الخدمات وتجربة محلية لتنظيم الطلبات ومتابعتها. لا تمثل النسخة الحالية نظام معاملات حكوميًا متصلًا بالبلدية.</p>
+    <p class="mt-4 leading-8">تجمع المنصة معلومات عن فئات الخدمات البلدية، وتتيح تنظيم الطلبات ومتابعة مراحلها من مساحة الحساب.</p>
   </header>
   <div class="grid gap-5 md:grid-cols-2">
     <article class="rounded-2xl border border-[#E6C79C]/60 bg-white p-6 shadow-sm">
       <h3 class="text-xl font-extrabold">دور الخدمات البلدية في الحياة اليومية</h3>
       <p class="mt-3 leading-8">تتناول الخدمات البلدية موضوعات تمسّ البيئة المحلية، مثل النظافة وتنظيم العمران والشؤون السكنية والأنشطة التجارية. يساعد وصف الحاجة والمكان بوضوح على فهم موضوع الطلب وتوجيهه ضمن مسار الخدمة المناسب.</p>
-      <p class="mt-3 text-sm leading-7">هذا تعريف عام بمجالات العمل، وليس بيانًا رسميًا لاختصاصات بلدية قارة أو إجراءاتها. تُحدَّد الجهة المختصة ومتطلبات المعاملة الفعلية عبر القنوات الرسمية.</p>
+      <p class="mt-3 text-sm leading-7">تعرض المنصة تعريفًا عامًا بهذه المجالات. تُراجع إجراءات المعاملات ومتطلباتها لدى الجهة المختصة.</p>
     </article>
     <article class="rounded-2xl border border-[#E6C79C]/60 bg-white p-6 shadow-sm">
-      <h3 class="text-xl font-extrabold">ما الذي تتيحه هذه التجربة؟</h3>
+      <h3 class="text-xl font-extrabold">ما الذي تتيحه المنصة؟</h3>
       <p class="mt-3 leading-8">يمكن للمواطن إنشاء حساب محلي وتقديم طلب ومتابعة مراحله الأربع من «طلباتي». يعمل الموظف المعتمد والنشط ضمن صلاحية المراجعة أو المعالجة أو الاعتماد، ويدير المدير طلبات انضمام الموظفين وملفاتهم داخل البوابة.</p>
       <p class="mt-3 text-sm leading-7">لوحة العمل التشغيلية للموظفين وحدهم. لا يعرض حساب المواطن أو الزائر طلبات نموذجية أو طلبات مواطنين آخرين.</p>
     </article>
   </div>
-  <aside class="rounded-2xl border border-[#B56E45]/60 bg-[#F7F4EE] p-6" aria-label="حفظ البيانات والاعتماد المحلي">
-    <h3 class="text-xl font-extrabold">بيانات محلية، لا معاملات رسمية</h3>
-    <p class="mt-3 leading-8">تُحفظ الحسابات والطلبات والمرفقات وسجلات الاعتماد داخل المتصفح وعلى عنوان الموقع نفسه. لا يوجد خادم مشترك أو نقل للطلبات إلى البلدية، وقد يؤدي مسح بيانات الموقع إلى فقدانها. استخدم بيانات تجريبية غير حساسة.</p>
-    <p class="mt-3 leading-8">القرار النهائي وبصمة المحتوى جزء من المحاكاة المحلية. لا يشكلان توقيعًا رقميًا معتمدًا قانونيًا أو إثبات هوية موثوقًا أو سجلًا محصّنًا ضد العبث.</p>
+  <aside class="rounded-2xl border border-[#E6C79C]/60 bg-white p-6" aria-label="معلومات استخدام المنصة">
+    <h3 class="text-xl font-extrabold">استخدام المنصة</h3>
+    <details id="platformDataInfo" class="mt-4 text-sm leading-7">
+      <summary class="cursor-pointer font-semibold">حفظ البيانات وسجل الاعتماد</summary>
+      <p class="mt-3">تُحفظ الحسابات والطلبات والمرفقات وسجلات الاعتماد في المتصفح وعلى عنوان الموقع نفسه. استخدم المتصفح نفسه للعودة إليها؛ لا توجد مزامنة بين الأجهزة أو المتصفحات.</p>
+      <p class="mt-3">لا يوجد خادم مشترك، ولا تُرسل الطلبات إلى البلدية من المنصة. مسح بيانات الموقع يحذف بياناتك المحفوظة، وقد يحذفها التصفح الخاص عند إغلاقه.</p>
+      <p class="mt-3">تفحص بصمة المحتوى مطابقة السجل للطلب ومرفقاته وتفاصيل القرار المحفوظة. وهي ليست توقيعًا رقميًا معتمدًا قانونيًا أو إثباتًا معتمدًا لهوية صاحب القرار.</p>
+    </details>
     <div class="mt-5 flex flex-wrap gap-3" role="group" aria-label="معرفة تفاصيل استخدام المنصة">
       <button type="button" class="q-primary" onclick="switchTab('guide')">دليل الاستخدام والصلاحيات</button>
       <button type="button" class="q-secondary" onclick="switchTab('contact')">حالة بيانات الاتصال الرسمية</button>
@@ -336,11 +339,11 @@
       </div>
     </dl>
   </article>
-  <aside class="rounded-2xl border border-[#B56E45]/60 bg-[#F7F4EE] p-6" aria-label="هذه النسخة لا ترسل رسائل أو بلاغات حقيقية">
-    <h3 class="text-lg font-extrabold">لا تُرسل مراسلات من هذه النسخة</h3>
-    <p class="mt-3 leading-8">لا تحتوي الصفحة نموذج تواصل، ولا ترسل المنصة بريدًا أو رسائل نصية أو بلاغات حقيقية. رقم الهاتف والبريد المسجلان في الحساب بيانات محلية للتجربة ولا يفعّلان قناة اتصال مع البلدية.</p>
-    <p class="mt-3 text-sm leading-7">للمعاملات الفعلية، استخدم قناة رسمية تتحقق من ملكيتها للبلدية. لا تعتمد على هذه النسخة للبلاغات العاجلة أو لتحديد موعد مراجعة.</p>
-    <div class="mt-5 flex flex-wrap gap-3" role="group" aria-label="مساعدة داخل المنصة التجريبية">
+  <aside class="rounded-2xl border border-[#E6C79C]/60 bg-white p-6" aria-label="مساعدة في الاتصال والاستفسار">
+    <h3 class="text-lg font-extrabold">جهّز استفسارك</h3>
+    <p class="mt-3 leading-8">حدّد الخدمة وموضوع الاستفسار، واحتفظ بالرقم المرجعي إذا كان لديك طلب محفوظ. يساعدك دليل الاستخدام على الوصول إلى طلباتك وقراءة تفاصيلها.</p>
+    <p class="mt-3 text-sm leading-7">للاستفسار عن إجراءات البلدية، استخدم قناة رسمية متحققة. تعرض هذه الصفحة معلومات الاتصال المتاحة ورابط الموقع على الخريطة.</p>
+    <div class="mt-5 flex flex-wrap gap-3" role="group" aria-label="مساعدة داخل المنصة">
       <button type="button" class="q-secondary" onclick="switchTab('guide')">مساعدة استخدام المنصة</button>
       <button type="button" class="q-secondary" onclick="switchTab('home')">العودة إلى الرئيسية</button>
     </div>
@@ -608,7 +611,7 @@
     <section id="tab-auth" class="hidden fade-in space-y-6 min-w-0">
       <div class="max-w-3xl mx-auto min-w-0 bg-white rounded-2xl shadow-sm border border-[#E6C79C]/60 p-6 sm:p-8">
         <div class="mb-6 border-b border-gray-100 pb-4">
-          <p class="text-xs font-bold text-[#B56E45] mb-2">حسابات محلية • نسخة تجريبية</p>
+          <p class="text-xs font-bold text-[#B56E45] mb-2">منصة قارة · الحساب</p>
           <h2 class="text-2xl font-extrabold">حسابك في منصة قارة</h2>
           <p class="text-sm text-gray-600 mt-2 leading-7">أنشئ حساباً في هذا المتصفح لحفظ طلباتك ومتابعتها بعد تحديث الصفحة. لا تتشارك الحسابات والبيانات بين المتصفحات أو الأجهزة.</p>
         </div>
@@ -680,7 +683,7 @@
   <header id="guideHeader" class="q-guide-header rounded-2xl border border-[#E6C79C] bg-[#F7F4EE] p-6 md:p-8">
     <p class="guide-header-kicker mb-2 text-sm font-semibold text-[#2B3A32]">منصة قارة البلدية · إرشادات الزائر والمواطن</p>
     <h2 id="guide-title" class="text-2xl font-bold text-[#2B3A32] md:text-3xl">دليل استخدام المنصة</h2>
-    <p class="guide-header-description mt-4 leading-8 text-[#2B3A32]">دليل تقديم الطلبات ومتابعتها في نسخة تجريبية غير رسمية. تُحفظ البيانات في متصفحك فقط، ولا تُرسل إلى البلدية أو تتزامن مع الأجهزة الأخرى.</p>
+    <p class="guide-header-description mt-4 leading-8 text-[#2B3A32]">خطوات إنشاء حساب مواطن، واختيار الخدمة، وحفظ الطلب ومتابعة مراحله في المنصة.</p>
     <nav class="mt-5 flex flex-wrap gap-3" aria-label="أقسام دليل الزائر والمواطن">
       <a href="#guide-citizen" class="q-primary" aria-label="الانتقال إلى خطوات تقديم الطلب ومتابعته">خطوات المواطن</a>
       <a href="#guide-stages" class="q-secondary" aria-label="الانتقال إلى مراحل متابعة الطلب الأربع">مراحل الطلب</a>
@@ -690,30 +693,29 @@
 
   <div id="guideOverview" class="rounded-2xl border border-[#E6C79C] bg-white p-6" aria-labelledby="guide-overview-title">
     <h3 id="guide-overview-title" class="text-lg font-bold text-[#2B3A32]">تعرّف إلى المنصة قبل تقديم طلبك</h3>
-    <p class="mt-3 leading-8 text-[#2B3A32]">تفتح المنصة على صفحة عامة للمعلومات البلدية. يمكنك الاطلاع على الرئيسية والخدمات والأخبار والإعلانات وعن البلدية والمنصة والاتصال ودليل الاستخدام دون تسجيل. معلومات الخدمات إرشادية للتجربة، ولا تحدد وثائق أو رسومًا أو مددًا رسمية معتمدة؛ ويُوضَّح المحتوى الرسمي غير المتاح بدل تقديم معلومات غير موثّقة.</p>
+    <p class="mt-3 leading-8 text-[#2B3A32]">تصفّح الرئيسية والخدمات والأخبار والإعلانات وعن البلدية والمنصة والاتصال ودليل الاستخدام دون تسجيل. تساعدك أوصاف الخدمات على اختيار نوع الطلب وكتابة معلوماته بوضوح.</p>
     <div class="mt-4 grid gap-4 sm:grid-cols-2" aria-label="إرشادات الزائر والمواطن">
       <div class="rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4">
         <h4 class="font-bold text-[#2B3A32]">للزائر</h4>
-        <p class="mt-2 text-sm leading-7 text-[#2B3A32]">تصفّح المعلومات العامة، ثم استخدم الدخول أو تسجيل المواطن إذا أردت تجربة تقديم طلب. لا تُعرض طلبات المواطنين للزائر. عند اختيار خدمة دون تسجيل الدخول، ابدأ بالدخول أو إنشاء حساب مواطن.</p>
+        <p class="mt-2 text-sm leading-7 text-[#2B3A32]">اطّلع على المعلومات العامة، ثم سجّل الدخول أو أنشئ حساب مواطن لبدء طلب. عند اختيار خدمة قبل الدخول، تفتح لك خيارات الدخول والتسجيل.</p>
       </div>
       <div class="rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4">
         <h4 class="font-bold text-[#2B3A32]">للمواطن</h4>
-        <p class="mt-2 text-sm leading-7 text-[#2B3A32]">بعد الدخول تظهر «طلب جديد» و«طلباتي» و«الحساب». تعرض «طلباتي» طلباتك الفعلية المرتبطة بحسابك فقط، دون عينات أو طلبات أشخاص آخرين. افتح أحد طلباتك لمتابعته؛ تفاصيل التتبع ليست صفحة عامة.</p>
+        <p class="mt-2 text-sm leading-7 text-[#2B3A32]">بعد الدخول تظهر «طلب جديد» و«طلباتي» و«الحساب». تعرض «طلباتي» الطلبات المرتبطة بحسابك فقط. افتح أي طلب لقراءة تفاصيله ومتابعة مرحلته.</p>
       </div>
     </div>
-    <p class="mt-4 text-sm leading-8 text-[#2B3A32]">استخدم بيانات تجريبية غير حساسة. حفظ الطلب وظهور رقمه المرجعي داخل هذه النسخة لا يعني تقديمه رسميًا إلى البلدية، ولا يغني عن الرجوع إلى القنوات الرسمية للتحقق من إجراءات الخدمة.</p>
   </div>
 
   <article id="guide-citizen" class="scroll-mt-6 rounded-2xl border border-[#E6C79C] bg-white p-6 md:p-8" aria-labelledby="guide-citizen-title">
     <h3 id="guide-citizen-title" class="text-xl font-bold text-[#2B3A32]">للمواطن: من التسجيل إلى المتابعة</h3>
     <ol class="mt-4 list-decimal space-y-3 pr-6 leading-8 text-[#2B3A32]">
-      <li><strong>أنشئ حساب مواطن:</strong> أدخل الاسم والبريد الإلكتروني ورقم الهاتف وكلمة المرور وتأكيدها. يجب ألا تقل كلمة المرور عن ثمانية أحرف، وأن يتطابق التأكيد معها. يصبح حساب المواطن متاحًا فور التسجيل.</li>
-      <li><strong>سجّل الدخول:</strong> استخدم بريدك وكلمة المرور لفتح «طلباتي». تبقى الجلسة محفوظة في المتصفح العادي ما دامت بيانات الموقع محفوظة؛ سجّل الخروج عند الانتهاء، خاصةً على جهاز مشترك.</li>
-      <li><strong>قدّم طلبك:</strong> افتح «طلب جديد»، أو اختر خدمة من الصفحة العامة. للمواطن المسجّل، يحدّد اختيار الخدمة نوعها في النموذج دون فقدان مسودة الطلب. أكمل الحقول المطلوبة وراجع المعلومات قبل الإرسال. الصور اختيارية، بحد أقصى ثلاث صور وحجم لا يتجاوز ميبيبايت واحدًا لكل صورة؛ التزم بأنواع الصور التي يقبلها النموذج.</li>
-      <li><strong>تأكّد من الحفظ:</strong> انتظر رسالة نجاح الحفظ واحتفظ بالرقم المرجعي. إذا ظهر خطأ في التخزين أو الإرسال، فلا تفترض أن الطلب حُفظ؛ تحقّق من «طلباتي» قبل المحاولة مجددًا.</li>
-      <li><strong>تابع طلباتك:</strong> تعرض «طلباتي» ما قدّمته فعليًا من حسابك. إذا لم تحفظ طلبًا بعد، تظهر حالة فارغة مع إجراء لبدء طلب جديد، ولا تُملأ القائمة بعينات. افتح تفاصيل طلبك لعرض المراحل الأربع وأي قرار مسجّل أو سجل اعتماد متاح.</li>
+      <li><strong>أنشئ حساب مواطن:</strong> أدخل الاسم والبريد الإلكتروني ورقم الهاتف وكلمة المرور وتأكيدها. اختر كلمة مرور من ثمانية أحرف على الأقل، واجعل التأكيد مطابقًا لها. يمكنك الدخول فور التسجيل.</li>
+      <li><strong>سجّل الدخول:</strong> استخدم بريدك وكلمة المرور لفتح «طلباتي». سجّل الخروج عند الانتهاء، خاصةً على جهاز مشترك.</li>
+      <li><strong>اكتب طلبك:</strong> افتح «طلب جديد» أو اختر خدمة من صفحة الخدمات. يحدّد اختيار الخدمة نوعها في النموذج مع الاحتفاظ بمسودتك. أكمل الحقول المطلوبة وراجع المعلومات. الصور اختيارية، بحد أقصى ثلاث صور وميبيبايت واحد لكل صورة، وفق الأنواع التي يقبلها النموذج.</li>
+      <li><strong>تأكّد من الحفظ:</strong> انتظر رسالة نجاح الحفظ واحتفظ بالرقم المرجعي. إذا ظهرت رسالة خطأ، اتبع إرشاداتها وتحقّق من «طلباتي» قبل المحاولة مجددًا.</li>
+      <li><strong>تابع طلباتك:</strong> افتح الطلب من «طلباتي» لعرض مراحله الأربع والقرار المسجّل إن وجد. إذا كانت القائمة فارغة، استخدم إجراء بدء طلب جديد.</li>
     </ol>
-    <div class="mt-5 flex flex-wrap gap-3" aria-label="بدء تجربة المواطن">
+    <div class="mt-5 flex flex-wrap gap-3" aria-label="بدء استخدام حساب المواطن">
       <button type="button" onclick="showAuth('register')" class="q-primary" aria-label="فتح التسجيل لإنشاء حساب مواطن محلي">إنشاء حساب مواطن</button>
       <button type="button" onclick="showAuth('login')" class="q-secondary" aria-label="تسجيل الدخول إلى حسابك المحلي">تسجيل الدخول</button>
       <button type="button" onclick="switchTab('services')" class="q-secondary" aria-label="الاطلاع على الخدمات لاختيار نوع طلب المواطن">اختيار خدمة</button>
@@ -722,67 +724,47 @@
 
   <article id="guide-stages" class="scroll-mt-6 rounded-2xl border border-[#E6C79C] bg-[#F7F4EE] p-6" aria-labelledby="guide-stages-title">
     <h3 id="guide-stages-title" class="text-xl font-bold text-[#2B3A32]">مراحل متابعة الطلب</h3>
-    <p class="mt-2 leading-8 text-[#2B3A32]">يبيّن تتبّع طلبك المرحلة الحالية والتقدّم عبر أربع مراحل. هذا تسلسل تجريبي داخل المتصفح، وليس إجراءً بلديًا فعليًا أو وعدًا بموعد للإنجاز.</p>
+    <p class="mt-2 leading-8 text-[#2B3A32]">يعرض التتبع المرحلة الحالية لطلبك ضمن أربع مراحل. افتح تفاصيل الطلب لقراءة المعلومات والتحديثات المسجّلة.</p>
     <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="مراحل الطلب الأربع">
       <div class="rounded-xl border-t-4 border-[#B56E45] bg-white p-4">
         <h4 class="font-bold text-[#2B3A32]">١. تقديم الطلب</h4>
-        <p class="mt-2 leading-7 text-[#2B3A32]">يُحفظ الطلب محليًا ويُصدر رقمه المرجعي لبدء المتابعة.</p>
+        <p class="mt-2 leading-7 text-[#2B3A32]">يُحفظ الطلب ويُخصّص له رقم مرجعي للمتابعة.</p>
       </div>
       <div class="rounded-xl border-t-4 border-[#B56E45] bg-white p-4">
         <h4 class="font-bold text-[#2B3A32]">٢. المراجعة الأولية</h4>
-        <p class="mt-2 leading-7 text-[#2B3A32]">تُراجع معلومات الطلب ضمن سير العمل المحلي، وتظهر لك المرحلة الجديدة في التتبع عند تحديثه.</p>
+        <p class="mt-2 leading-7 text-[#2B3A32]">مرحلة مراجعة معلومات الطلب، ويظهر الانتقال منها عند تحديث السجل.</p>
       </div>
       <div class="rounded-xl border-t-4 border-[#B56E45] bg-white p-4">
         <h4 class="font-bold text-[#2B3A32]">٣. الكشف / المعالجة</h4>
-        <p class="mt-2 leading-7 text-[#2B3A32]">ينتقل الطلب إلى المعالجة التجريبية بعد المراجعة؛ لا يُنفَّذ كشف ميداني حقيقي من خلال هذه النسخة.</p>
+        <p class="mt-2 leading-7 text-[#2B3A32]">مرحلة المعالجة ضمن تسلسل الطلب. راجع التفاصيل للاطّلاع على الملاحظات المسجّلة.</p>
       </div>
       <div class="rounded-xl border-t-4 border-[#B56E45] bg-white p-4">
         <h4 class="font-bold text-[#2B3A32]">٤. القرار والإغلاق</h4>
-        <p class="mt-2 leading-7 text-[#2B3A32]">يُسجَّل قرار بالموافقة أو الرفض لإغلاق الطلب. الوصول إلى هذه المرحلة لا يعني بالضرورة الموافقة؛ اقرأ القرار والملاحظة في تفاصيل طلبك.</p>
+        <p class="mt-2 leading-7 text-[#2B3A32]">يُسجَّل قرار بالموافقة أو الرفض لإغلاق الطلب. اقرأ القرار والملاحظة في التفاصيل.</p>
       </div>
     </div>
     <section class="mt-6 rounded-xl border border-[#E6C79C] bg-white p-5" aria-labelledby="guide-receipt-title">
       <h4 id="guide-receipt-title" class="text-lg font-bold text-[#2B3A32]">قراءة سجل الاعتماد والتحقق من بصمته</h4>
-      <p class="mt-3 leading-8 text-[#2B3A32]">عند وجود قرار نهائي مسجّل، يمكنك من تتبّع طلبك الاطلاع على اسم صاحب القرار وصفته ووقت التسجيل والموافقة أو الرفض والملاحظة وبيانات التفويض إن وجدت. يمكنك تنزيل سجل الاعتماد واستخدام إجراء التحقق لفحص مطابقة بصمة المحتوى للطلب ومرفقاته وتفاصيل القرار المحفوظة.</p>
-      <p class="mt-3 leading-8 text-[#2B3A32]">مطابقة البصمة تعني مطابقة المحتوى المحفوظ للسجل الذي يجري فحصه، ولا تثبت هوية الموقّع أو صحة الطلب رسميًا. إذا اختلفت البصمة، فلا تعتبر السجل مطابقًا للمحتوى الحالي. قد تكون بعض الطلبات القديمة مغلقة دون سجل اعتماد بهذه الآلية؛ لا يُنسب إليها اعتماد رقمي غير موجود.</p>
-      <p class="mt-3 leading-8 font-semibold text-[#B56E45]">سجل الاعتماد محلي وتجريبي، وليس توقيعًا رقميًا معتمدًا قانونيًا أو إثبات هوية موثوقًا أو سجلًا محصّنًا ضد العبث. يستطيع من يتحكم بالمتصفح تعديل البيانات والشفرة وإعادة حساب البصمة.</p>
+      <p class="mt-3 leading-8 text-[#2B3A32]">عند وجود قرار نهائي مسجّل، تعرض تفاصيل طلبك اسم صاحب القرار وصفته ووقت التسجيل والقرار والملاحظة وبيانات التفويض إن وجدت. يمكنك تنزيل سجل الاعتماد والتحقق من مطابقة بصمة محتواه للطلب ومرفقاته وتفاصيل القرار المحفوظة.</p>
+      <p class="mt-3 leading-8 text-[#2B3A32]">اقرأ نتيجة التحقق لمعرفة مطابقة السجل للمحتوى الحالي. قد تظهر بعض الطلبات القديمة مغلقة دون سجل اعتماد.</p>
     </section>
   </article>
 
-  <aside id="guide-storage" class="scroll-mt-6 rounded-2xl border border-[#B56E45] bg-[#F7F4EE] p-6" aria-labelledby="guide-storage-title">
-    <h3 id="guide-storage-title" class="text-lg font-bold text-[#2B3A32]">حفظ بياناتك وحدود التجربة المحلية</h3>
-    <p class="mt-3 leading-8 text-[#2B3A32]">استخدم المتصفح نفسه وعنوان الموقع نفسه للوصول إلى حسابك وطلباتك. لا يوجد خادم مشترك أو مزامنة بين الأجهزة والمتصفحات، ولا تصل طلبات هذه النسخة إلى البلدية. فتح الموقع على جهاز آخر لا ينقل حسابك أو طلباتك إليه.</p>
-    <p class="mt-3 leading-8 text-[#2B3A32]">في المتصفح العادي، تبقى البيانات والجلسة بعد التحديث والإغلاق وإعادة الفتح ما دامت بيانات الموقع محفوظة، ويظل تسجيل الخروج نافذًا بعد التحديث. قد يحذف التصفح الخاص البيانات عند إغلاقه، ويؤدي مسح بيانات الموقع إلى فقدان الحسابات والطلبات والمرفقات والسجلات.</p>
-    <p class="mt-3 leading-8 text-[#2B3A32]">قد يمنع المتصفح التخزين أو تمتلئ مساحته. عند ظهور رسالة خطأ، اقرأها ولا تفترض نجاح العملية. لا يحفظ الرقم المرجعي وحده نسخة من الطلب، ولا يعيد تنزيل سجل الاعتماد بيانات الموقع المحذوفة. لا ترفع وثائق حساسة ولا تستخدم كلمة مرور تستعملها في خدمات أخرى.</p>
+  <aside id="guide-storage" class="scroll-mt-6 rounded-2xl border border-[#E6C79C] bg-[#F7F4EE] p-6" aria-labelledby="guide-storage-title">
+    <h3 id="guide-storage-title" class="text-lg font-bold text-[#2B3A32]">الاحتفاظ بحسابك وطلباتك</h3>
+    <p class="mt-3 leading-8 text-[#2B3A32]">استخدم المتصفح وعنوان الموقع اللذين أنشأت فيهما حسابك. تبقى بياناتك بعد التحديث وإعادة الفتح ما دامت بيانات الموقع محفوظة. تجنّب مسحها إذا أردت الاحتفاظ بحسابك وطلباتك؛ وقد يحذف التصفح الخاص البيانات عند إغلاقه.</p>
+    <p class="mt-3 leading-8 text-[#2B3A32]">احتفظ بالرقم المرجعي للرجوع إلى الطلب، وسجّل الخروج على الأجهزة المشتركة. تجد تفاصيل حفظ البيانات في صفحة «عن البلدية والمنصة».</p>
   </aside>
 
   <article id="guide-faq" class="scroll-mt-6 rounded-2xl border border-[#E6C79C] bg-white p-6" aria-labelledby="guide-faq-title">
     <h3 id="guide-faq-title" class="mb-4 text-xl font-bold text-[#2B3A32]">أسئلة شائعة</h3>
     <div class="divide-y divide-[#E6C79C] text-[#2B3A32]">
-      <details class="py-4">
-        <summary class="cursor-pointer font-semibold">هل يُعدّ إرسال الطلب هنا تقديمًا رسميًا إلى البلدية؟</summary>
-        <p class="mt-3 leading-8">لا. تُحفظ الطلبات في متصفحك للتجربة فقط، ولا تُرسل إلى البلدية. تحقّق من القنوات الرسمية قبل الاعتماد على أي إجراء أو متطلب للخدمة.</p>
-      </details>
-      <details class="py-4">
-        <summary class="cursor-pointer font-semibold">لماذا لا تظهر طلبات في «طلباتي»؟</summary>
-        <p class="mt-3 leading-8">تعرض القائمة طلباتك الفعلية المرتبطة بالحساب الذي دخلت إليه فقط، ولا تعرض عينات أو طلبات الآخرين. إذا لم تقدّم طلبًا، ابدأ من إجراء الطلب الجديد. إذا سبق أن قدّمته، فتأكّد من استخدام حسابك والمتصفح وعنوان الموقع نفسهما ومن ظهور رسالة نجاح الحفظ.</p>
-      </details>
-      <details class="py-4">
-        <summary class="cursor-pointer font-semibold">لماذا لا أجد حسابي أو طلباتي على جهاز آخر؟</summary>
-        <p class="mt-3 leading-8">لكل متصفح بياناته المحلية المستقلة، ولا تتزامن الحسابات أو الطلبات بين الأجهزة. عد إلى المتصفح وعنوان الموقع اللذين بدأت فيهما؛ ولا تتوفر استعادة للحساب عبر خدمة مشتركة.</p>
-      </details>
-      <details class="py-4">
-        <summary class="cursor-pointer font-semibold">هل إغلاق الطلب أو مطابقة بصمته يثبت الموافقة الرسمية؟</summary>
-        <p class="mt-3 leading-8">لا. قد يكون القرار المسجّل موافقة أو رفضًا؛ اقرأ تفاصيله. البصمة تفحص مطابقة المحتوى المحلي، ولا تثبت هوية صاحب القرار أو تمنح السجل حجية توقيع قانوني، ولا تمنع تعديل البيانات بواسطة من يتحكم بالمتصفح.</p>
-      </details>
-      <details class="py-4">
-        <summary class="cursor-pointer font-semibold">هل تصلني إشعارات خارج المنصة؟</summary>
-        <p class="mt-3 leading-8">لا تُرسل النسخة المحلية إشعارات بريدية أو رسائل نصية أو رسائل واتساب، ولا رسائل تحقق أو إعادة تعيين كلمة المرور. تابع تحديثات طلباتك والقرارات من «طلباتي» داخل المتصفح نفسه.</p>
-      </details>
-      <details class="py-4">
-        <summary class="cursor-pointer font-semibold">كيف أستخدم التجربة على جهاز مشترك؟</summary>
-        <p class="mt-3 leading-8">تجنّب إدخال معلومات حساسة، وسجّل الخروج عند الانتهاء. تسجيل الخروج ينهي الجلسة لكنه لا يحذف بيانات الموقع؛ هذه النسخة لا توفر حماية إنتاجية لبيانات المتصفح. مسح بيانات الموقع يفقدك الحسابات والطلبات المحلية.</p>
-      </details>
+      <div data-faq-question class="py-4 font-semibold">هل يُعدّ إرسال الطلب هنا تقديمًا رسميًا إلى البلدية؟</div>
+      <div data-faq-question class="py-4 font-semibold">لماذا لا تظهر طلبات في «طلباتي»؟</div>
+      <div data-faq-question class="py-4 font-semibold">لماذا لا أجد حسابي أو طلباتي على جهاز آخر؟</div>
+      <div data-faq-question class="py-4 font-semibold">هل إغلاق الطلب أو مطابقة بصمته يثبت الموافقة الرسمية؟</div>
+      <div data-faq-question class="py-4 font-semibold">هل تصلني إشعارات خارج المنصة؟</div>
+      <div data-faq-question class="py-4 font-semibold">كيف أستخدم التجربة على جهاز مشترك؟</div>
     </div>
   </article>
 </section>
@@ -794,7 +776,7 @@
   <footer class="bg-[#2B3A32] text-[#E6C79C] text-xs py-4 text-center border-t border-[#B56E45]/40">
     <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-center gap-2">
       <img src="data:image/jpeg;base64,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" alt="شعار قارة" class="w-5 h-5 rounded object-cover border border-[#E6C79C]/60" />
-      <span>بلدية قارة — نموذج محلي تجريبي • البيانات محفوظة في متصفحك وليست في قاعدة بيانات مشتركة</span>
+      <span>بلدية قارة — منصة الخدمات والطلبات</span>
     </div>
   </footer>
 
@@ -865,11 +847,6 @@
     const safeId = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(value);
     const newLocalId = prefix => prefix + crypto.randomUUID().replace(/-/g, '');
 
-    function notice(message, error = false) {
-      const box = $('globalMessage');
-      box.textContent = message;
-      box.className = 'rounded-xl p-3 mb-5 text-sm ' + (error ? 'bg-red-50 border border-red-200 text-red-800' : 'bg-emerald-50 border border-emerald-200 text-emerald-900');
-    }
     function message(id, text, error = false) {
       const box = $(id);
       box.textContent = text;
@@ -1769,6 +1746,14 @@ function accountGuideMarkup(account) {
     const PUBLIC_TABS = ['home','services','news','about','contact','guide','auth'];
     const PUBLIC_GUIDE_ANCHORS = ['guide-citizen','guide-stages','guide-storage','guide-faq'];
 
+    function notice(text, error = false) {
+      const box = $('globalMessage');
+      if (storageProblem && text === storageProblem && PUBLIC_TABS.includes(currentTab) && currentTab !== 'auth') {
+        box.textContent = ''; box.className = 'hidden'; return;
+      }
+      box.textContent = text;
+      box.className = 'rounded-xl p-3 mb-5 text-sm ' + (error ? 'bg-red-50 border border-red-200 text-red-800' : 'bg-emerald-50 border border-emerald-200 text-emerald-900');
+    }
     function workspaceTab() {
       const user = currentUser();
       return user?.role === 'citizen' ? 'myrequests' : isEmployee() ? 'dashboard' : user ? 'auth' : 'home';
@@ -1795,7 +1780,7 @@ function accountGuideMarkup(account) {
       if (![...PUBLIC_TABS,'dashboard','submit','myrequests','track','officer'].includes(tab)) tab = 'home';
       if (!PUBLIC_TABS.includes(tab) || tab === 'auth') accountRefreshLatest();
       if (!canOpenTab(tab)) tab = workspaceTab();
-      if (PUBLIC_TABS.includes(tab) && !storageProblem) {
+      if (PUBLIC_TABS.includes(tab)) {
         $('globalMessage').textContent = '';
         $('globalMessage').className = 'hidden';
       }
