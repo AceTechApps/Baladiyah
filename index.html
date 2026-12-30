@@ -1353,6 +1353,7 @@ let sharedLastRefreshError = '';
 let sharedLegacyResults = new Map();
 let sharedProfileSignature = '';
 let sharedDirectorySignature = '';
+let sharedAccountRegistrySignature = '';
 let sharedDeleteRevision = null;
 
 function freshState() {
@@ -1379,7 +1380,7 @@ function validateState(value) {
   const staff = accountStaffRole(own.role) && own.approvalStatus === 'approved', admin = staff && own.role === 'admin';
   return {
     version:3, sessionId:own.id,
-    accounts:value.accounts.filter(account => account.id === own.id || (admin && accountStaffRole(account.role))),
+    accounts:admin ? value.accounts : value.accounts.filter(account => account.id === own.id),
     requests:staff ? value.requests.filter(request => !request.sample) : own.role === 'citizen' ? value.requests.filter(request => !request.sample && request.ownerId === own.id) : [],
     employees:admin ? value.employees : [], audit:admin ? value.audit : []
   };
@@ -1468,6 +1469,7 @@ function resetAccountViews() {
   $('employeeSearch').value = ''; $('employeeMessage').textContent = ''; $('employeeMessage').classList.add('hidden');
   for (const id of ['accountProfile','myRequestsList','myRequestsEmpty','officerList','employeeList','recentTableBody','quickTrackChips','kpiGrid']) if ($(id)) $(id).innerHTML = '';
   for (const id of ['myRequestsCount','dashboardScope','portalRoleSummary','employeeCount','submissionOwner']) if ($(id)) $(id).textContent = '';
+  clearSharedAccountRegistry();
   sharedRenderSignatures = {}; sharedProfileSignature = ''; sharedDirectorySignature = '';
 }
 function sharedClearSession(preserveStoredToken = false) {
@@ -1618,11 +1620,13 @@ function updateAccountUI() {
 }
 function renderAccountProfile() {
   const account = currentUser(), signature = JSON.stringify(account || null), box = $('accountProfile');
+  if (!isAdmin()) clearSharedAccountRegistry();
   if (sharedProfileSignature !== signature) {
     const guideOpen = $('accountUsageGuide')?.open, importOpen = $('legacyImportDetails')?.open;
     renderSharedAccountProfileBase();
     sharedProfileSignature = signature;
     if ($('accountUsageGuide')) $('accountUsageGuide').open = Boolean(guideOpen);
+    if (isAdmin()) box.insertAdjacentHTML('beforeend','<div class="mt-4"><button id="allAccountsShortcut" type="button" onclick="openSharedAccountRegistry()" class="q-secondary">عرض جميع المسجلين</button></div>');
     if (account?.role === 'citizen') {
       box.insertAdjacentHTML('beforeend','<details id="legacyImportDetails" class="mt-5 rounded-xl border border-[#E6C79C] bg-white p-4"><summary class="cursor-pointer font-bold">استيراد طلباتي القديمة من هذا المتصفح</summary><p class="mt-3 text-xs leading-7">لا تُرفع أي بيانات تلقائياً. نعرض طلبات الحساب القديم المطابق لبريدك فقط. يُنشأ لكل طلب تختاره سجل مستلم جديد؛ لا تنتقل المراحل أو الموافقات القديمة. تبقى النسخة القديمة دون تغيير حتى عند فشل الاستيراد.</p><div id="legacyImportPreview" class="mt-3 space-y-3"></div><p id="legacyImportMessage" class="hidden" role="status" aria-live="polite"></p></details>');
       $('legacyImportDetails').open = Boolean(importOpen);
@@ -1631,6 +1635,8 @@ function renderAccountProfile() {
   renderLegacyImport();
 }
 function renderDirectory() {
+  // The registry has its own controls/signature and must run even when the directory is unchanged.
+  renderSharedAccountRegistry();
   const signature = JSON.stringify([isAdmin(),state.employees,state.accounts,$('employeeSearch').value]);
   if (signature === sharedDirectorySignature) return;
   const drafts = new Map([...document.querySelectorAll('#employeeList input,#employeeList select')].map(control => [control.id,control.value]));
@@ -1639,6 +1645,84 @@ function renderDirectory() {
   for (const [id,value] of drafts) if ($(id)) $(id).value = value;
   if (focusedId && $(focusedId)) $(focusedId).focus({preventScroll:true});
   sharedDirectorySignature = signature;
+}
+function clearSharedAccountRegistry() {
+  // Remove controls as well as records; no registry query survives a session/access change.
+  $('allAccountsRegistry')?.remove();
+  $('allAccountsShortcut')?.remove();
+  sharedAccountRegistrySignature = '';
+}
+function sharedAccountType(account) {
+  return account.role === 'citizen' ? 'citizen' : account.role === 'admin' ? 'admin' : 'staff';
+}
+function sharedAccountTypeLabel(type) {
+  return ({citizen:'مواطن',staff:'موظف',admin:'مدير'})[type] || 'غير محدد';
+}
+function sharedAccountRegistrationDate(value) {
+  const date = typeof value === 'string' && value ? new Date(value) : null;
+  return date && Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat('ar-SY',{dateStyle:'medium',timeStyle:'short'}).format(date) : 'غير مسجل';
+}
+function renderSharedAccountRegistry() {
+  if (!isAdmin()) { clearSharedAccountRegistry(); return; }
+  const console = $('adminConsole');
+  if (!console) return;
+  if (!$('allAccountsRegistry')) {
+    const panel = document.createElement('section');
+    panel.id = 'allAccountsRegistry';
+    panel.className = 'min-w-0 mt-6 pt-6 border-t border-[#E6C79C]/60';
+    panel.setAttribute('aria-labelledby','allAccountsTitle');
+    panel.style.overflowWrap = 'anywhere';
+    panel.innerHTML = '<div class="flex flex-wrap items-start justify-between gap-3 mb-4"><div class="min-w-0"><h4 id="allAccountsTitle" class="text-xl font-extrabold">جميع الحسابات المسجلة</h4><p class="text-xs text-gray-600 leading-7 mt-2">حسابات المواطنين والموظفين والمديرين المسجلة في الخادم المشترك. هذا السجل للقراءة فقط؛ إدارة الموظفين تبقى في ملفاتهم، وسجلات التواصل اليدوية ليست حسابات دخول.</p></div><button id="allAccountsRefresh" type="button" class="q-secondary">تحديث الحسابات</button></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 min-w-0"><div class="min-w-0"><label for="allAccountsSearch" class="block text-sm font-bold mb-1.5">البحث في الحسابات</label><input id="allAccountsSearch" type="search" maxlength="254" class="q-input" placeholder="ابحث بالاسم أو البريد أو الهاتف..." /></div><div class="min-w-0"><label for="allAccountsType" class="block text-sm font-bold mb-1.5">نوع الحساب</label><select id="allAccountsType" class="q-input"><option value="all">جميع الأنواع</option><option value="citizen">المواطنون</option><option value="staff">الموظفون</option><option value="admin">المديرون</option></select></div></div><p id="allAccountsTotals" class="text-sm font-bold leading-7 mb-4" role="status" aria-live="polite" aria-atomic="true"></p><p id="allAccountsMessage" class="hidden text-sm leading-7 mb-4" role="status" aria-live="polite" aria-atomic="true"></p><div id="allAccountsList" class="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0"></div>';
+    console.appendChild(panel);
+    $('allAccountsSearch').addEventListener('input',renderSharedAccountRegistry);
+    $('allAccountsType').addEventListener('change',renderSharedAccountRegistry);
+    $('allAccountsRefresh').addEventListener('click',() => { void refreshSharedAccountRegistry(); });
+    sharedAccountRegistrySignature = '';
+  }
+  const query = $('allAccountsSearch').value.trim().toLowerCase(), type = $('allAccountsType').value;
+  const signature = JSON.stringify([sessionFingerprint(),state.accounts,query,type]);
+  if (signature === sharedAccountRegistrySignature) return;
+  const accounts = state.accounts, counts = {citizen:0,staff:0,admin:0};
+  for (const account of accounts) counts[sharedAccountType(account)] += 1;
+  const visible = accounts.filter(account => {
+    const accountType = sharedAccountType(account);
+    return (type === 'all' || type === accountType) && [account.name,account.email,account.phone,sharedAccountTypeLabel(accountType),roleName(account.role),accountApprovalLabel(account.approvalStatus),accountStatusLabel(account.status)].join(' ').toLowerCase().includes(query);
+  });
+  const totals = $('allAccountsTotals');
+  Object.assign(totals.dataset,{total:String(accounts.length),visible:String(visible.length),citizen:String(counts.citizen),staff:String(counts.staff),admin:String(counts.admin)});
+  totals.textContent = 'إجمالي المسجلين: ' + numberAr(accounts.length) + ' · المواطنون: ' + numberAr(counts.citizen) + ' · الموظفون: ' + numberAr(counts.staff) + ' · المديرون: ' + numberAr(counts.admin) + ' · نتائج العرض: ' + numberAr(visible.length);
+  $('allAccountsList').innerHTML = visible.length ? visible.map(account => {
+    const accountType = sharedAccountType(account);
+    return `<article data-registry-account="${escapeHtml(account.id)}" data-registry-type="${escapeHtml(accountType)}" class="min-w-0 rounded-2xl border border-[#E6C79C]/60 p-4 bg-[#F7F4EE]/40"><h5 class="font-extrabold text-lg mb-2">${escapeHtml(account.name)}</h5><p class="text-sm text-gray-600">البريد: <bdi dir="ltr">${escapeHtml(account.email || 'غير مسجل')}</bdi></p><p class="text-sm text-gray-600 mt-1">الهاتف: <bdi dir="ltr">${escapeHtml(account.phone || 'غير مسجل')}</bdi></p><p class="text-sm mt-2">نوع الحساب: ${escapeHtml(sharedAccountTypeLabel(accountType))}</p><p class="text-sm">الدور: ${escapeHtml(roleName(account.role))}</p><p class="text-sm">حالة الاعتماد: ${escapeHtml(accountApprovalLabel(account.approvalStatus))}</p><p class="text-sm">حالة الحساب: ${escapeHtml(accountStatusLabel(account.status))}</p><p class="text-xs text-gray-600 mt-2">تاريخ التسجيل: <time datetime="${escapeHtml(account.createdAt || '')}">${escapeHtml(sharedAccountRegistrationDate(account.createdAt))}</time></p></article>`;
+  }).join('') : '<p class="col-span-full text-sm text-gray-600 rounded-xl border border-dashed border-[#E6C79C] p-5">لا توجد حسابات مطابقة للبحث ونوع الحساب المحدد.</p>';
+  sharedAccountRegistrySignature = signature;
+}
+function openSharedAccountRegistry() {
+  if (!isAdmin()) { renderDirectory(); notice('عرض جميع الحسابات المسجلة متاح للمدير المعتمد والنشط فقط.',true); return false; }
+  const generation = authGeneration, token = sharedToken;
+  switchTab('officer');
+  renderSharedAccountRegistry();
+  requestAnimationFrame(() => {
+    if (!sharedIsCurrent(generation,token) || !isAdmin() || currentTab !== 'officer') return;
+    $('allAccountsRegistry')?.scrollIntoView({block:'start',behavior:'smooth'});
+    $('allAccountsSearch')?.focus({preventScroll:true});
+  });
+  return true;
+}
+async function refreshSharedAccountRegistry() {
+  if (!isAdmin() || !sharedToken) { renderDirectory(); notice('تحديث سجل الحسابات متاح للمدير المعتمد والنشط فقط.',true); return false; }
+  if (sharedRefreshBusy || sharedCommandBusy) { message('allAccountsMessage','توجد عملية قيد التنفيذ. انتظر نتيجتها ثم حدّث الحسابات.'); return false; }
+  const generation = authGeneration, token = sharedToken, button = $('allAccountsRefresh');
+  if (button) { button.disabled = true; button.textContent = 'جارٍ تحديث الحسابات...'; }
+  try {
+    const refreshed = await sharedRefresh();
+    if (!sharedIsCurrent(generation,token) || !isAdmin()) return false;
+    renderSharedAccountRegistry();
+    message('allAccountsMessage',refreshed ? 'تم تحديث الحسابات من الخادم المشترك.' : 'تعذر تحديث الحسابات. راجع اتصالك وحاول مجدداً.',!refreshed);
+    return refreshed;
+  } finally {
+    if (button && sharedIsCurrent(generation,token) && isAdmin() && button === $('allAccountsRefresh')) { button.disabled = false; button.textContent = 'تحديث الحسابات'; }
+  }
 }
 function sharedRequestPayload(value) {
   const result = {};
