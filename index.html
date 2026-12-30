@@ -59,13 +59,31 @@
     fieldset { border:0; padding:0; margin:0; min-width:0; }
     fieldset[disabled] { opacity:.55; }
     #tab-guide p, #tab-guide li { line-height:1.9; }
-    #guide-citizen, #guide-employee, #guide-admin, #employeeForm, #approvalPanel, #delegationPanel { scroll-margin-top:160px; }
+    :root { --qarah-nav-height:160px; --qarah-guide-height:180px; }
+    .q-guide-header { position:sticky; top:calc(var(--qarah-nav-height) + 8px); z-index:30; background:#F7F4EE; box-shadow:0 5px 20px #2B3A3212; padding:20px 24px; }
+    .q-guide-header.is-stuck { padding:12px 20px; }
+    .q-guide-header.is-stuck .guide-header-kicker, .q-guide-header.is-stuck .guide-header-description { display:none; }
+    .q-guide-header.is-stuck h2 { font-size:20px; line-height:1.5; }
+    .q-guide-header.is-stuck nav { margin-top:8px; }
+    .q-guide-header nav a { padding:7px 12px; font-size:12px; }
+    #tab-guide [id^="guide-"]:not(#guide-title) { scroll-margin-top:calc(var(--qarah-nav-height) + var(--qarah-guide-height) + 20px); }
+    #profile-guide-employee, #profile-guide-admin, #employeeForm, #approvalPanel, #delegationPanel { scroll-margin-top:calc(var(--qarah-nav-height) + 20px); }
+    #accountUsageGuide { margin-top:20px; border:1px solid #E6C79C; border-radius:14px; background:#fff; padding:16px; }
+    #accountUsageGuide > summary { cursor:pointer; color:#2B3A32; font-weight:800; }
+    #accountUsageGuide p, #accountUsageGuide li { line-height:1.9; }
+    .q-back-top { position:fixed; left:max(18px,env(safe-area-inset-left)); bottom:max(18px,env(safe-area-inset-bottom)); z-index:50; display:flex; align-items:center; justify-content:center; width:48px; height:48px; border:1px solid #E6C79C; border-radius:50%; color:#fff; background:#2B3A32; box-shadow:0 4px 18px #2B3A3238; cursor:pointer; transition:background .15s,transform .15s; }
+    .q-back-top:hover { background:#B56E45; transform:translateY(-3px); }
+    @media(prefers-reduced-motion:reduce) { .q-back-top { transition:none; } }
     main p, article p, #accountProfile p { overflow-wrap:anywhere; }
     @media(max-width:639px) {
       #mainNav { width:100%; gap:6px; }
       #mainNav .nav-btn { padding:8px 10px; font-size:12px; }
       #accountSummary { max-width:100%; overflow-wrap:anywhere; }
-      #guide-citizen, #guide-employee, #guide-admin, #employeeForm, #approvalPanel, #delegationPanel { scroll-margin-top:270px; }
+      .q-guide-header { padding:16px; }
+      .q-guide-header.is-stuck { padding:10px 14px; }
+      .q-guide-header nav { gap:6px; }
+      .q-guide-header nav a { padding:6px 9px; font-size:11px; }
+      .q-back-top { width:44px; height:44px; left:12px; bottom:max(12px,env(safe-area-inset-bottom)); }
     }
   </style>
 </head>
@@ -295,7 +313,7 @@
   <header class="rounded-2xl border border-[#E6C79C] bg-[#F7F4EE] p-6 md:p-8">
     <p class="mb-2 text-sm font-bold text-[#B56E45]">بلدية قارة · بيانات الاتصال</p>
     <h2 class="text-2xl font-extrabold md:text-3xl">الاتصال</h2>
-    <p class="mt-4 leading-8">لم تُزوّد هذه النسخة ببيانات اتصال رسمية متحققة من مصدر مملوك للبلدية. لذلك لا تعرض أرقامًا أو عناوين اتصال بديلة غير موثقة.</p>
+    <p class="mt-4 leading-8">يمكنك فتح موقع بلدية قارة على الخريطة من الرابط المرفق أدناه. لا تزال بيانات الهاتف والبريد الإلكتروني وساعات الاستقبال بانتظار التزويد بمعلومات رسمية متحققة.</p>
   </header>
   <article class="rounded-2xl border border-[#E6C79C]/60 bg-white p-6 shadow-sm md:p-8">
     <h3 class="text-xl font-extrabold">حالة المعلومات الرسمية</h3>
@@ -314,7 +332,7 @@
       </div>
       <div class="rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4">
         <dt class="font-extrabold">العنوان وموقع المراجعة</dt>
-        <dd class="mt-2 text-sm leading-7">لم يُقدّم عنوان تفصيلي متحقق منه؛ لا تتضمن الصفحة خريطة أو إحداثيات افتراضية.</dd>
+        <dd class="mt-2 text-sm leading-7"><p>بلدية قارة · قارة، سوريا</p><a id="municipalMapLink" href="https://maps.app.goo.gl/12N2EaLTCvenybg68" target="_blank" rel="noopener noreferrer" class="q-primary mt-3" aria-label="فتح موقع بلدية قارة في خرائط غوغل في نافذة جديدة">فتح الموقع على الخريطة</a></dd>
       </div>
     </dl>
   </article>
@@ -659,153 +677,118 @@
     </section>
 
 <section id="tab-guide" class="hidden fade-in space-y-6" dir="rtl" aria-labelledby="guide-title">
-  <header class="rounded-2xl border border-[#E6C79C] bg-[#F7F4EE] p-6 md:p-8">
-    <p class="mb-2 text-sm font-semibold text-[#2B3A32]">منصة قارة البلدية · إرشادات الاستخدام</p>
+  <header id="guideHeader" class="q-guide-header rounded-2xl border border-[#E6C79C] bg-[#F7F4EE] p-6 md:p-8">
+    <p class="guide-header-kicker mb-2 text-sm font-semibold text-[#2B3A32]">منصة قارة البلدية · إرشادات الزائر والمواطن</p>
     <h2 id="guide-title" class="text-2xl font-bold text-[#2B3A32] md:text-3xl">دليل استخدام المنصة</h2>
-    <p class="mt-4 leading-8 text-[#2B3A32]">هذه نسخة تجريبية محلية للتعرّف إلى خدمات المنصة، وليست قناة رسمية لإرسال الطلبات إلى البلدية. تُحفظ الحسابات والطلبات وملفات الموظفين وسجلات الاعتماد في متصفحك فقط؛ لا توجد خدمة مشتركة أو خادم يستقبل بياناتك، ولا تصل الطلبات إلى البلدية أو إلى أجهزة أخرى.</p>
-    <nav class="mt-5 flex flex-wrap gap-3" aria-label="أقسام دليل الاستخدام">
-      <a href="#guide-citizen" class="q-primary" aria-label="الانتقال إلى خطوات المواطن في الدليل">خطوات المواطن</a>
-      <a href="#guide-employee" class="q-secondary" aria-label="الانتقال إلى خطوات الموظف في الدليل">خطوات الموظف</a>
-      <a href="#guide-admin" class="q-secondary" aria-label="الانتقال إلى خطوات مدير المنصة في الدليل">خطوات مدير المنصة</a>
+    <p class="guide-header-description mt-4 leading-8 text-[#2B3A32]">دليل تقديم الطلبات ومتابعتها في نسخة تجريبية غير رسمية. تُحفظ البيانات في متصفحك فقط، ولا تُرسل إلى البلدية أو تتزامن مع الأجهزة الأخرى.</p>
+    <nav class="mt-5 flex flex-wrap gap-3" aria-label="أقسام دليل الزائر والمواطن">
+      <a href="#guide-citizen" class="q-primary" aria-label="الانتقال إلى خطوات تقديم الطلب ومتابعته">خطوات المواطن</a>
+      <a href="#guide-stages" class="q-secondary" aria-label="الانتقال إلى مراحل متابعة الطلب الأربع">مراحل الطلب</a>
+      <a href="#guide-faq" class="q-secondary" aria-label="الانتقال إلى الأسئلة الشائعة للمواطن">أسئلة شائعة</a>
     </nav>
   </header>
 
-  <div class="rounded-2xl border border-[#E6C79C] bg-white p-6">
-    <h3 class="text-lg font-bold text-[#2B3A32]">ابدأ من الرئيسية، ثم اختر مساحة حسابك</h3>
-    <p class="mt-3 leading-8 text-[#2B3A32]">تفتح المنصة على صفحة عامة للمعلومات البلدية، وليست لوحة عمل تشغيلية. الرئيسية والخدمات والأخبار والإعلانات وعن البلدية والمنصة والاتصال ودليل الاستخدام متاحة للجميع دون تسجيل. تعرض الخدمات معلومات إرشادية للتجربة، لا وثائق مطلوبة أو رسومًا أو مددًا رسمية معتمدة.</p>
-    <div class="mt-4 grid gap-4 sm:grid-cols-2" aria-label="خيارات التنقل بحسب الدور">
+  <div id="guideOverview" class="rounded-2xl border border-[#E6C79C] bg-white p-6" aria-labelledby="guide-overview-title">
+    <h3 id="guide-overview-title" class="text-lg font-bold text-[#2B3A32]">تعرّف إلى المنصة قبل تقديم طلبك</h3>
+    <p class="mt-3 leading-8 text-[#2B3A32]">تفتح المنصة على صفحة عامة للمعلومات البلدية. يمكنك الاطلاع على الرئيسية والخدمات والأخبار والإعلانات وعن البلدية والمنصة والاتصال ودليل الاستخدام دون تسجيل. معلومات الخدمات إرشادية للتجربة، ولا تحدد وثائق أو رسومًا أو مددًا رسمية معتمدة؛ ويُوضَّح المحتوى الرسمي غير المتاح بدل تقديم معلومات غير موثّقة.</p>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2" aria-label="إرشادات الزائر والمواطن">
       <div class="rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4">
-        <h4 class="font-bold text-[#2B3A32]">الزائر</h4>
-        <p class="mt-2 text-sm text-[#2B3A32]">يستعرض الصفحات العامة ويستخدم الدخول أو التسجيل. لا يرى طلبات المواطنين أو طلبات الاختبار أو مؤشرات الموظفين. عند اختيار خدمة، يبدأ بالدخول أو التسجيل بحساب مواطن.</p>
+        <h4 class="font-bold text-[#2B3A32]">للزائر</h4>
+        <p class="mt-2 text-sm leading-7 text-[#2B3A32]">تصفّح المعلومات العامة، ثم استخدم الدخول أو تسجيل المواطن إذا أردت تجربة تقديم طلب. لا تُعرض طلبات المواطنين للزائر. عند اختيار خدمة دون تسجيل الدخول، ابدأ بالدخول أو إنشاء حساب مواطن.</p>
       </div>
       <div class="rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4">
-        <h4 class="font-bold text-[#2B3A32]">المواطن</h4>
-        <p class="mt-2 text-sm text-[#2B3A32]">تظهر له «طلب جديد» و«طلباتي» و«الحساب». تفتح «طلباتي» بعد الدخول وتعرض طلباته الفعلية المرتبطة بحسابه فقط، دون طلبات نموذجية أو طلبات مواطنين آخرين. لا تتاح له لوحة الموظفين.</p>
-      </div>
-      <div class="rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4">
-        <h4 class="font-bold text-[#2B3A32]">طالب حساب الموظف قيد الانتظار</h4>
-        <p class="mt-2 text-sm text-[#2B3A32]">يفتح الحساب بعد الدخول للاطلاع على حالة طلب الانضمام. لا تتاح له لوحة الموظفين أو بوابتهم أو أي طلبات أثناء انتظار الموافقة والتفعيل.</p>
-      </div>
-      <div class="rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4">
-        <h4 class="font-bold text-[#2B3A32]">الموظف المعتمد والنشط</h4>
-        <p class="mt-2 text-sm text-[#2B3A32]">تظهر له «لوحة الموظفين» و«بوابة الموظفين» و«الحساب»، وتفتح اللوحة بعد الدخول. تعرض اللوحة ملخص العمل المحلي، وتتيح البوابة إجراءات الدور. ملفات الموظفين ودليل الاتصال داخل قسم الإدارة في البوابة للمدير وحده.</p>
+        <h4 class="font-bold text-[#2B3A32]">للمواطن</h4>
+        <p class="mt-2 text-sm leading-7 text-[#2B3A32]">بعد الدخول تظهر «طلب جديد» و«طلباتي» و«الحساب». تعرض «طلباتي» طلباتك الفعلية المرتبطة بحسابك فقط، دون عينات أو طلبات أشخاص آخرين. افتح أحد طلباتك لمتابعته؛ تفاصيل التتبع ليست صفحة عامة.</p>
       </div>
     </div>
-    <p class="mt-4 text-sm leading-8 text-[#2B3A32]">اختيار «فتح مساحة حسابي» يفتح الوجهة المناسبة للحساب الحالي؛ لا يمنح صلاحية إضافية. عند الخروج تعود إلى المعلومات العامة. تفاصيل تتبع الطلب عرض خاص من «طلباتي» أو بوابة الموظفين، وليست تبويبًا عامًا للزائر.</p>
-    <nav class="mt-5 flex flex-wrap gap-3" aria-label="الصفحات العامة ومساحة الحساب">
-      <button type="button" onclick="switchTab('home')" class="q-secondary" aria-label="فتح الصفحة الرئيسية العامة">الرئيسية</button>
-      <button type="button" onclick="switchTab('services')" class="q-secondary" aria-label="فتح المعلومات الإرشادية للخدمات">الخدمات البلدية</button>
-      <button type="button" onclick="switchTab('news')" class="q-secondary">الأخبار والإعلانات</button>
-      <button type="button" onclick="switchTab('about')" class="q-secondary">عن البلدية والمنصة</button>
-      <button type="button" onclick="switchTab('contact')" class="q-secondary">الاتصال</button>
-      <button type="button" onclick="openWorkspace()" class="q-primary" aria-label="فتح مساحة الحساب وفق الصلاحيات الحالية">فتح مساحة حسابي</button>
-    </nav>
+    <p class="mt-4 text-sm leading-8 text-[#2B3A32]">استخدم بيانات تجريبية غير حساسة. حفظ الطلب وظهور رقمه المرجعي داخل هذه النسخة لا يعني تقديمه رسميًا إلى البلدية، ولا يغني عن الرجوع إلى القنوات الرسمية للتحقق من إجراءات الخدمة.</p>
   </div>
 
   <article id="guide-citizen" class="scroll-mt-6 rounded-2xl border border-[#E6C79C] bg-white p-6 md:p-8" aria-labelledby="guide-citizen-title">
     <h3 id="guide-citizen-title" class="text-xl font-bold text-[#2B3A32]">للمواطن: من التسجيل إلى المتابعة</h3>
     <ol class="mt-4 list-decimal space-y-3 pr-6 leading-8 text-[#2B3A32]">
-      <li><strong>أنشئ حسابك:</strong> اختر تسجيل المواطن، وأدخل الاسم والبريد الإلكتروني ورقم الهاتف وكلمة المرور وتأكيدها. يجب ألا تقل كلمة المرور عن ثمانية أحرف، وأن يتطابق التأكيد معها. يصبح حساب المواطن متاحًا فور التسجيل، دون انتظار موافقة المدير.</li>
-      <li><strong>سجّل الدخول:</strong> استخدم بريدك وكلمة المرور لفتح «طلباتي». يبقى الدخول محفوظًا بعد تحديث الصفحة وإغلاق المتصفح العادي وإعادة فتحه، ما دامت بيانات الموقع محفوظة؛ اخرج عند الانتهاء على جهاز مشترك.</li>
-      <li><strong>قدّم طلبك:</strong> اختر «طلب جديد» أو ابدأ من خدمة في الصفحة العامة؛ يختار النموذج الخدمة للمواطن المسجّل دون فقدان مسودة الطلب. أكمل الحقول المطلوبة وراجع المعلومات قبل الإرسال. الصور اختيارية، بحد أقصى ثلاث صور، وحجم أقصى قدره ميبيبايت واحد لكل صورة. استخدم بيانات تجريبية لا تتضمن معلومات حساسة.</li>
-      <li><strong>افتح «طلباتي»:</strong> تعرض هذه المساحة طلباتك الفعلية فقط. إذا لم تحفظ طلبًا بعد، تظهر حالة فارغة مع إجراء لبدء طلب؛ لا تُملأ القائمة بعينات. افتح تفاصيل أحد طلباتك لمتابعة المراحل الأربع، واحتفظ برقمه المرجعي. عند تسجيل القرار النهائي، يتيح التتبع عرض سجل الاعتماد وتنزيله والتحقق من بصمة محتواه؛ ظهور الطلب هنا لا يعني تقديمه رسميًا إلى البلدية.</li>
+      <li><strong>أنشئ حساب مواطن:</strong> أدخل الاسم والبريد الإلكتروني ورقم الهاتف وكلمة المرور وتأكيدها. يجب ألا تقل كلمة المرور عن ثمانية أحرف، وأن يتطابق التأكيد معها. يصبح حساب المواطن متاحًا فور التسجيل.</li>
+      <li><strong>سجّل الدخول:</strong> استخدم بريدك وكلمة المرور لفتح «طلباتي». تبقى الجلسة محفوظة في المتصفح العادي ما دامت بيانات الموقع محفوظة؛ سجّل الخروج عند الانتهاء، خاصةً على جهاز مشترك.</li>
+      <li><strong>قدّم طلبك:</strong> افتح «طلب جديد»، أو اختر خدمة من الصفحة العامة. للمواطن المسجّل، يحدّد اختيار الخدمة نوعها في النموذج دون فقدان مسودة الطلب. أكمل الحقول المطلوبة وراجع المعلومات قبل الإرسال. الصور اختيارية، بحد أقصى ثلاث صور وحجم لا يتجاوز ميبيبايت واحدًا لكل صورة؛ التزم بأنواع الصور التي يقبلها النموذج.</li>
+      <li><strong>تأكّد من الحفظ:</strong> انتظر رسالة نجاح الحفظ واحتفظ بالرقم المرجعي. إذا ظهر خطأ في التخزين أو الإرسال، فلا تفترض أن الطلب حُفظ؛ تحقّق من «طلباتي» قبل المحاولة مجددًا.</li>
+      <li><strong>تابع طلباتك:</strong> تعرض «طلباتي» ما قدّمته فعليًا من حسابك. إذا لم تحفظ طلبًا بعد، تظهر حالة فارغة مع إجراء لبدء طلب جديد، ولا تُملأ القائمة بعينات. افتح تفاصيل طلبك لعرض المراحل الأربع وأي قرار مسجّل أو سجل اعتماد متاح.</li>
     </ol>
-    <div class="mt-5 flex flex-wrap gap-3">
-      <button type="button" onclick="showAuth('register')" class="q-primary" aria-label="إنشاء حساب محلي لتجربة المنصة">إنشاء حساب تجريبي</button>
+    <div class="mt-5 flex flex-wrap gap-3" aria-label="بدء تجربة المواطن">
+      <button type="button" onclick="showAuth('register')" class="q-primary" aria-label="فتح التسجيل لإنشاء حساب مواطن محلي">إنشاء حساب مواطن</button>
       <button type="button" onclick="showAuth('login')" class="q-secondary" aria-label="تسجيل الدخول إلى حسابك المحلي">تسجيل الدخول</button>
-      <button type="button" onclick="switchTab('services')" class="q-secondary" aria-label="اختيار خدمة لبدء طلب مواطن">اختيار خدمة</button>
-      <button type="button" onclick="openWorkspace()" class="q-secondary" aria-label="فتح مساحة الحساب الحالية؛ طلباتي للمواطن">فتح مساحة حسابي</button>
+      <button type="button" onclick="switchTab('services')" class="q-secondary" aria-label="الاطلاع على الخدمات لاختيار نوع طلب المواطن">اختيار خدمة</button>
     </div>
   </article>
 
-  <div class="rounded-2xl border border-[#E6C79C] bg-[#F7F4EE] p-6" aria-labelledby="guide-stages-title">
+  <article id="guide-stages" class="scroll-mt-6 rounded-2xl border border-[#E6C79C] bg-[#F7F4EE] p-6" aria-labelledby="guide-stages-title">
     <h3 id="guide-stages-title" class="text-xl font-bold text-[#2B3A32]">مراحل متابعة الطلب</h3>
-    <p class="mt-2 leading-8 text-[#2B3A32]">توضح المراحل التالية تسلسل العمل التجريبي، ولا تمثل إجراءً بلديًا فعليًا أو موعدًا ملزمًا للإنجاز.</p>
-    <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <p class="mt-2 leading-8 text-[#2B3A32]">يبيّن تتبّع طلبك المرحلة الحالية والتقدّم عبر أربع مراحل. هذا تسلسل تجريبي داخل المتصفح، وليس إجراءً بلديًا فعليًا أو وعدًا بموعد للإنجاز.</p>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="مراحل الطلب الأربع">
       <div class="rounded-xl border-t-4 border-[#B56E45] bg-white p-4">
         <h4 class="font-bold text-[#2B3A32]">١. تقديم الطلب</h4>
-        <p class="mt-2 leading-7 text-[#2B3A32]">حفظ الطلب محليًا وإصدار رقمه المرجعي لبدء المتابعة.</p>
+        <p class="mt-2 leading-7 text-[#2B3A32]">يُحفظ الطلب محليًا ويُصدر رقمه المرجعي لبدء المتابعة.</p>
       </div>
       <div class="rounded-xl border-t-4 border-[#B56E45] bg-white p-4">
         <h4 class="font-bold text-[#2B3A32]">٢. المراجعة الأولية</h4>
-        <p class="mt-2 leading-7 text-[#2B3A32]">ينقل موظف المراجعة أو مدير المنصة الطلب إلى هذه المرحلة بعد الاطلاع على معلوماته.</p>
+        <p class="mt-2 leading-7 text-[#2B3A32]">تُراجع معلومات الطلب ضمن سير العمل المحلي، وتظهر لك المرحلة الجديدة في التتبع عند تحديثه.</p>
       </div>
       <div class="rounded-xl border-t-4 border-[#B56E45] bg-white p-4">
         <h4 class="font-bold text-[#2B3A32]">٣. الكشف / المعالجة</h4>
-        <p class="mt-2 leading-7 text-[#2B3A32]">ينقل موظف المعالجة الميدانية أو مدير المنصة الطلب من المراجعة إلى المعالجة؛ لا يُجرى كشف ميداني حقيقي.</p>
+        <p class="mt-2 leading-7 text-[#2B3A32]">ينتقل الطلب إلى المعالجة التجريبية بعد المراجعة؛ لا يُنفَّذ كشف ميداني حقيقي من خلال هذه النسخة.</p>
       </div>
       <div class="rounded-xl border-t-4 border-[#B56E45] bg-white p-4">
         <h4 class="font-bold text-[#2B3A32]">٤. القرار والإغلاق</h4>
-        <p class="mt-2 leading-7 text-[#2B3A32]">يتطلب الانتقال من المعالجة تسجيل قرار بالموافقة أو الرفض من مخوّل بالاعتماد، وليس مجرد نقل إلى المرحلة التالية.</p>
+        <p class="mt-2 leading-7 text-[#2B3A32]">يُسجَّل قرار بالموافقة أو الرفض لإغلاق الطلب. الوصول إلى هذه المرحلة لا يعني بالضرورة الموافقة؛ اقرأ القرار والملاحظة في تفاصيل طلبك.</p>
       </div>
     </div>
-  </div>
-
-  <article id="guide-employee" class="scroll-mt-6 rounded-2xl border border-[#E6C79C] bg-white p-6 md:p-8" aria-labelledby="guide-employee-title">
-    <h3 id="guide-employee-title" class="text-xl font-bold text-[#2B3A32]">للموظف: طلب الانضمام والعمل حسب الصلاحية</h3>
-    <ol class="mt-4 list-decimal space-y-3 pr-6 leading-8 text-[#2B3A32]">
-      <li><strong>قدّم طلب انضمام:</strong> اختر تسجيل الموظف، وأدخل بياناتك والقسم والمسمى الوظيفي. يبقى الطلب قيد الانتظار حتى يوافق مدير المنصة ويعيّن لك صلاحية؛ لا يمكنك اعتماد نفسك أو التسجيل مباشرةً كمدير.</li>
-      <li><strong>تابع حالة طلبك:</strong> يمكنك تسجيل الدخول أثناء الانتظار للاطلاع على حالة طلب انضمامك من «الحساب»، لكن لا يمكنك الاطلاع على طلبات المواطنين أو تنفيذ إجراءات الموظفين. الحساب المرفوض أو الموقوف لا يملك صلاحيات العمل أيضًا.</li>
-      <li><strong>افتح مساحة العمل المعتمدة:</strong> بعد الموافقة وتفعيل الحساب، تفتح لوحة الموظفين لملخص العمل المحلي، وتعرض بوابة الموظفين جميع الطلبات المحفوظة في هذا المتصفح. تبقى أي طلبات اختبار محفوظة ومميزة بأنها للتجربة حصرًا ضمن مساحة الموظفين، ولا تظهر للمواطن أو الزائر.</li>
-      <li><strong>اعمل ضمن دورك:</strong> ينقل <strong>موظف المراجعة</strong> الطلب من تقديم الطلب إلى المراجعة الأولية، وينقله <strong>موظف المعالجة الميدانية</strong> من المراجعة إلى الكشف / المعالجة، ويسجّل <strong>مسؤول الاعتماد</strong> القرار النهائي من المعالجة إلى القرار والإغلاق.</li>
-      <li><strong>التزم بحدود الصلاحية:</strong> لا يتيح دور الموظف عرض ملفات الموظفين أو تعديلها. إذا فوّضك المدير بالقرار النهائي لطلب محدد، يمكنك اعتماد ذلك الطلب وحده ما دام حسابك معتمدًا ونشطًا والتفويض قائمًا؛ لا يمنحك التفويض دورًا أوسع أو صلاحية الوصول إلى دليل الاتصال.</li>
-    </ol>
-    <button type="button" onclick="openWorkspace()" class="q-primary mt-5" aria-label="فتح مساحة الحساب المناسبة لحالة الموافقة والصلاحية">فتح مساحة حسابي</button>
+    <section class="mt-6 rounded-xl border border-[#E6C79C] bg-white p-5" aria-labelledby="guide-receipt-title">
+      <h4 id="guide-receipt-title" class="text-lg font-bold text-[#2B3A32]">قراءة سجل الاعتماد والتحقق من بصمته</h4>
+      <p class="mt-3 leading-8 text-[#2B3A32]">عند وجود قرار نهائي مسجّل، يمكنك من تتبّع طلبك الاطلاع على اسم صاحب القرار وصفته ووقت التسجيل والموافقة أو الرفض والملاحظة وبيانات التفويض إن وجدت. يمكنك تنزيل سجل الاعتماد واستخدام إجراء التحقق لفحص مطابقة بصمة المحتوى للطلب ومرفقاته وتفاصيل القرار المحفوظة.</p>
+      <p class="mt-3 leading-8 text-[#2B3A32]">مطابقة البصمة تعني مطابقة المحتوى المحفوظ للسجل الذي يجري فحصه، ولا تثبت هوية الموقّع أو صحة الطلب رسميًا. إذا اختلفت البصمة، فلا تعتبر السجل مطابقًا للمحتوى الحالي. قد تكون بعض الطلبات القديمة مغلقة دون سجل اعتماد بهذه الآلية؛ لا يُنسب إليها اعتماد رقمي غير موجود.</p>
+      <p class="mt-3 leading-8 font-semibold text-[#B56E45]">سجل الاعتماد محلي وتجريبي، وليس توقيعًا رقميًا معتمدًا قانونيًا أو إثبات هوية موثوقًا أو سجلًا محصّنًا ضد العبث. يستطيع من يتحكم بالمتصفح تعديل البيانات والشفرة وإعادة حساب البصمة.</p>
+    </section>
   </article>
 
-  <article id="guide-admin" class="scroll-mt-6 rounded-2xl border border-[#E6C79C] bg-white p-6 md:p-8" aria-labelledby="guide-admin-title">
-    <h3 id="guide-admin-title" class="text-xl font-bold text-[#2B3A32]">لمدير المنصة: إدارة الموظفين والطلبات</h3>
-    <ol class="mt-4 list-decimal space-y-3 pr-6 leading-8 text-[#2B3A32]">
-      <li><strong>افتح قسم الإدارة:</strong> سجّل الدخول إلى الحساب الإداري الافتراضي باسم المستخدم المخصص له وبيانات الدخول المسلّمة لك، ثم افتح بوابة الموظفين. يُهيّأ هذا الحساب محليًا بصورة مستقلة في كل متصفح، ولا يمثل حسابًا مشتركًا بين الأجهزة.</li>
-      <li><strong>راجع طلبات الموظفين:</strong> وافق على طلب الانضمام أو ارفضه، وعيّن الدور المناسب، ثم أدر تفعيل الحساب أو إيقافه. لا تمنح الصلاحيات الوظيفية إلا لحساب معتمد ونشط. تحمي المنصة آخر مدير معتمد ونشط من فقدان صلاحياته.</li>
-      <li><strong>أدر ملفات الموظفين:</strong> مدير المنصة وحده يستطيع عرض دليل الاتصال وملفات الموظفين وتحديث بياناتها، بما فيها الاسم ووسائل الاتصال والقسم والمسمى الوظيفي والحالة. ميّز الملفات المرتبطة بحسابات دخول عن سجلات الاتصال اليدوية؛ إضافة سجل اتصال لا تنشئ حسابًا، وتغيير بياناته لا يغني عن مراجعة طلب الانضمام.</li>
-      <li><strong>تابع جميع المراحل:</strong> يمكنك تنفيذ المراجعة والمعالجة وتسجيل القرار النهائي لجميع الطلبات المحلية. ويمكنك تفويض القرار النهائي لطلب واحد إلى موظف معتمد ونشط، أو تغيير التفويض أو إلغاؤه قبل إغلاق الطلب. يبقى تعيين الأدوار وإدارة ملفات الموظفين حصرًا بالمدير.</li>
-    </ol>
-    <p class="mt-4 text-sm leading-8 text-[#2B3A32]">بعد فتح لوحة الموظفين، اختر «بوابة الموظفين» من شريط التنقل للوصول إلى قسم الإدارة الخاص بالمدير. لا يتاح قسم الإدارة لمجرد تسجيل حساب موظف أو الحصول على تفويض لطلب واحد.</p>
-    <button type="button" onclick="openWorkspace()" class="q-primary mt-5" aria-label="فتح مساحة الحساب وفق الصلاحيات؛ لوحة الموظفين للحساب الإداري النشط">فتح مساحة حسابي</button>
-  </article>
-
-  <div class="rounded-2xl border border-[#E6C79C] bg-white p-6" aria-labelledby="guide-approval-title">
-    <h3 id="guide-approval-title" class="text-xl font-bold text-[#2B3A32]">تسجيل القرار النهائي والتحقق منه</h3>
-    <p class="mt-3 leading-8 text-[#2B3A32]">عندما يكون الطلب في مرحلة المعالجة، يفتح مدير المنصة أو مسؤول الاعتماد أو الموظف المفوّض لذلك الطلب نموذج القرار النهائي. اختر الموافقة أو الرفض، وأدخل ملاحظة توضح القرار، واكتب اسم صاحب الحساب مطابقًا تمامًا للاسم المسجل، ثم أكّد كلمة المرور وأقرّ بأنك تفهم حدود النسخة التجريبية المحلية.</p>
-    <p class="mt-3 leading-8 text-[#2B3A32]">يحفظ السجل اسم صاحب القرار ودوره ووقت التسجيل والقرار والملاحظة وبيانات التفويض عند وجوده، مع <strong>بصمة المحتوى</strong> المحسوبة بطريقة التجزئة الآمنة ذات ٢٥٦ بت للطلب ومرفقاته وتفاصيل الاعتماد. من تتبع الطلب يمكنك عرض السجل وتنزيله والتحقق من مطابقة البصمة للمحتوى المحفوظ. الطلبات القديمة أو النموذجية المغلقة التي لا تحتوي سجل اعتماد لا تُعدّ معتمدة بهذه الآلية.</p>
-    <p class="mt-3 leading-8 font-semibold text-[#B56E45]">هذا سجل اعتماد محلي تجريبي، وليس توقيعًا رقميًا معتمدًا قانونيًا أو إثبات هوية موثوقًا أو نظامًا محصّنًا ضد العبث. مطابقة بصمة المحتوى لا تثبت هوية الموقّع؛ من يتحكم بالمتصفح يستطيع تعديل البيانات والشفرة وإعادة حساب البصمة.</p>
-  </div>
-
-  <aside class="rounded-2xl border border-[#B56E45] bg-[#F7F4EE] p-6" aria-labelledby="guide-storage-title">
-    <h3 id="guide-storage-title" class="text-lg font-bold text-[#2B3A32]">تجربة تبديل الحسابات وحفظ البيانات</h3>
-    <p class="mt-3 leading-8 text-[#2B3A32]">للتجربة، استخدم تبويبًا واحدًا في المتصفح نفسه وعلى عنوان الموقع نفسه: سجّل حساب مواطن وقدّم طلبًا، ثم اخرج وسجّل حساب موظف مع بيانات القسم والعمل. اخرج وادخل كمدير لمراجعة طلب الانضمام وتعيين الدور، ثم عد إلى حساب الموظف لتنفيذ الإجراء المسموح، وإلى حساب المواطن لمتابعة التحديث. تسجيل موظف على حاسوب آخر لن يُظهر طلب انضمامه لدى المدير في متصفحك؛ لا توجد مشاركة فعلية للبيانات بين الأجهزة أو المتصفحات.</p>
-    <p class="mt-3 leading-8 text-[#2B3A32]">في المتصفح العادي، تبقى البيانات والجلسة بعد التحديث والإغلاق وإعادة الفتح ما دامت بيانات الموقع محفوظة، ويظل تسجيل الخروج نافذًا بعد التحديث. قد يحذف التصفح الخاص البيانات عند إغلاقه، ويؤدي مسح بيانات الموقع إلى فقدان الحسابات والطلبات والسجلات. قد يمنع المتصفح التخزين أو تمتلئ مساحته؛ عند ظهور خطأ لا تفترض أن العملية حُفظت. الرقم المرجعي أو تنزيل سجل الاعتماد وحده لا يستعيد البيانات المحذوفة.</p>
+  <aside id="guide-storage" class="scroll-mt-6 rounded-2xl border border-[#B56E45] bg-[#F7F4EE] p-6" aria-labelledby="guide-storage-title">
+    <h3 id="guide-storage-title" class="text-lg font-bold text-[#2B3A32]">حفظ بياناتك وحدود التجربة المحلية</h3>
+    <p class="mt-3 leading-8 text-[#2B3A32]">استخدم المتصفح نفسه وعنوان الموقع نفسه للوصول إلى حسابك وطلباتك. لا يوجد خادم مشترك أو مزامنة بين الأجهزة والمتصفحات، ولا تصل طلبات هذه النسخة إلى البلدية. فتح الموقع على جهاز آخر لا ينقل حسابك أو طلباتك إليه.</p>
+    <p class="mt-3 leading-8 text-[#2B3A32]">في المتصفح العادي، تبقى البيانات والجلسة بعد التحديث والإغلاق وإعادة الفتح ما دامت بيانات الموقع محفوظة، ويظل تسجيل الخروج نافذًا بعد التحديث. قد يحذف التصفح الخاص البيانات عند إغلاقه، ويؤدي مسح بيانات الموقع إلى فقدان الحسابات والطلبات والمرفقات والسجلات.</p>
+    <p class="mt-3 leading-8 text-[#2B3A32]">قد يمنع المتصفح التخزين أو تمتلئ مساحته. عند ظهور رسالة خطأ، اقرأها ولا تفترض نجاح العملية. لا يحفظ الرقم المرجعي وحده نسخة من الطلب، ولا يعيد تنزيل سجل الاعتماد بيانات الموقع المحذوفة. لا ترفع وثائق حساسة ولا تستخدم كلمة مرور تستعملها في خدمات أخرى.</p>
   </aside>
 
-  <div class="rounded-2xl border border-[#E6C79C] bg-white p-6" aria-labelledby="guide-faq-title">
+  <article id="guide-faq" class="scroll-mt-6 rounded-2xl border border-[#E6C79C] bg-white p-6" aria-labelledby="guide-faq-title">
     <h3 id="guide-faq-title" class="mb-4 text-xl font-bold text-[#2B3A32]">أسئلة شائعة</h3>
     <div class="divide-y divide-[#E6C79C] text-[#2B3A32]">
       <details class="py-4">
-        <summary class="cursor-pointer font-semibold">هل اختيار تسجيل الموظف يمنحني صلاحية أو يثبت هويتي؟</summary>
-        <p class="mt-3 leading-8">لا. التسجيل يرسل طلب انضمام محليًا؛ يمكنك الدخول لمعرفة حالته، ولا تُمنح صلاحيات العمل إلا بعد موافقة المدير وتعيين دور وتفعيل الحساب. الدور والتفويض محاكاة داخل المتصفح، ولا يثبتان صفة وظيفية رسمية.</p>
+        <summary class="cursor-pointer font-semibold">هل يُعدّ إرسال الطلب هنا تقديمًا رسميًا إلى البلدية؟</summary>
+        <p class="mt-3 leading-8">لا. تُحفظ الطلبات في متصفحك للتجربة فقط، ولا تُرسل إلى البلدية. تحقّق من القنوات الرسمية قبل الاعتماد على أي إجراء أو متطلب للخدمة.</p>
       </details>
       <details class="py-4">
-        <summary class="cursor-pointer font-semibold">هل بياناتي وسجل الاعتماد محميان من العبث؟</summary>
-        <p class="mt-3 leading-8">لا توفر التجربة حماية إنتاجية أو توقيعًا قانونيًا معتمدًا. يستطيع من يتحكم بالمتصفح الاطلاع على البيانات وتعديلها؛ بصمة المحتوى أداة لفحص المطابقة وليست ضمانًا للهوية أو منع التلاعب. تجنب الوثائق الحساسة وكلمات المرور المستخدمة في خدمات أخرى.</p>
+        <summary class="cursor-pointer font-semibold">لماذا لا تظهر طلبات في «طلباتي»؟</summary>
+        <p class="mt-3 leading-8">تعرض القائمة طلباتك الفعلية المرتبطة بالحساب الذي دخلت إليه فقط، ولا تعرض عينات أو طلبات الآخرين. إذا لم تقدّم طلبًا، ابدأ من إجراء الطلب الجديد. إذا سبق أن قدّمته، فتأكّد من استخدام حسابك والمتصفح وعنوان الموقع نفسهما ومن ظهور رسالة نجاح الحفظ.</p>
       </details>
       <details class="py-4">
-        <summary class="cursor-pointer font-semibold">لماذا لا أجد حسابي أو طلب موظف على جهاز آخر؟</summary>
-        <p class="mt-3 leading-8">كل متصفح يحتفظ ببياناته ويهيّئ حساب المدير الافتراضي بصورة مستقلة. لا تتزامن الحسابات أو الطلبات بين الأجهزة؛ استخدم المتصفح وعنوان الموقع اللذين بدأت فيهما، وبدّل الحسابات في تبويب واحد للتجربة. لا تتوفر استعادة للحساب عبر خدمة مشتركة.</p>
+        <summary class="cursor-pointer font-semibold">لماذا لا أجد حسابي أو طلباتي على جهاز آخر؟</summary>
+        <p class="mt-3 leading-8">لكل متصفح بياناته المحلية المستقلة، ولا تتزامن الحسابات أو الطلبات بين الأجهزة. عد إلى المتصفح وعنوان الموقع اللذين بدأت فيهما؛ ولا تتوفر استعادة للحساب عبر خدمة مشتركة.</p>
       </details>
       <details class="py-4">
-        <summary class="cursor-pointer font-semibold">هل إضافة سجل في دليل الاتصال تعني الموافقة على حساب الموظف؟</summary>
-        <p class="mt-3 leading-8">لا. سجلات الاتصال اليدوية لا تنشئ حسابات دخول. يراجع المدير طلب الانضمام ويوافق عليه ويعيّن دوره بصورة منفصلة، وهو وحده يستطيع عرض ملفات الموظفين ودليل الاتصال وتحديثهما داخل بوابة الموظفين؛ لا يمنح التفويض لطلب واحد هذه الصلاحية.</p>
+        <summary class="cursor-pointer font-semibold">هل إغلاق الطلب أو مطابقة بصمته يثبت الموافقة الرسمية؟</summary>
+        <p class="mt-3 leading-8">لا. قد يكون القرار المسجّل موافقة أو رفضًا؛ اقرأ تفاصيله. البصمة تفحص مطابقة المحتوى المحلي، ولا تثبت هوية صاحب القرار أو تمنح السجل حجية توقيع قانوني، ولا تمنع تعديل البيانات بواسطة من يتحكم بالمتصفح.</p>
       </details>
       <details class="py-4">
         <summary class="cursor-pointer font-semibold">هل تصلني إشعارات خارج المنصة؟</summary>
-        <p class="mt-3 leading-8">لا تُرسل النسخة المحلية إشعارات بريدية أو رسائل نصية أو رسائل واتساب، ولا رسائل تحقق أو إعادة تعيين كلمة المرور. تابع حالة طلب الانضمام والطلبات والقرارات داخل المنصة في المتصفح نفسه.</p>
+        <p class="mt-3 leading-8">لا تُرسل النسخة المحلية إشعارات بريدية أو رسائل نصية أو رسائل واتساب، ولا رسائل تحقق أو إعادة تعيين كلمة المرور. تابع تحديثات طلباتك والقرارات من «طلباتي» داخل المتصفح نفسه.</p>
+      </details>
+      <details class="py-4">
+        <summary class="cursor-pointer font-semibold">كيف أستخدم التجربة على جهاز مشترك؟</summary>
+        <p class="mt-3 leading-8">تجنّب إدخال معلومات حساسة، وسجّل الخروج عند الانتهاء. تسجيل الخروج ينهي الجلسة لكنه لا يحذف بيانات الموقع؛ هذه النسخة لا توفر حماية إنتاجية لبيانات المتصفح. مسح بيانات الموقع يفقدك الحسابات والطلبات المحلية.</p>
       </details>
     </div>
-  </div>
+  </article>
 </section>
 
   </main>
+  <button id="backToTop" type="button" onclick="goBackToTop()" class="q-back-top hidden" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
   <!-- Footer -->
   <footer class="bg-[#2B3A32] text-[#E6C79C] text-xs py-4 text-center border-t border-[#B56E45]/40">
@@ -1032,8 +1015,11 @@
 function accountSafeId(value) {
   return typeof value === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(value);
 }
+function accountStaffRoles() {
+  return ['reviewer', 'field_officer', 'approver', 'accounting', 'engineering', 'admin'];
+}
 function accountStaffRole(role) {
-  return ['admin', 'reviewer', 'field_officer', 'approver'].includes(role);
+  return accountStaffRoles().includes(role);
 }
 function accountEmail(value) {
   return String(value || '').trim().toLowerCase();
@@ -1065,7 +1051,7 @@ function validateState(value) {
   result.accounts = value.accounts.map(original => {
     if (!original || !accountSafeId(original.id) || ids.has(original.id) || typeof original.name !== 'string' || typeof original.email !== 'string' || !/^[a-f0-9]{32}$/.test(original.salt) || !/^[a-f0-9]{64}$/.test(original.hash) || original.rounds !== PASSWORD_ROUNDS) throw new Error('invalid-account');
     ids.add(original.id);
-    if (!['citizen', 'admin', 'reviewer', 'field_officer', 'approver'].includes(original.role) && !(legacy && original.role === 'employee')) throw new Error('invalid-account-role');
+    if (original.role !== 'citizen' && !accountStaffRole(original.role) && !(legacy && original.role === 'employee')) throw new Error('invalid-account-role');
     const account = {...original, email: accountEmail(original.email)};
     if (original.phone !== undefined && typeof original.phone !== 'string') throw new Error('invalid-account-phone');
     account.phone = original.phone || '';
@@ -1184,7 +1170,7 @@ function isAdmin() {
   return Boolean(activeEmployee(account) && account.role === 'admin');
 }
 function roleName(role) {
-  return ({citizen: 'مواطن', admin: 'مدير المنصة', reviewer: 'موظف المراجعة', field_officer: 'موظف المعالجة الميدانية', approver: 'مسؤول الاعتماد'})[role] || 'دور غير معتمد';
+  return ({citizen: 'مواطن', admin: 'مدير المنصة', reviewer: 'موظف المراجعة', field_officer: 'موظف المعالجة الميدانية', approver: 'مسؤول الاعتماد', accounting: 'موظف المحاسبة', engineering: 'موظف الهندسة'})[role] || 'دور غير معتمد';
 }
 function canAdvanceStage(request) {
   const account = currentUser();
@@ -1210,7 +1196,7 @@ function renderAccountProfile() {
   const staff = accountStaffRole(account.role);
   const citizenActions = !staff ? '<button type="button" onclick="switchTab(\'myrequests\')" class="q-primary">طلباتي</button><button type="button" onclick="startCitizenService()" class="q-secondary">تقديم طلب جديد</button>' : '';
   const staffActions = activeEmployee(account) ? '<button type="button" onclick="switchTab(\'dashboard\')" class="q-primary">لوحة الموظف</button><button type="button" onclick="switchTab(\'officer\')" class="q-secondary">بوابة الموظفين</button>' : '';
-  box.innerHTML = `<p class="font-extrabold mb-1">مرحباً، ${escapeHtml(account.name)}</p><p class="text-sm text-gray-600 mb-2"><bdi>${escapeHtml(account.email || 'بريد غير مسجل')}</bdi> · ${escapeHtml(roleName(account.role))}</p>${staff ? `<p class="text-sm mb-2">${escapeHtml(account.department || 'غير محدد')} · ${escapeHtml(account.job || 'غير محدد')}</p><p class="text-sm font-bold mb-3">حالة طلب الانضمام: ${escapeHtml(accountApprovalLabel(account.approvalStatus))}</p>${account.approvalStatus === 'pending' ? '<p class="text-sm text-amber-900 leading-7 mb-3">يمكنك متابعة حالة طلب انضمامك من حسابك. لا تتاح صلاحيات الموظفين قبل موافقة المدير وتعيين الدور.</p>' : ''}` : ''}<p class="text-xs text-gray-500 leading-6 mb-3">هذا الحساب والبيانات محفوظان في هذا المتصفح فقط. الصلاحيات محاكاة محلية وليست تحققاً حكومياً من الهوية.</p><div class="flex flex-wrap gap-2">${citizenActions}${staffActions}<button type="button" onclick="logout()" class="q-secondary">تسجيل الخروج</button></div>`;
+  box.innerHTML = `<p class="font-extrabold mb-1">مرحباً، ${escapeHtml(account.name)}</p><p class="text-sm text-gray-600 mb-2"><bdi>${escapeHtml(account.email || 'بريد غير مسجل')}</bdi> · ${escapeHtml(roleName(account.role))}</p>${staff ? `<p class="text-sm mb-2">${escapeHtml(account.department || 'غير محدد')} · ${escapeHtml(account.job || 'غير محدد')}</p><p class="text-sm font-bold mb-3">حالة طلب الانضمام: ${escapeHtml(accountApprovalLabel(account.approvalStatus))}</p>${account.approvalStatus === 'pending' ? '<p class="text-sm text-amber-900 leading-7 mb-3">يمكنك متابعة حالة طلب انضمامك من حسابك. لا تتاح صلاحيات الموظفين قبل موافقة المدير وتعيين الدور.</p>' : ''}` : ''}<p class="text-xs text-gray-500 leading-6 mb-3">هذا الحساب والبيانات محفوظان في هذا المتصفح فقط. الصلاحيات محاكاة محلية وليست تحققاً حكومياً من الهوية.</p><div class="flex flex-wrap gap-2">${citizenActions}${staffActions}<button type="button" onclick="logout()" class="q-secondary">تسجيل الخروج</button></div>${staff ? accountGuideMarkup(account) : ''}`;
 }
 function accountRefreshLatest() {
   const before = sessionFingerprint();
@@ -1364,7 +1350,7 @@ function renderDirectory() {
   if ($('employeeCount')) $('employeeCount').textContent = '(' + new Intl.NumberFormat('ar-SY').format(state.employees.length) + ')';
   $('employeeList').innerHTML = profiles.length ? profiles.map(profile => {
     const account = profile.accountId && state.accounts.find(item => item.id === profile.accountId);
-    const staffControls = account ? `<div class="mt-4 pt-3 border-t border-gray-100 space-y-3"><div><label for="staffRole_${escapeHtml(account.id)}" class="block text-sm font-bold mb-1">الدور الوظيفي</label><select id="staffRole_${escapeHtml(account.id)}" class="q-input">${['reviewer', 'field_officer', 'approver', 'admin'].map(role => `<option value="${role}"${account.role === role ? ' selected' : ''}>${escapeHtml(roleName(role))}</option>`).join('')}</select></div>${account.approvalStatus !== 'approved' ? `<div><label for="staffRejectReason_${escapeHtml(account.id)}" class="block text-sm font-bold mb-1">سبب الرفض (اختياري)</label><input id="staffRejectReason_${escapeHtml(account.id)}" type="text" maxlength="1000" class="q-input" placeholder="توضيح إداري موجز" /></div>` : ''}<div class="flex flex-wrap gap-2">${account.approvalStatus !== 'approved' ? `<button type="button" data-action="approve-staff" data-account="${escapeHtml(account.id)}" class="q-primary">اعتماد الانضمام والدور</button><button type="button" data-action="reject-staff" data-account="${escapeHtml(account.id)}" class="q-secondary">رفض طلب الانضمام</button>` : `<button type="button" data-action="assign-role" data-account="${escapeHtml(account.id)}" class="q-secondary">حفظ الدور المختار</button>`}<button type="button" data-action="toggle-staff" data-account="${escapeHtml(account.id)}" class="q-secondary">${account.status === 'active' ? 'إيقاف الحساب' : 'تنشيط الحساب'}</button></div></div>` : '';
+    const staffControls = account ? `<div class="mt-4 pt-3 border-t border-gray-100 space-y-3"><div><label for="staffRole_${escapeHtml(account.id)}" class="block text-sm font-bold mb-1">الدور الوظيفي</label><select id="staffRole_${escapeHtml(account.id)}" class="q-input">${accountStaffRoles().map(role => `<option value="${role}"${account.role === role ? ' selected' : ''}>${escapeHtml(roleName(role))}</option>`).join('')}</select></div>${account.approvalStatus !== 'approved' ? `<div><label for="staffRejectReason_${escapeHtml(account.id)}" class="block text-sm font-bold mb-1">سبب الرفض (اختياري)</label><input id="staffRejectReason_${escapeHtml(account.id)}" type="text" maxlength="1000" class="q-input" placeholder="توضيح إداري موجز" /></div>` : ''}<div class="flex flex-wrap gap-2">${account.approvalStatus !== 'approved' ? `<button type="button" data-action="approve-staff" data-account="${escapeHtml(account.id)}" class="q-primary">اعتماد الانضمام والدور</button><button type="button" data-action="reject-staff" data-account="${escapeHtml(account.id)}" class="q-secondary">رفض طلب الانضمام</button>` : `<button type="button" data-action="assign-role" data-account="${escapeHtml(account.id)}" class="q-secondary">حفظ الدور المختار</button>`}<button type="button" data-action="toggle-staff" data-account="${escapeHtml(account.id)}" class="q-secondary">${account.status === 'active' ? 'إيقاف الحساب' : 'تنشيط الحساب'}</button></div></div>` : '';
     return `<article class="rounded-2xl border border-[#E6C79C]/60 p-4 bg-white"><div class="flex flex-wrap justify-between items-start gap-2 mb-2"><h4 class="font-extrabold text-lg">${escapeHtml(profile.name)}</h4><span class="text-xs px-2 py-1 rounded-full ${profile.status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-700'}">${escapeHtml(accountStatusLabel(profile.status))}</span></div><p class="text-xs font-bold text-[#B56E45] mb-2">${account ? 'ملف مرتبط بحساب دخول' : 'سجل تواصل يدوي — لا يوجد حساب دخول'}</p><p class="text-sm text-gray-600">${escapeHtml(profile.department)} · ${escapeHtml(profile.job)}</p><p class="text-sm text-gray-600 mt-2">الهاتف: <bdi>${escapeHtml(profile.phone || 'غير مسجل')}</bdi></p><p class="text-sm text-gray-600">البريد: <bdi>${escapeHtml(profile.email || 'غير مسجل')}</bdi></p>${account ? `<p class="text-sm mt-2">الدور: ${escapeHtml(roleName(account.role))}</p><p class="text-sm font-bold">حالة الاعتماد: ${escapeHtml(accountApprovalLabel(account.approvalStatus))}</p>${account.approvalStatus === 'rejected' ? `<p class="text-sm text-red-800 mt-2">سبب الرفض: ${escapeHtml(account.rejectionReason || 'لم يُستكمل اعتماد الانضمام من المسؤول.')}</p>` : ''}` : '<p class="text-sm mt-2">الدور والاعتماد: غير منطبقين على سجل تواصل يدوي.</p>'}<div class="flex flex-wrap gap-2 mt-4"><button type="button" data-action="edit-employee" data-employee="${escapeHtml(profile.id)}" class="q-secondary">تعديل بيانات التواصل</button>${account ? '<span class="text-xs text-gray-500 self-center">لا يُحذف الملف المرتبط؛ استخدم إيقاف الحساب.</span>' : `<button type="button" data-action="delete-employee" data-employee="${escapeHtml(profile.id)}" class="q-secondary text-red-700">حذف السجل اليدوي</button>`}</div>${staffControls}</article>`;
   }).join('') : '<p class="col-span-full text-sm text-gray-500 rounded-xl border border-dashed border-[#E6C79C] p-5">لا توجد ملفات مطابقة للبحث.</p>';
 }
@@ -1507,6 +1493,73 @@ function toggleEmployeeStatus(id) {
   if (!accountCommitAdmin(next, before)) return;
   if (isAdmin()) message('employeeMessage', status === 'active' ? 'نُشّط الحساب محلياً. تبقى صلاحياته مرتبطة بحالة الاعتماد والدور.' : 'أُوقف الحساب محلياً ومنعت صلاحياته وتسجيل دخوله.');
   else notice('أُوقف الحساب الحالي وأُغلقت واجهات الإدارة. يمكنك الدخول بحساب نشط آخر.');
+}
+
+function accountGuideMarkup(account) {
+  if (!account || !accountStaffRole(account.role)) return '';
+
+  const approvedActive = !!activeEmployee(account);
+  const authorizedAdmin = account.role === 'admin' && approvedActive;
+  const summary = authorizedAdmin ? 'دليل مدير المنصة' : 'دليل الموظف';
+  const currentRole = escapeHtml(roleName(account.role));
+
+  const staffContent = approvedActive ? `
+    <section class="mt-4 rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4" aria-labelledby="profile-guide-workspace-title">
+      <h4 id="profile-guide-workspace-title" class="font-bold text-[#2B3A32]">مساحة العمل بعد الموافقة والتفعيل</h4>
+      <p class="mt-2 leading-8 text-[#2B3A32]">دور حسابك الحالي: <strong>${currentRole}</strong>. تفتح «لوحة الموظفين» بعد الدخول لعرض ملخص العمل المحلي، وتتيح «بوابة الموظفين» الاطلاع على قائمة الطلبات المحفوظة في هذا المتصفح وفتح تفاصيلها. قد تتضمن القائمة طلبات اختبار محفوظة ومميّزة للتجربة؛ لا تظهر هذه العينات للزائر أو المواطن.</p>
+      <p class="mt-2 leading-8 text-[#2B3A32]">يتطلب كل إجراء بقاء الحساب معتمدًا ونشطًا والصلاحية المناسبة للطلب ومرحلته. إذا تغيّرت موافقة الحساب أو حالته أو دوره، فلا تعتمد على صفحة مفتوحة سابقًا؛ راجع حالة حسابك قبل متابعة العمل.</p>
+      <ul class="mt-3 list-disc space-y-2 pr-6 leading-8 text-[#2B3A32]">
+        <li><strong>موظف المراجعة:</strong> ينقل الطلب من «تقديم الطلب» إلى «المراجعة الأولية» بعد مراجعة معلوماته، ولا يملك تلقائيًا إجراء المعالجة أو القرار النهائي.</li>
+        <li><strong>موظف المعالجة الميدانية:</strong> ينقل الطلب من «المراجعة الأولية» إلى «الكشف / المعالجة». هذه معالجة تجريبية محلية وليست كشفًا ميدانيًا فعليًا.</li>
+        <li><strong>مسؤول الاعتماد:</strong> يسجّل القرار النهائي لطلب بلغ «الكشف / المعالجة»؛ الانتقال إلى «القرار والإغلاق» يتطلب قرارًا مسجّلًا، لا إجراء نقل عام.</li>
+        <li><strong>المحاسبة والهندسة:</strong> تتيح هاتان الصلاحيتان عرض قائمة الطلبات وتفاصيلها بعد الموافقة والتفعيل، دون صلاحية تلقائية لنقل المراحل أو تسجيل القرار النهائي أو الوصول إلى دليل الموظفين. لا تتضمن النسخة نظام محاسبة أو دفع أو نظامًا هندسيًا مستقلًا.</li>
+      </ul>
+    </section>
+    <section class="mt-4" aria-labelledby="profile-guide-delegation-title">
+      <h4 id="profile-guide-delegation-title" class="font-bold text-[#2B3A32]">التفويض والقرار النهائي</h4>
+      <p class="mt-2 leading-8 text-[#2B3A32]">يمكن لمدير المنصة تفويض القرار النهائي لطلب محدد إلى أي موظف معتمد ونشط، بما في ذلك المحاسبة والهندسة. لا ينشئ التفويض دورًا أوسع أو صلاحية لنقل المراحل أو الوصول إلى دليل الموظفين، ولا يسري على طلب آخر. يجوز تغييره أو إلغاؤه قبل إغلاق الطلب؛ لا تنفّذ القرار إلا إذا كان التفويض قائمًا لحسابك والطلب في مرحلة المعالجة.</p>
+      <p class="mt-2 leading-8 text-[#2B3A32]">عندما تكون مخوّلًا بالقرار النهائي، اختر الموافقة أو الرفض، واكتب ملاحظة توضّح السبب، وأدخل اسمك مطابقًا للاسم المسجّل، وأعد تأكيد كلمة مرور حسابك داخل نموذج القرار، ثم أقرّ بفهم حدود التجربة المحلية. انتظر نجاح الحفظ قبل اعتبار الطلب مغلقًا؛ تغيير الحساب أو الصلاحية أو محتوى الطلب أثناء العملية قد يمنع إتمامها.</p>
+      <p class="mt-2 leading-8 text-[#2B3A32]">يحفظ سجل الاعتماد هوية صاحب القرار ودوره ووقت التسجيل والقرار والملاحظة ومصدر التفويض إن وجد، مع بصمة محتوى تشمل الطلب ومرفقاته وتفاصيل الاعتماد. يمكن عرض السجل والتحقق من بصمته وتنزيله من تتبّع الطلب. الطلب القديم المغلق دون هذا السجل لا يُعدّ معتمدًا بهذه الآلية.</p>
+    </section>` : `
+    <section class="mt-4 rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4" aria-labelledby="profile-guide-pending-title">
+      <h4 id="profile-guide-pending-title" class="font-bold text-[#2B3A32]">متابعة طلب الانضمام وحالة الحساب</h4>
+      <p class="mt-2 leading-8 text-[#2B3A32]">يمكنك الدخول إلى حسابك بعد التسجيل للاطلاع على حالة طلب الانضمام وبيانات ملفك من «الحساب». لا يتيح التسجيل وحده الاطلاع على الطلبات أو لوحة الموظفين أو بوابتهم، ولا يثبت صفة وظيفية رسمية.</p>
+      <ol class="mt-3 list-decimal space-y-2 pr-6 leading-8 text-[#2B3A32]">
+        <li>راجع بياناتك وبيانات القسم والمسمى الوظيفي الظاهرة في ملفك، وتابع حالة طلبك من الحساب نفسه.</li>
+        <li>إذا كان الطلب قيد الانتظار، انتظر مراجعة مدير المنصة وتعيين الدور؛ لا يمكنك اعتماد طلبك بنفسك أو منح نفسك دور الإدارة.</li>
+        <li>إذا كان الطلب مرفوضًا أو الحساب موقوفًا، فلا تتوفر صلاحيات العمل. تعتمد أي مراجعة أو إعادة تفعيل على مدير المنصة داخل هذه النسخة المحلية.</li>
+        <li>بعد الموافقة وتفعيل الحساب، تصبح مساحة العمل متاحة وفق الدور المعيّن. تابع الحالة هنا؛ لا توجد إشعارات خارج المنصة أو مزامنة مع جهاز آخر.</li>
+      </ol>
+    </section>`;
+
+  const adminContent = authorizedAdmin ? `
+    <section id="profile-guide-admin" class="mt-5 scroll-mt-6 rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4" aria-labelledby="profile-guide-admin-title">
+      <h3 id="profile-guide-admin-title" class="text-lg font-bold text-[#2B3A32]">إرشادات مدير المنصة</h3>
+      <ol class="mt-3 list-decimal space-y-3 pr-6 leading-8 text-[#2B3A32]">
+        <li><strong>راجع طلبات الانضمام:</strong> افتح قسم الإدارة داخل «بوابة الموظفين»، وراجع الطلب قبل الموافقة أو الرفض. عيّن الدور الملائم عند الموافقة أو عند تغيير الدور لاحقًا؛ تعيين المراجعة والمعالجة الميدانية والاعتماد والمحاسبة والهندسة والإدارة محصور بالمدير، ولا تتاح صلاحيات الموظفين إلا للحساب المعتمد والنشط.</li>
+        <li><strong>أدر حالة الحساب:</strong> راجع التفعيل أو الإيقاف بحسب الحاجة. تحمي المنصة آخر مدير معتمد ونشط من خفض دوره أو رفضه أو إيقافه؛ لا يمكن ترك الإدارة دون مدير بهذه الصفة.</li>
+        <li><strong>أدر الملفات في موضعها الخاص:</strong> ملفات الموظفين ودليل الاتصال داخل قسم الإدارة في البوابة، وليست قسمًا عامًا. المدير وحده يطّلع على بيانات الاتصال والقسم والمسمى الوظيفي والحالة ويديرها. ميّز الملف المرتبط بحساب دخول عن سجل الاتصال اليدوي أو القديم؛ إضافة سجل اتصال لا تنشئ حسابًا ولا تعتمد طلب انضمام.</li>
+        <li><strong>نفّذ الإجراءات ضمن المرحلة:</strong> يمكنك نقل الطلب من التقديم إلى المراجعة ومن المراجعة إلى المعالجة. لإغلاق طلب في مرحلة المعالجة، سجّل قرارًا نهائيًا بالموافقة أو الرفض وفق المتطلبات المبينة في هذا الدليل؛ لا يُستبدل القرار بنقل عام للمرحلة.</li>
+        <li><strong>اضبط التفويض لكل طلب:</strong> يمكنك تفويض القرار النهائي لطلب واحد إلى موظف معتمد ونشط، وتغيير التفويض أو إلغاؤه قبل الإغلاق. لا يُقبل المواطن أو طالب الانضمام أو الحساب المرفوض أو الموقوف مفوّضًا. التفويض لا يمنح إدارة الموظفين أو دليل الاتصال أو دورًا أوسع، ولا يمنح المحاسبة أو الهندسة صلاحيات تلقائية إضافية.</li>
+        <li><strong>استوفِ متطلبات الاعتماد:</strong> اختر القرار واكتب ملاحظة تفسيرية واسمك المسجّل، وأعد تأكيد كلمة مرور حسابك في النموذج، وأقرّ بحدود السجل المحلي. تحقّق من نجاح حفظ القرار وبصمة المحتوى التي تشمل الطلب والمرفقات وتفاصيل الاعتماد ومصدر التفويض، ولا تنسب سجلًا رقميًا جديدًا إلى طلب قديم مغلق لا يحتويه.</li>
+      </ol>
+      <p class="mt-3 text-sm leading-8 text-[#2B3A32]">الحساب الإداري وطلباته وملفات الموظفين محلية لهذا المتصفح. وجود حساب إداري على جهاز آخر لا ينقل إليه البيانات أو طلبات الانضمام، ولا يتيح إدارة مشتركة بين الأجهزة.</p>
+    </section>` : '';
+
+  return `<details id="accountUsageGuide" class="mt-6 rounded-2xl border border-[#E6C79C] bg-white p-5 text-[#2B3A32]" dir="rtl" aria-label="${summary}">
+    <summary class="cursor-pointer text-lg font-bold">${summary}</summary>
+    <div id="profile-guide-employee" class="mt-4 scroll-mt-6" aria-label="إرشادات حساب الموظف الحالي">
+      <p class="leading-8">هذا دليل حسابك بعد التسجيل. تستند مساحة العمل إلى حالة الموافقة والتفعيل والدور المعيّن؛ الدليل لا يمنح صلاحية إضافية، وتبقى إجراءات الحساب في ملفك ومساحة العمل المسموح بها.</p>
+      ${staffContent}
+      ${adminContent}
+      <aside class="mt-5 rounded-xl border border-[#B56E45] bg-[#F7F4EE] p-4" aria-labelledby="profile-guide-limits-title">
+        <h4 id="profile-guide-limits-title" class="font-bold text-[#2B3A32]">حدود البيانات وسجل الاعتماد</h4>
+        <p class="mt-2 leading-8">هذه نسخة تجريبية غير رسمية بلا خادم مشترك. الحسابات والطلبات والمرفقات وسجلات الاعتماد محفوظة في المتصفح نفسه وعلى عنوان الموقع نفسه؛ لا تتزامن بين الأجهزة، ولا تُرسل الطلبات إلى البلدية. تجنّب البيانات الحساسة، واستخدم تبويبًا واحدًا أثناء تجربة سير العمل، وسجّل الخروج على الأجهزة المشتركة.</p>
+        <p class="mt-2 leading-8">تبقى البيانات في المتصفح العادي بعد التحديث وإعادة الفتح ما دامت بيانات الموقع محفوظة. قد يحذف التصفح الخاص البيانات عند إغلاقه، ويؤدي مسح بيانات الموقع إلى فقدانها. عند تعذّر التخزين أو امتلائه لا تفترض نجاح العملية؛ انتظر رسالة الحفظ وتحقّق من الحالة قبل إعادة المحاولة. الرقم المرجعي أو سجل الاعتماد المنزّل لا يستعيدان بيانات الموقع المحذوفة.</p>
+        <p class="mt-2 leading-8 font-semibold text-[#B56E45]">سجل الاعتماد وبصمته ليسا توقيعًا رقميًا معتمدًا قانونيًا أو إثبات هوية موثوقًا أو نظامًا محصّنًا ضد العبث. يستطيع من يتحكم بالمتصفح الاطلاع على البيانات وتعديلها وإعادة حساب البصمة؛ مطابقتها تفحص المحتوى ولا تثبت هوية الموقّع أو صحة القرار رسميًا.</p>
+      </aside>
+    </div>
+  </details>`;
 }
 
     let approvalGeneration = 0;
@@ -1714,13 +1767,16 @@ function toggleEmployeeStatus(id) {
 
     let selectedPublicService = null;
     const PUBLIC_TABS = ['home','services','news','about','contact','guide','auth'];
+    const PUBLIC_GUIDE_ANCHORS = ['guide-citizen','guide-stages','guide-storage','guide-faq'];
 
     function workspaceTab() {
       const user = currentUser();
       return user?.role === 'citizen' ? 'myrequests' : isEmployee() ? 'dashboard' : user ? 'auth' : 'home';
     }
     function canOpenTab(tab) {
-      if (['guide-citizen','guide-employee','guide-admin'].includes(tab)) tab = 'guide';
+      if (tab === 'guide-employee') return Boolean(currentUser() && accountStaffRole(currentUser().role));
+      if (tab === 'guide-admin') return isAdmin();
+      if (PUBLIC_GUIDE_ANCHORS.includes(tab)) tab = 'guide';
       if (tab === 'directory') tab = 'officer';
       if (PUBLIC_TABS.includes(tab)) return true;
       if (['dashboard','officer'].includes(tab)) return isEmployee();
@@ -1728,14 +1784,20 @@ function toggleEmployeeStatus(id) {
       return tab === 'track' && Boolean(currentUser()?.role === 'citizen' || isEmployee());
     }
     function switchTab(tab) {
-      const anchor = ['guide-citizen','guide-employee','guide-admin'].includes(tab) ? tab : null;
-      if (anchor) tab = 'guide';
+      const requested = tab, privateGuide = ['guide-employee','guide-admin'].includes(tab);
+      let anchor = PUBLIC_GUIDE_ANCHORS.includes(tab) ? tab : null;
+      if (privateGuide) {
+        accountRefreshLatest();
+        if (canOpenTab(tab)) anchor = tab === 'guide-admin' ? 'profile-guide-admin' : 'profile-guide-employee';
+        tab = 'auth';
+      } else if (anchor) tab = 'guide';
       if (tab === 'directory') tab = 'officer';
       if (![...PUBLIC_TABS,'dashboard','submit','myrequests','track','officer'].includes(tab)) tab = 'home';
       if (!PUBLIC_TABS.includes(tab) || tab === 'auth') accountRefreshLatest();
-      if (!canOpenTab(tab)) {
-        tab = workspaceTab();
-        notice('هذه الواجهة غير متاحة لنوع حسابك الحالي. تظهر لك الخدمات والإجراءات المخصصة لصلاحياتك فقط.',true);
+      if (!canOpenTab(tab)) tab = workspaceTab();
+      if (PUBLIC_TABS.includes(tab) && !storageProblem) {
+        $('globalMessage').textContent = '';
+        $('globalMessage').className = 'hidden';
       }
       currentTab = tab;
       document.querySelectorAll('main > section').forEach(section => section.classList.toggle('hidden',section.id !== 'tab-' + tab));
@@ -1744,14 +1806,18 @@ function toggleEmployeeStatus(id) {
         button.classList.toggle('active',active);
         if (active) button.setAttribute('aria-current','page'); else button.removeAttribute('aria-current');
       });
-      history.replaceState(null,'','#' + (anchor || tab));
+      history.replaceState(null,'','#' + (privateGuide && anchor ? requested : anchor || tab));
       if (tab === 'dashboard') renderDashboard();
       if (tab === 'myrequests') renderMyRequests();
       if (tab === 'submit') updateSubmissionAccess();
       if (tab === 'track') { renderQuickChips(); if ($('trackInput').value.trim()) trackById(); }
       if (tab === 'officer') { renderOfficer(); renderDirectory(); }
       if (tab === 'auth') renderAccountProfile();
-      if (anchor) requestAnimationFrame(() => $(anchor)?.scrollIntoView({block:'start'}));
+      requestAnimationFrame(() => {
+        if (privateGuide && anchor && $('accountUsageGuide')) $('accountUsageGuide').open = true;
+        measureNavigationLayout();
+        if (anchor) $(anchor)?.scrollIntoView({block:'start'});
+      });
     }
     function openAccount() {
       if (currentUser()) switchTab('auth'); else showAuth('login');
@@ -1798,6 +1864,7 @@ function toggleEmployeeStatus(id) {
       if (!canOpenTab('track')) { $('trackInput').value = ''; $('trackResult').innerHTML = ''; $('trackResult').classList.add('hidden'); }
       else if ($('trackInput').value.trim()) trackById();
       if (!canOpenTab(currentTab)) switchTab(workspaceTab());
+      requestAnimationFrame(measureNavigationLayout);
     }
     function renderDashboard() {
       if (!isEmployee()) {
@@ -1839,6 +1906,25 @@ function toggleEmployeeStatus(id) {
       if (!saveState({...state,sessionId:null})) return;
       selectedPublicService = null; $('loginForm').reset(); $('registerForm').reset(); resetAccountViews();
       updateAccountUI(); switchTab('home'); notice('تم تسجيل الخروج والعودة إلى الصفحة العامة. بقيت حساباتك وطلباتك محفوظة في هذا المتصفح.');
+    }
+    function measureNavigationLayout() {
+      const header = document.querySelector('body > header');
+      const height = header ? Math.ceil(header.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty('--qarah-nav-height', height + 'px');
+      updateScrollTools();
+      const guide = $('guideHeader');
+      document.documentElement.style.setProperty('--qarah-guide-height', currentTab === 'guide' && guide ? Math.ceil(guide.getBoundingClientRect().height) + 'px' : '0px');
+    }
+    function updateScrollTools() {
+      const button = $('backToTop');
+      if (button) button.classList.toggle('hidden', window.scrollY < 280);
+      const guide = $('guideHeader'), header = document.querySelector('body > header');
+      if (guide) guide.classList.toggle('is-stuck', currentTab === 'guide' && window.scrollY > 0 && guide.getBoundingClientRect().top <= (header?.getBoundingClientRect().height || 0) + 9);
+    }
+    function goBackToTop() {
+      const heading = document.querySelector('#tab-' + currentTab + ' h2');
+      if (heading) { heading.setAttribute('tabindex','-1'); heading.focus({preventScroll:true}); }
+      window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
     }
 
 
@@ -1904,6 +1990,14 @@ function toggleEmployeeStatus(id) {
     if (storageProblem) notice(storageProblem,true);
     updateAccountUI();
     switchTab(location.hash.slice(1) || 'home');
+    window.addEventListener('scroll',updateScrollTools,{passive:true});
+    window.addEventListener('resize',measureNavigationLayout);
+    if (typeof ResizeObserver !== 'undefined') {
+      const layoutObserver = new ResizeObserver(measureNavigationLayout);
+      for (const element of [document.querySelector('body > header'),$('guideHeader')]) if (element) layoutObserver.observe(element);
+    }
+    if (document.fonts?.ready) document.fonts.ready.then(measureNavigationLayout);
+    measureNavigationLayout();
   </script>
 </body>
 </html>
