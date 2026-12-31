@@ -215,16 +215,16 @@
         <h4 class="text-sm font-extrabold">معلومات مقترحة للطلب</h4>
         <p class="mt-2 text-sm leading-7">حدّد الحي ووصف المكان وطبيعة المشكلة ومدى تكرارها. يمكن إرفاق صورة توضيحية غير حساسة عند الحاجة؛ الصور اختيارية.</p>
       </div>
-      <button type="button" class="q-primary mt-5 self-start" onclick="startCitizenService(&#39;شكوى نظافة وجمع نفايات&#39;)" aria-label="بدء طلب مواطن لخدمة شكوى نظافة وجمع نفايات">بدء طلب الخدمة</button>
+      <button type="button" class="q-primary mt-5 self-start" onclick="startCitizenService(&#39;شكاوى&#39;,&#39;نظافة وجمع نفايات&#39;)" aria-label="بدء طلب مواطن لخدمة شكوى نظافة وجمع نفايات">بدء طلب الخدمة</button>
     </article>
     <article class="flex flex-col rounded-2xl border border-[#E6C79C]/60 bg-white p-6 shadow-sm">
-      <h3 class="text-xl font-extrabold">طلب شهادة سكنية</h3>
+      <h3 class="text-xl font-extrabold">سند إقامة</h3>
       <p class="mt-3 leading-7">لتنظيم معلومات طلب متعلق بالشؤون السكنية ومتابعته في المنصة.</p>
       <div class="mt-4 rounded-xl bg-[#F7F4EE] p-4">
         <h4 class="text-sm font-extrabold">معلومات مقترحة للطلب</h4>
-        <p class="mt-2 text-sm leading-7">اذكر الحي والعنوان والغرض من طلب الشهادة. اكتب المعلومات اللازمة لفهم موضوعك بوضوح.</p>
+        <p class="mt-2 text-sm leading-7">اذكر الحي والعنوان والغرض من طلب سند الإقامة. اكتب المعلومات اللازمة لفهم موضوعك بوضوح.</p>
       </div>
-      <button type="button" class="q-primary mt-5 self-start" onclick="startCitizenService(&#39;طلب شهادة سكنية&#39;)" aria-label="بدء طلب مواطن لخدمة طلب شهادة سكنية">بدء طلب الخدمة</button>
+      <button type="button" class="q-primary mt-5 self-start" onclick="startCitizenService(&#39;سند إقامة&#39;)" aria-label="بدء طلب مواطن لخدمة سند إقامة">بدء طلب الخدمة</button>
     </article>
     <article class="flex flex-col rounded-2xl border border-[#E6C79C]/60 bg-white p-6 shadow-sm">
       <h3 class="text-xl font-extrabold">ترخيص بناء / ترميم</h3>
@@ -251,7 +251,7 @@
         <h4 class="text-sm font-extrabold">معلومات مقترحة للطلب</h4>
         <p class="mt-2 text-sm leading-7">حدّد الحي ومكان المشكلة ونوعها ووقت ملاحظتها إن أمكن. اكتفِ بما يمكنك ملاحظته من مكان آمن.</p>
       </div>
-      <button type="button" class="q-primary mt-5 self-start" onclick="startCitizenService(&#39;إبلاغ عن تسرب مياه / إنارة&#39;)" aria-label="بدء طلب مواطن لخدمة إبلاغ عن تسرب مياه أو إنارة">بدء طلب الخدمة</button>
+      <button type="button" class="q-primary mt-5 self-start" onclick="startCitizenService(&#39;شكاوى&#39;)" aria-label="بدء طلب مواطن لخدمة إبلاغ عن تسرب مياه أو إنارة">بدء طلب الخدمة</button>
     </article>
   </div>
   <div class="flex flex-wrap gap-3" role="group" aria-label="إرشادات الخدمات والعودة">
@@ -375,6 +375,7 @@
       <!-- KPIs -->
       <p id="dashboardScope" class="text-sm text-gray-600"></p>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="kpiGrid"></div>
+      <div id="dashboardCategories" class="bg-white rounded-2xl border border-[#E6C79C]/50 p-5" aria-label="توزيع الطلبات حسب الخدمة"></div>
 
       <!-- Recent Requests Table -->
       <div class="bg-white rounded-2xl shadow-sm border border-[#E6C79C]/50 overflow-hidden">
@@ -430,17 +431,30 @@
             <div>
               <label for="reqType" class="block text-sm font-bold mb-1.5">نوع المعاملة / الشكوى</label>
               <select id="reqType" required class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#B56E45]">
-                <option value="شكوى نظافة وجمع نفايات">شكوى نظافة وجمع نفايات</option>
-                <option value="طلب شهادة سكنية">طلب شهادة سكنية</option>
+                <option value="سند إقامة">سند إقامة</option>
                 <option value="ترخيص بناء / ترميم">ترخيص بناء / ترميم</option>
                 <option value="ترخيص محل تجاري">ترخيص محل تجاري</option>
-                <option value="إبلاغ عن تسرب مياه / إنارة">إبلاغ عن تسرب مياه / إنارة</option>
+                <option value="شكاوى">شكاوى</option>
               </select>
             </div>
             <div>
               <label for="reqArea" class="block text-sm font-bold mb-1.5">الحي / المنطقة في قارة</label>
               <input id="reqArea" maxlength="200" required type="text" placeholder="مثال: حي الدوار، الشارع العام..." class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#B56E45]" />
             </div>
+          </div>
+
+          <div id="complaintTypeField" class="hidden">
+            <label for="reqComplaintType" class="block text-sm font-bold mb-1.5">نوع الشكوى <span class="text-xs text-gray-500">(مطلوب للشكاوى)</span></label>
+            <select id="reqComplaintType" class="q-input" disabled aria-describedby="complaintTypeHint">
+              <option value="">اختر نوع الشكوى</option>
+              <option value="نظافة وجمع نفايات">نظافة وجمع نفايات</option>
+              <option value="مياه">مياه</option>
+              <option value="كهرباء وإنارة">كهرباء وإنارة</option>
+              <option value="مواصلات">مواصلات</option>
+              <option value="تعديات الجوار">تعديات الجوار</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+            <p id="complaintTypeHint" class="text-xs text-gray-600 leading-7 mt-1">اختر التصنيف المناسب، ووضّح موضوع الشكوى في تفاصيل الطلب، خاصة عند اختيار «أخرى».</p>
           </div>
 
           <div>
@@ -493,6 +507,11 @@
           </div>
           <span class="text-xs font-bold bg-[#E6C79C]/40 text-[#2B3A32] px-3 py-1 rounded-full">مساحة العمل · بحسب الصلاحيات المعتمدة</span>
         </div>
+        <div id="officerFilters" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 min-w-0">
+          <div class="min-w-0"><label for="officerSearch" class="block text-sm font-bold mb-1.5">البحث في الطلبات</label><input id="officerSearch" type="search" maxlength="254" class="q-input" placeholder="المرجع أو الاسم أو الموضوع" /></div>
+          <div class="min-w-0"><label for="officerCategory" class="block text-sm font-bold mb-1.5">الخدمة / نوع الشكوى</label><select id="officerCategory" class="q-input"><option value="">جميع الخدمات والأنواع</option></select></div>
+        </div>
+        <p id="officerCount" class="text-sm text-gray-600 mb-3" role="status" aria-live="polite"></p>
         <div id="officerList" class="space-y-4"></div>
         <!-- Insert inside #tab-officer, after #officerList; not a standalone tab. -->
         <p id="portalRoleSummary" class="min-w-0 rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4 mt-5 text-sm text-[#2B3A32] leading-7" role="status" aria-live="polite" aria-atomic="true" style="overflow-wrap:anywhere">تظهر إجراءات بوابة الموظفين بحسب دور حسابك وحالة موافقة المدير. البيانات والإجراءات محفوظة في الخادم المشترك وفق صلاحيات حسابك.</p>
@@ -787,6 +806,9 @@
     const MAX_FILE_SIZE = 1048576;
     const MAX_IMAGES = 3;
     const STAGES = ['تقديم الطلب', 'المراجعة الأولية', 'الكشف / المعالجة', 'القرار والإغلاق'];
+    const REQUEST_TYPES = ['سند إقامة','ترخيص بناء / ترميم','ترخيص محل تجاري','شكاوى'];
+    const COMPLAINT_TYPES = ['نظافة وجمع نفايات','مياه','كهرباء وإنارة','مواصلات','تعديات الجوار','أخرى'];
+    const LEGACY_REQUEST_TYPES = ['شكوى نظافة وجمع نفايات','طلب شهادة سكنية','إبلاغ عن تسرب مياه / إنارة'];
     let storageProblem = '';
     let state;
     let uploadedImages = [];
@@ -809,6 +831,16 @@
       const box = $(id);
       box.textContent = text;
       box.className = 'mt-4 rounded-xl p-3 text-sm ' + (error ? 'bg-red-50 border border-red-200 text-red-800' : 'bg-emerald-50 border border-emerald-200 text-emerald-900');
+    }
+    function requestCategoryLabel(request) {
+      return request.type === 'شكاوى' && COMPLAINT_TYPES.includes(request.complaintType) ? request.type + ' — ' + request.complaintType : request.type;
+    }
+    function updateComplaintTypeField() {
+      const field = $('reqComplaintType'), complaint = $('reqType').value === 'شكاوى';
+      $('complaintTypeField').classList.toggle('hidden',!complaint);
+      field.required = complaint; field.disabled = !complaint;
+      field.setAttribute('aria-required',String(complaint)); field.setCustomValidity('');
+      if (!complaint) field.value = '';
     }
     function statusBadge(stage) {
       return stage === 3 ? 'bg-emerald-100 text-emerald-800' : stage === 2 ? 'bg-amber-100 text-amber-800' : stage === 1 ? 'bg-sky-100 text-sky-800' : 'bg-gray-100 text-gray-800';
@@ -835,7 +867,7 @@
         return;
       }
       const images = request.images.filter(validImage);
-      box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-gray-100"><div><h3 class="text-lg font-extrabold"><bdi>${escapeHtml(request.id)}</bdi> — ${escapeHtml(request.type)}</h3><p class="text-xs text-gray-500">مقدم الطلب: ${escapeHtml(request.name)} | الحي: ${escapeHtml(request.area)} | التاريخ: <bdi>${escapeHtml(request.date)}</bdi></p>${request.sample ? '<p class="text-xs font-bold text-[#B56E45] mt-2">طلب توضيحي لتجربة المنصة</p>' : ''}</div><span class="px-3 py-1 rounded-full text-xs font-bold ${statusBadge(request.stage)}">${escapeHtml(request.status)}</span></div><ol class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-5">${STAGES.map((label,index) => `<li ${index === request.stage ? 'aria-current="step"' : ''} class="flex items-center gap-2.5 p-3 rounded-xl border ${index <= request.stage ? 'border-[#4A7C59]/40 bg-[#F7F4EE]' : 'border-gray-200 bg-white'}"><span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${index < request.stage ? 'step-done' : index === request.stage ? 'step-active' : 'step-pending'}">${numberAr(index+1)}</span><span class="text-xs font-bold ${index <= request.stage ? 'text-[#2B3A32]' : 'text-gray-400'}">${label}<span class="sr-only">${index < request.stage ? '، مرحلة سابقة' : index === request.stage ? '، المرحلة الحالية' : '، لم تبدأ بعد'}</span></span></li>`).join('')}</ol><div class="bg-[#F7F4EE] rounded-xl p-4 text-sm space-y-2"><div><span class="font-bold">الوصف:</span> ${escapeHtml(request.desc)}</div><div><span class="font-bold text-[#B56E45]">آخر تحديث مسجّل:</span> ${escapeHtml(request.note)}</div></div>${images.length ? `<div class="mt-4"><p class="text-xs font-bold text-gray-500 mb-2">الصور المرفقة:</p><div class="flex flex-wrap gap-2">${images.map(src => `<img src="${src}" alt="صورة مرفقة بالطلب" class="w-24 h-24 rounded-xl object-cover border" />`).join('')}</div></div>` : ''}`;
+      box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-gray-100"><div><h3 class="text-lg font-extrabold"><bdi>${escapeHtml(request.id)}</bdi> — ${escapeHtml(requestCategoryLabel(request))}</h3><p class="text-xs text-gray-500">مقدم الطلب: ${escapeHtml(request.name)} | الحي: ${escapeHtml(request.area)} | التاريخ: <bdi>${escapeHtml(request.date)}</bdi></p>${request.sample ? '<p class="text-xs font-bold text-[#B56E45] mt-2">طلب توضيحي لتجربة المنصة</p>' : ''}</div><span class="px-3 py-1 rounded-full text-xs font-bold ${statusBadge(request.stage)}">${escapeHtml(request.status)}</span></div><ol class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-5">${STAGES.map((label,index) => `<li ${index === request.stage ? 'aria-current="step"' : ''} class="flex items-center gap-2.5 p-3 rounded-xl border ${index <= request.stage ? 'border-[#4A7C59]/40 bg-[#F7F4EE]' : 'border-gray-200 bg-white'}"><span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${index < request.stage ? 'step-done' : index === request.stage ? 'step-active' : 'step-pending'}">${numberAr(index+1)}</span><span class="text-xs font-bold ${index <= request.stage ? 'text-[#2B3A32]' : 'text-gray-400'}">${label}<span class="sr-only">${index < request.stage ? '، مرحلة سابقة' : index === request.stage ? '، المرحلة الحالية' : '، لم تبدأ بعد'}</span></span></li>`).join('')}</ol><div class="bg-[#F7F4EE] rounded-xl p-4 text-sm space-y-2"><div><span class="font-bold">الوصف:</span> ${escapeHtml(request.desc)}</div><div><span class="font-bold text-[#B56E45]">آخر تحديث مسجّل:</span> ${escapeHtml(request.note)}</div></div>${images.length ? `<div class="mt-4"><p class="text-xs font-bold text-gray-500 mb-2">الصور المرفقة:</p><div class="flex flex-wrap gap-2">${images.map(src => `<img src="${src}" alt="صورة مرفقة بالطلب" class="w-24 h-24 rounded-xl object-cover border" />`).join('')}</div></div>` : ''}`;
       appendApprovalRecord(request,box);
     }
     function renderAttachments() {
@@ -1099,8 +1131,23 @@ function accountGuideMarkup(account) {
     }
     function renderOfficer() {
       $('portalRoleSummary').textContent = isEmployee() ? 'الدور الحالي: ' + roleName(currentUser().role) + ' · الصلاحيات والسجلات محفوظة في الخادم المشترك وتُحدّث وفق حسابك المعتمد.' : 'التسجيل الوظيفي لا يفعّل الصلاحيات قبل موافقة مدير المنصة.';
-      if (!isEmployee()) { $('officerList').innerHTML = gateMarkup(); return; }
-      $('officerList').innerHTML = state.requests.map(request => {
+      $('officerFilters').classList.toggle('hidden',!isEmployee());
+      if (!isEmployee()) {
+        $('officerSearch').value = ''; $('officerCategory').innerHTML = '<option value="">جميع الخدمات والأنواع</option>'; $('officerCount').textContent = '';
+        $('officerList').innerHTML = gateMarkup(); return;
+      }
+      const selectedCategory = $('officerCategory').value;
+      const categories = [...new Set(state.requests.map(requestCategoryLabel))].sort((a,b) => a.localeCompare(b,'ar'));
+      const categorySignature = JSON.stringify(categories);
+      if ($('officerCategory').dataset.signature !== categorySignature) {
+        $('officerCategory').innerHTML = '<option value="">جميع الخدمات والأنواع</option>' + categories.map(label => `<option value="${escapeHtml(label)}">${escapeHtml(label)}</option>`).join('');
+        if (categories.includes(selectedCategory)) $('officerCategory').value = selectedCategory;
+        $('officerCategory').dataset.signature = categorySignature;
+      }
+      const query = $('officerSearch').value.trim().toLowerCase(), category = $('officerCategory').value;
+      const requests = state.requests.filter(request => (!category || requestCategoryLabel(request) === category) && [request.id,request.name,request.area,request.desc,requestCategoryLabel(request)].join(' ').toLowerCase().includes(query));
+      $('officerCount').textContent = 'نتائج العرض: ' + numberAr(requests.length);
+      $('officerList').innerHTML = requests.map(request => {
         let controls = '';
         if (canAdvanceStage(request)) controls += `<button type="button" data-action="advance" data-request="${escapeHtml(request.id)}" data-revision="${request.revision}" data-stage="${request.stage}" class="bg-[#4A7C59] hover:bg-[#3B6447] text-white text-xs font-bold px-4 py-2 rounded-xl">${request.stage === 0 ? 'إتمام المراجعة الأولية' : 'إتمام الكشف والمعالجة'}</button>`;
         if (canApproveRequest(request)) controls += `<button type="button" data-action="open-approval" data-request="${escapeHtml(request.id)}" data-revision="${request.revision}" class="q-primary">تسجيل القرار النهائي</button>`;
@@ -1110,8 +1157,8 @@ function accountGuideMarkup(account) {
         }
         const delegation = request.delegation && request.stage === 2 ? `<p class="mt-2 text-xs font-bold text-[#B56E45]">الاعتماد مفوّض إلى: ${escapeHtml(request.delegation.toName || state.accounts.find(account => account.id === request.delegation.toId)?.name || 'موظف معتمد')}</p>` : '';
         const final = request.approval ? `<p class="mt-2 text-xs font-bold ${request.approval.decision === 'reject' ? 'text-red-700' : 'text-[#4A7C59]'}">${request.approval.decision === 'reject' ? 'أُغلق بقرار رفض' : 'أُغلق بقرار موافقة'} · الموقّع: ${escapeHtml(request.approval.signerName)}</p>` : request.stage === 3 ? '<p class="mt-2 text-xs text-gray-500">سجل مغلق سابقاً؛ لا يحمل اعتماداً رقمياً جديداً.</p>' : '';
-        return `<article class="border border-gray-200 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 hover:border-[#B56E45]/60"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2 mb-1"><bdi class="font-extrabold">${escapeHtml(request.id)}</bdi><span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${statusBadge(request.stage)}">${escapeHtml(request.status)}</span><span class="text-xs text-gray-500">${escapeHtml(request.type)}</span>${request.sample ? '<span class="text-xs text-[#B56E45]">مثال توضيحي</span>' : ''}</div><p class="text-xs text-gray-600">${escapeHtml(request.name)} — ${escapeHtml(request.area)} | ${escapeHtml(request.desc)}</p>${delegation}${final}</div><div class="flex flex-wrap gap-2 lg:max-w-sm">${controls}<button type="button" data-action="track" data-request="${escapeHtml(request.id)}" data-revision="${request.revision}" class="q-secondary">معاينة</button></div></article>`;
-      }).join('');
+        return `<article class="border border-gray-200 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 hover:border-[#B56E45]/60"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2 mb-1"><bdi class="font-extrabold">${escapeHtml(request.id)}</bdi><span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${statusBadge(request.stage)}">${escapeHtml(request.status)}</span><span class="text-xs text-gray-500">${escapeHtml(requestCategoryLabel(request))}</span>${request.sample ? '<span class="text-xs text-[#B56E45]">مثال توضيحي</span>' : ''}</div><p class="text-xs text-gray-600">${escapeHtml(request.name)} — ${escapeHtml(request.area)} | ${escapeHtml(request.desc)}</p>${delegation}${final}</div><div class="flex flex-wrap gap-2 lg:max-w-sm">${controls}<button type="button" data-action="track" data-request="${escapeHtml(request.id)}" data-revision="${request.revision}" class="q-secondary">معاينة</button></div></article>`;
+      }).join('') || '<p class="text-sm text-gray-600">لا توجد طلبات مطابقة للبحث والتصفية.</p>';
     }
     function closeApproval() {
       approvalGeneration += 1;
@@ -1132,7 +1179,7 @@ function accountGuideMarkup(account) {
       $('approvalDecision').focus({preventScroll:true});
     }
     function canonicalApproval(request,approval) {
-      return JSON.stringify({request:{id:request.id,ownerId:request.ownerId || null,name:request.name,phone:request.phone || '',type:request.type,area:request.area,desc:request.desc,date:request.date,images:request.images},approval:{id:approval.id,signedBy:approval.signedBy,signerName:approval.signerName,role:approval.role,decision:approval.decision,note:approval.note,at:approval.at,delegatedBy:approval.delegatedBy || null,delegation:approval.delegation || null}});
+      return JSON.stringify({request:{id:request.id,ownerId:request.ownerId || null,name:request.name,phone:request.phone || '',type:request.type,...(request.type === 'شكاوى' ? {complaintType:request.complaintType} : {}),area:request.area,desc:request.desc,date:request.date,images:request.images},approval:{id:approval.id,signedBy:approval.signedBy,signerName:approval.signerName,role:approval.role,decision:approval.decision,note:approval.note,at:approval.at,delegatedBy:approval.delegatedBy || null,delegation:approval.delegation || null}});
     }
     async function contentFingerprint(content) {
       const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(content));
@@ -1182,7 +1229,7 @@ function accountGuideMarkup(account) {
       if (!workflowGate()) return;
       const request = visibleRequests().find(item => item.id === id), approval = request?.approval;
       if (!approval) return;
-      const fields = [['رقم الطلب',request.id],['نوع الطلب',request.type],['القرار',approval.decision === 'approve' ? 'موافقة' : 'رفض'],['الموقّع',approval.signerName],['الدور',roleName(approval.role)],['وقت القرار',approval.at],['سبب القرار',approval.note],['بصمة المحتوى',approval.digest]];
+      const fields = [['رقم الطلب',request.id],['نوع الطلب',requestCategoryLabel(request)],['القرار',approval.decision === 'approve' ? 'موافقة' : 'رفض'],['الموقّع',approval.signerName],['الدور',roleName(approval.role)],['وقت القرار',approval.at],['سبب القرار',approval.note],['بصمة المحتوى',approval.digest]];
       const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إيصال الاعتماد المسجّل — ${escapeHtml(id)}</title><style>body{font-family:Arial,sans-serif;margin:30px auto;padding:20px;max-width:800px;color:#2B3A32;line-height:1.8}h1{border-bottom:3px solid #B56E45;padding-bottom:12px}dl div{border-bottom:1px solid #E6C79C;padding:10px}dt{font-weight:bold}dd{margin:0;overflow-wrap:anywhere}aside{background:#F7F4EE;padding:16px;margin-top:20px}@media print{button{display:none}}</style></head><body><h1>منصة قارة — إيصال الاعتماد المسجّل</h1><dl>${fields.map(([label,value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl><aside>هذا إيصال لسجل قرار محفوظ في الخادم بعد التحقق من كلمة مرور صاحب الصلاحية. البصمة تفحص مطابقة المحتوى؛ الإيصال ليس توقيعاً رقمياً معتمداً قانونياً أو إثباتاً حكومياً للهوية.</aside><button onclick="window.print()">طباعة الإيصال</button></body></html>`;
       const url = URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
       const link = document.createElement('a'); link.href = url; link.download = 'approval-' + id + '.html'; link.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
@@ -1257,15 +1304,15 @@ function accountGuideMarkup(account) {
       if (!currentUser()) { showAuth('login'); return; }
       switchTab(workspaceTab());
       if (currentUser()?.role === 'citizen' && selectedPublicService) {
-        const type = selectedPublicService; selectedPublicService = null; startCitizenService(type);
+        const service = selectedPublicService; selectedPublicService = null; startCitizenService(service.type,service.complaintType);
       } else if (currentUser()?.role !== 'citizen') selectedPublicService = null;
     }
-    function startCitizenService(type = '') {
+    function startCitizenService(type = '', complaintType = '') {
       if (type && ![...$('reqType').options].some(option => option.value === type)) return;
       if (!accountRefreshLatest()) return;
       const user = currentUser();
       if (!user) {
-        selectedPublicService = type || null; showAuth('login');
+        selectedPublicService = type ? {type,complaintType:COMPLAINT_TYPES.includes(complaintType) ? complaintType : ''} : null; showAuth('login');
         message('authMessage','سجّل الدخول بحساب مواطن أو أنشئ حساباً جديداً لبدء الطلب. تُحفظ الطلبات في الخادم المشترك بعد تأكيد نجاح إرسالها.');
         return;
       }
@@ -1275,6 +1322,8 @@ function accountGuideMarkup(account) {
       }
       switchTab('submit');
       if (type) $('reqType').value = type;
+      updateComplaintTypeField();
+      if (type === 'شكاوى' && COMPLAINT_TYPES.includes(complaintType)) $('reqComplaintType').value = complaintType;
     }
     function visibleRequests() {
       const user = currentUser();
@@ -1284,7 +1333,7 @@ function accountGuideMarkup(account) {
     }
     function renderDashboard() {
       if (!isEmployee()) {
-        $('kpiGrid').innerHTML = ''; $('recentTableBody').innerHTML = ''; $('dashboardScope').textContent = ''; return;
+        $('kpiGrid').innerHTML = ''; $('dashboardCategories').innerHTML = ''; $('recentTableBody').innerHTML = ''; $('dashboardScope').textContent = ''; return;
       }
       const requests = visibleRequests();
       const counts = [requests.length,requests.filter(request => request.stage === 0).length,requests.filter(request => request.stage === 1 || request.stage === 2).length,requests.filter(request => request.stage === 3).length];
@@ -1292,7 +1341,10 @@ function accountGuideMarkup(account) {
       const colors = ['text-[#2B3A32]','text-[#B56E45]','text-sky-700','text-[#4A7C59]'];
       $('kpiGrid').innerHTML = labels.map((label,index) => `<div class="bg-white rounded-2xl p-5 border border-[#E6C79C]/50 shadow-sm"><div class="text-xs font-bold text-gray-500">${label}</div><div class="text-3xl font-black ${colors[index]} mt-1">${numberAr(counts[index])}</div></div>`).join('');
       $('dashboardScope').textContent = 'لوحة داخلية للموظفين المعتمدين: الطلبات المحفوظة في الخادم المشترك، بما فيها طلبات الأجهزة الأخرى. تعرض المنصة السجلات المتاحة وفق صلاحيات حسابك.';
-      $('recentTableBody').innerHTML = requests.map(request => `<tr class="hover:bg-[#F7F4EE]/60 transition"><td class="p-3.5 font-extrabold"><bdi>${escapeHtml(request.id)}</bdi>${request.sample ? '<span class="block text-xs font-normal text-gray-500 mt-1">مثال توضيحي</span>' : ''}</td><td class="p-3.5">${escapeHtml(request.type)}</td><td class="p-3.5">${escapeHtml(request.name)}</td><td class="p-3.5 text-gray-600">${escapeHtml(request.area)}</td><td class="p-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${statusBadge(request.stage)}">${escapeHtml(request.status)}</span></td><td class="p-3.5 text-gray-500"><bdi>${escapeHtml(request.date)}</bdi></td><td class="p-3.5"><button type="button" data-action="track" data-request="${escapeHtml(request.id)}" class="text-xs font-bold text-[#B56E45] hover:underline">معاينة الطلب</button></td></tr>`).join('') || '<tr><td colspan="7" class="p-5 text-gray-600">لا توجد طلبات متاحة في الخادم المشترك حالياً.</td></tr>';
+      const categories = new Map();
+      for (const request of requests) { const label = requestCategoryLabel(request); categories.set(label,(categories.get(label) || 0) + 1); }
+      $('dashboardCategories').innerHTML = '<h3 class="text-sm font-extrabold mb-3">توزيع الطلبات حسب الخدمة</h3>' + (categories.size ? '<ul class="space-y-3">' + [...categories].map(([label,count]) => `<li class="text-sm"><div class="flex flex-wrap justify-between gap-2 mb-1"><span>${escapeHtml(label)}</span><span>${numberAr(count)}</span></div><div class="rounded-full bg-[#F7F4EE] h-2" aria-hidden="true"><div class="rounded-full bg-[#4A7C59] h-2" style="width:${count / requests.length * 100}%"></div></div></li>`).join('') + '</ul>' : '<p class="text-sm text-gray-600">لا توجد طلبات لعرض توزيعها.</p>');
+      $('recentTableBody').innerHTML = requests.map(request => `<tr class="hover:bg-[#F7F4EE]/60 transition"><td class="p-3.5 font-extrabold"><bdi>${escapeHtml(request.id)}</bdi>${request.sample ? '<span class="block text-xs font-normal text-gray-500 mt-1">مثال توضيحي</span>' : ''}</td><td class="p-3.5">${escapeHtml(requestCategoryLabel(request))}</td><td class="p-3.5">${escapeHtml(request.name)}</td><td class="p-3.5 text-gray-600">${escapeHtml(request.area)}</td><td class="p-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${statusBadge(request.stage)}">${escapeHtml(request.status)}</span></td><td class="p-3.5 text-gray-500"><bdi>${escapeHtml(request.date)}</bdi></td><td class="p-3.5"><button type="button" data-action="track" data-request="${escapeHtml(request.id)}" class="text-xs font-bold text-[#B56E45] hover:underline">معاينة الطلب</button></td></tr>`).join('') || '<tr><td colspan="7" class="p-5 text-gray-600">لا توجد طلبات متاحة في الخادم المشترك حالياً.</td></tr>';
     }
     function renderMyRequests() {
       const citizen = currentUser()?.role === 'citizen', list = $('myRequestsList'), empty = $('myRequestsEmpty');
@@ -1304,10 +1356,10 @@ function accountGuideMarkup(account) {
         empty.innerHTML = '<h3 class="text-xl font-extrabold mb-2">لم تقدّم أي طلب بعد</h3><p class="text-sm text-gray-600 leading-7 mb-4">تظهر هنا طلبات حسابك فقط بعد إرسالها، ويمكنك متابعة مراحلها الأربع وقرارها النهائي. لا تظهر طلبات الآخرين أو الأمثلة التوضيحية.</p><button type="button" onclick="startCitizenService()" class="q-primary">تقديم أول طلب</button>';
         empty.classList.remove('hidden'); return;
       }
-      list.innerHTML = requests.map(request => `<article class="bg-white rounded-2xl border border-[#E6C79C]/60 p-5 shadow-sm" data-my-request="${escapeHtml(request.id)}"><div class="flex flex-wrap justify-between items-start gap-3 mb-3"><div><h3 class="font-extrabold text-lg">${escapeHtml(request.type)}</h3><bdi class="block text-sm text-[#B56E45] font-bold mt-1">${escapeHtml(request.id)}</bdi></div><span class="text-xs font-bold rounded-full px-3 py-1 ${statusBadge(request.stage)}">${escapeHtml(request.status)}</span></div><p class="text-sm text-gray-600 leading-7">${escapeHtml(request.desc)}</p><p class="text-xs text-gray-500 mt-2">المنطقة: ${escapeHtml(request.area)} · تاريخ التقديم: <bdi>${escapeHtml(request.date)}</bdi></p><ol aria-label="مراحل طلبك" class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-4">${STAGES.map((label,index) => `<li class="rounded-xl border p-2 text-xs leading-6 ${index <= request.stage ? 'border-[#4A7C59]/40 bg-[#F7F4EE] text-[#2B3A32]' : 'border-gray-200 text-gray-500'}" ${index === request.stage ? 'aria-current="step"' : ''}><span class="font-extrabold">${numberAr(index+1)}.</span> ${label}</li>`).join('')}</ol><button type="button" data-action="track" data-request="${escapeHtml(request.id)}" class="q-secondary">عرض التفاصيل وتتبع الطلب</button></article>`).join('');
+      list.innerHTML = requests.map(request => `<article class="bg-white rounded-2xl border border-[#E6C79C]/60 p-5 shadow-sm" data-my-request="${escapeHtml(request.id)}"><div class="flex flex-wrap justify-between items-start gap-3 mb-3"><div><h3 class="font-extrabold text-lg">${escapeHtml(requestCategoryLabel(request))}</h3><bdi class="block text-sm text-[#B56E45] font-bold mt-1">${escapeHtml(request.id)}</bdi></div><span class="text-xs font-bold rounded-full px-3 py-1 ${statusBadge(request.stage)}">${escapeHtml(request.status)}</span></div><p class="text-sm text-gray-600 leading-7">${escapeHtml(request.desc)}</p><p class="text-xs text-gray-500 mt-2">المنطقة: ${escapeHtml(request.area)} · تاريخ التقديم: <bdi>${escapeHtml(request.date)}</bdi></p><ol aria-label="مراحل طلبك" class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-4">${STAGES.map((label,index) => `<li class="rounded-xl border p-2 text-xs leading-6 ${index <= request.stage ? 'border-[#4A7C59]/40 bg-[#F7F4EE] text-[#2B3A32]' : 'border-gray-200 text-gray-500'}" ${index === request.stage ? 'aria-current="step"' : ''}><span class="font-extrabold">${numberAr(index+1)}.</span> ${label}</li>`).join('')}</ol><button type="button" data-action="track" data-request="${escapeHtml(request.id)}" class="q-secondary">عرض التفاصيل وتتبع الطلب</button></article>`).join('');
     }
     function renderQuickChips() {
-      $('quickTrackChips').innerHTML = visibleRequests().map(request => `<button type="button" data-action="track" data-request="${escapeHtml(request.id)}" class="text-xs font-bold bg-[#F7F4EE] hover:bg-[#E6C79C]/50 text-[#2B3A32] px-3 py-1.5 rounded-full border border-[#E6C79C]/70"><bdi>${escapeHtml(request.id)}</bdi> — ${escapeHtml(request.type)}${request.sample ? ' · مثال' : ''}</button>`).join('');
+      $('quickTrackChips').innerHTML = visibleRequests().map(request => `<button type="button" data-action="track" data-request="${escapeHtml(request.id)}" class="text-xs font-bold bg-[#F7F4EE] hover:bg-[#E6C79C]/50 text-[#2B3A32] px-3 py-1.5 rounded-full border border-[#E6C79C]/70"><bdi>${escapeHtml(request.id)}</bdi> — ${escapeHtml(requestCategoryLabel(request))}${request.sample ? ' · مثال' : ''}</button>`).join('');
     }
     function openTracker(id) {
       if (!workflowGate()) return;
@@ -1371,6 +1423,9 @@ function validateState(value) {
   }
   for (const request of value.requests) {
     if (!request || !safeId(request.id) || !Number.isInteger(request.revision) || request.revision < 0 || !Number.isInteger(request.stage) || request.stage < 0 || request.stage > 3 || !['name','type','area','desc','date','status'].every(key => typeof request[key] === 'string') || !Array.isArray(request.images) || request.images.some(image => typeof image !== 'string')) throw sharedError('تعذر التحقق من سجلات الطلبات المشتركة.','INVALID_STATE');
+  }
+  for (const request of value.requests) {
+    if (request.type === 'شكاوى' && !COMPLAINT_TYPES.includes(request.complaintType)) throw sharedError('تعذر التحقق من تصنيف الشكوى.','INVALID_STATE');
   }
   for (const profile of value.employees) {
     if (!profile || !safeId(profile.id) || !Number.isInteger(profile.revision) || profile.revision < 0 || typeof profile.name !== 'string' || typeof profile.department !== 'string' || (profile.accountId != null && !safeId(profile.accountId))) throw sharedError('تعذر التحقق من ملفات الموظفين.','INVALID_STATE');
@@ -1460,15 +1515,16 @@ async function sharedAPI(path, body, token = sharedToken) {
   } finally { clearTimeout(timer); }
 }
 function resetAccountViews() {
-  $('requestForm').reset(); clearAttachments(); submitting = false;
+  $('requestForm').reset(); updateComplaintTypeField(); clearAttachments(); submitting = false;
   $('requestForm').querySelector('button[type="submit"]').disabled = false;
   $('reqImages').disabled = false;
-  $('submitSuccess').innerHTML = ''; $('submitSuccess').classList.add('hidden');
+  $('submitSuccess').innerHTML = ''; delete $('submitSuccess').dataset.request; $('submitSuccess').classList.add('hidden');
   $('trackInput').value = ''; $('trackResult').innerHTML = ''; $('trackResult').classList.add('hidden');
   resetEmployeeForm(); cancelEmployeeDelete(); closeApproval(); closeDelegation();
   $('employeeSearch').value = ''; $('employeeMessage').textContent = ''; $('employeeMessage').classList.add('hidden');
-  for (const id of ['accountProfile','myRequestsList','myRequestsEmpty','officerList','employeeList','recentTableBody','quickTrackChips','kpiGrid']) if ($(id)) $(id).innerHTML = '';
+  for (const id of ['accountProfile','myRequestsList','myRequestsEmpty','officerList','employeeList','recentTableBody','quickTrackChips','kpiGrid','dashboardCategories']) if ($(id)) $(id).innerHTML = '';
   for (const id of ['myRequestsCount','dashboardScope','portalRoleSummary','employeeCount','submissionOwner']) if ($(id)) $(id).textContent = '';
+  $('officerSearch').value = ''; $('officerCategory').innerHTML = '<option value="">جميع الخدمات والأنواع</option>'; delete $('officerCategory').dataset.signature; $('officerCount').textContent = '';
   clearSharedAccountRegistry();
   sharedRenderSignatures = {}; sharedProfileSignature = ''; sharedDirectorySignature = '';
 }
@@ -1611,7 +1667,7 @@ function updateAccountUI() {
   document.querySelectorAll('#mainNav [data-tab]').forEach(button => button.classList.toggle('hidden',!canOpenTab(button.dataset.tab)));
   const count = user?.role === 'citizen' ? visibleRequests().length : 0;
   document.querySelector('#mainNav [data-tab="myrequests"]').textContent = 'طلباتي' + (count ? ' (' + numberAr(count) + ')' : '');
-  renderAccountProfile(); updateSubmissionAccess();
+  renderAccountProfile(); updateSubmissionAccess(); renderSubmissionReceipt();
   sharedRenderOnce('requests',access + requests,() => { renderDashboard(); renderMyRequests(); renderQuickChips(); renderOfficer(); if ($('trackInput').value.trim() && canOpenTab('track')) trackById(); });
   renderDirectory();
   if (!canOpenTab('track')) { $('trackInput').value = ''; $('trackResult').innerHTML = ''; $('trackResult').classList.add('hidden'); }
@@ -1724,11 +1780,16 @@ async function refreshSharedAccountRegistry() {
     if (button && sharedIsCurrent(generation,token) && isAdmin() && button === $('allAccountsRefresh')) { button.disabled = false; button.textContent = 'تحديث الحسابات'; }
   }
 }
-function sharedRequestPayload(value) {
+function sharedRequestPayload(value, {allowLegacy = false} = {}) {
   const result = {};
   for (const key of ['name','phone','type','area','desc']) result[key] = typeof value[key] === 'string' ? value[key].trim() : '';
   result.images = Array.isArray(value.images) ? [...value.images] : [];
-  if (result.name.length < 2 || result.name.length > 100 || !validPhone(result.phone) || !result.area || result.area.length > 200 || !result.desc || result.desc.length > 3000 || ![...$('reqType').options].some(option => option.value === result.type)) throw sharedError('راجع الاسم والهاتف ونوع الخدمة والمنطقة ووصف الطلب ضمن الحدود المعروضة.','INVALID_REQUEST');
+  if (result.name.length < 2 || result.name.length > 100 || !validPhone(result.phone) || !result.area || result.area.length > 200 || !result.desc || result.desc.length > 3000 || !(REQUEST_TYPES.includes(result.type) || allowLegacy && LEGACY_REQUEST_TYPES.includes(result.type))) throw sharedError('راجع الاسم والهاتف ونوع الخدمة والمنطقة ووصف الطلب ضمن الحدود المعروضة.','INVALID_REQUEST');
+  if (result.type === 'شكاوى') {
+    const subtype = typeof value.complaintType === 'string' ? value.complaintType.trim() : '';
+    if (!COMPLAINT_TYPES.includes(subtype)) throw sharedError('اختر نوع الشكوى من القائمة قبل إرسال الطلب.','INVALID_COMPLAINT_TYPE');
+    result.complaintType = subtype;
+  }
   if (result.images.length > MAX_IMAGES || result.images.some(src => !validImage(src))) throw sharedError('المرفقات يجب أن تكون ثلاث صور مدعومة كحد أقصى.','INVALID_IMAGES');
   for (const src of result.images) {
     try { if (atob(src.split(',')[1].replace(/\s/g,'')).length > MAX_FILE_SIZE) throw new Error(); }
@@ -1741,7 +1802,7 @@ async function submitRequest(event) {
   $('submitSuccess').classList.add('hidden');
   const user = currentUser(), authAttempt = authGeneration, imageAttempt = imageGeneration;
   if (!user || user.role !== 'citizen') { notice('تقديم الطلبات يتطلب الدخول إلى حساب مواطن مشترك.',true); return; }
-  const fields = {name:$('reqName').value,phone:$('reqPhone').value,type:$('reqType').value,area:$('reqArea').value,desc:$('reqDesc').value};
+  const fields = {name:$('reqName').value,phone:$('reqPhone').value,type:$('reqType').value,complaintType:$('reqComplaintType').value,area:$('reqArea').value,desc:$('reqDesc').value};
   const button = $('requestForm').querySelector('button[type="submit"]');
   submitting = true; button.disabled = true; $('reqImages').disabled = true; button.textContent = 'جارٍ حفظ الطلب في الخادم...';
   try {
@@ -1751,11 +1812,18 @@ async function submitRequest(event) {
     const reply = await sharedCommand('submit-request',payload);
     if (!sharedIsCurrent(reply.generation,reply.token)) return;
     const id = reply.result.requestId;
-    $('requestForm').reset(); clearAttachments(); updateSubmissionAccess();
-    $('submitSuccess').classList.remove('hidden');
-    $('submitSuccess').innerHTML = `<strong>حُفظ طلبك في الخادم المشترك بنجاح.</strong><br>الرقم المرجعي: <bdi class="text-base font-extrabold">${escapeHtml(id)}</bdi><p class="mt-2 text-xs">يمكنك متابعة هذا الطلب من حسابك على أجهزتك الأخرى، ويظهر للموظفين المعتمدين.</p><button type="button" data-action="track" data-request="${escapeHtml(id)}" class="mt-3 underline font-bold">تتبع الطلب الآن</button>`;
+    $('requestForm').reset(); updateComplaintTypeField(); clearAttachments(); updateSubmissionAccess();
+    $('submitSuccess').dataset.request = id; renderSubmissionReceipt();
   } catch (error) { if (authAttempt === authGeneration) sharedShowFailure(error); }
   finally { if (authAttempt === authGeneration) { submitting = false; button.disabled = false; $('reqImages').disabled = false; button.textContent = 'إرسال الطلب وإصدار الرقم المرجعي'; } }
+}
+function renderSubmissionReceipt() {
+  const box = $('submitSuccess'), id = box.dataset.request;
+  if (!id) return;
+  const request = visibleRequests().find(item => item.id === id);
+  if (!request || currentUser()?.role !== 'citizen') { box.innerHTML = ''; delete box.dataset.request; box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  box.innerHTML = `<strong>${escapeHtml('حُفظ طلبك في الخادم المشترك بنجاح.')}</strong><br>الرقم المرجعي: <bdi class="text-base font-extrabold">${escapeHtml(id)}</bdi><p class="mt-2">${escapeHtml(requestCategoryLabel(request))}</p><p class="mt-2 text-xs">يمكنك متابعة هذا الطلب من حسابك على أجهزتك الأخرى، ويظهر للموظفين المعتمدين.</p><button type="button" data-action="track" data-request="${escapeHtml(id)}" class="mt-3 underline font-bold">تتبع الطلب الآن</button>`;
 }
 async function advanceStage(id, expectedStage, expectedRevision) {
   const request = state.requests.find(item => item.id === id);
@@ -1886,7 +1954,7 @@ function renderLegacyImport() {
   preview.dataset.signature = signature;
   preview.innerHTML = error ? `<p class="text-sm text-red-800">${escapeHtml(error)}</p>` : `<p class="text-sm font-bold">عدد طلباتك القديمة المطابقة: ${numberAr(requests.length)}</p>` + (requests.length ? requests.map(request => {
     const result = sharedLegacyResults.get(request.id);
-    return `<article class="rounded-xl border border-[#E6C79C] p-3"><bdi class="font-bold">${escapeHtml(request.id)}</bdi><p class="text-sm mt-1">${escapeHtml(request.type || '')} · ${escapeHtml(request.area || '')}</p><p class="text-xs leading-7">${escapeHtml(String(request.desc || '').slice(0,240))}</p><p class="text-xs">المرفقات: ${numberAr(Array.isArray(request.images) ? request.images.length : 0)}</p>${result ? `<p class="text-sm text-emerald-800">مرجع الخادم: <bdi>${escapeHtml(result)}</bdi></p>` : `<button type="button" data-action="import-local-request" data-legacy="${escapeHtml(request.id)}" class="q-secondary mt-2">استيراد هذا الطلب</button>`}</article>`;
+    return `<article class="rounded-xl border border-[#E6C79C] p-3"><bdi class="font-bold">${escapeHtml(request.id)}</bdi><p class="text-sm mt-1">${escapeHtml(requestCategoryLabel(request) || '')} · ${escapeHtml(request.area || '')}</p><p class="text-xs leading-7">${escapeHtml(String(request.desc || '').slice(0,240))}</p><p class="text-xs">المرفقات: ${numberAr(Array.isArray(request.images) ? request.images.length : 0)}</p>${result ? `<p class="text-sm text-emerald-800">مرجع الخادم: <bdi>${escapeHtml(result)}</bdi></p>` : `<button type="button" data-action="import-local-request" data-legacy="${escapeHtml(request.id)}" class="q-secondary mt-2">استيراد هذا الطلب</button>`}</article>`;
   }).join('') : '<p class="text-xs leading-7">لا توجد طلبات فعلية للحساب القديم المطابق لبريدك في هذا المتصفح. لا يمكن استيراد بيانات جهاز آخر من هنا.</p>');
 }
 async function importLocalRequest(legacyId) {
@@ -1896,7 +1964,7 @@ async function importLocalRequest(legacyId) {
   if (!window.confirm('هل تريد استيراد الطلب ' + legacyId + ' ومرفقاته إلى حسابك المشترك كسجل مستلم جديد؟ لن تنتقل المراحل أو الموافقات السابقة، وستبقى البيانات القديمة دون تغيير.')) return;
   const generation = authGeneration;
   try {
-    const payload = sharedRequestPayload(request);
+    const payload = sharedRequestPayload(request,{allowLegacy:true});
     const reply = await sharedCommand('import-local-request',{legacyId,...payload});
     if (!sharedIsCurrent(reply.generation,reply.token)) return;
     sharedLegacyResults.set(legacyId,reply.result.requestId); renderLegacyImport();
@@ -1914,7 +1982,7 @@ function sharedStorageChanged(event) {
 async function sharedBoot() {
   const requestedTab = location.hash.slice(1) || 'home';
   sharedToken = sharedReadToken();
-  updateRegistrationFields(); updateAccountUI();
+  updateComplaintTypeField(); updateRegistrationFields(); updateAccountUI();
   switchTab(PUBLIC_TABS.includes(requestedTab) || PUBLIC_GUIDE_ANCHORS.includes(requestedTab) ? requestedTab : 'home');
   if (sharedToken && await sharedRefresh({boot:true})) switchTab(requestedTab);
 }
@@ -1944,6 +2012,9 @@ async function sharedBoot() {
     $('employeeForm').addEventListener('submit',saveEmployee);
     $('confirmEmployeeDelete').addEventListener('click',deleteEmployee);
     $('employeeSearch').addEventListener('input',renderDirectory);
+    $('reqType').addEventListener('change',updateComplaintTypeField);
+    $('requestForm').addEventListener('reset',() => queueMicrotask(updateComplaintTypeField));
+    for (const id of ['officerSearch','officerCategory']) $(id).addEventListener(id === 'officerSearch' ? 'input' : 'change',renderOfficer);
     $('reqImages').addEventListener('change',selectImages);
     $('requestForm').addEventListener('submit',submitRequest);
     $('trackInput').addEventListener('keydown',event => { if (event.key === 'Enter') { event.preventDefault(); trackById(); } });
