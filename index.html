@@ -1012,7 +1012,7 @@ function renderSharedDirectoryBase() {
   $('employeeList').innerHTML = profiles.length ? profiles.map(profile => {
     const account = profile.accountId && state.accounts.find(item => item.id === profile.accountId);
     const staffControls = account ? `<div class="mt-4 pt-3 border-t border-gray-100 space-y-3"><div><label for="staffRole_${escapeHtml(account.id)}" class="block text-sm font-bold mb-1">الدور الوظيفي</label><select id="staffRole_${escapeHtml(account.id)}" class="q-input">${accountStaffRoles().map(role => `<option value="${role}"${account.role === role ? ' selected' : ''}>${escapeHtml(roleName(role))}</option>`).join('')}</select></div>${account.approvalStatus !== 'approved' ? `<div><label for="staffRejectReason_${escapeHtml(account.id)}" class="block text-sm font-bold mb-1">سبب الرفض (اختياري)</label><input id="staffRejectReason_${escapeHtml(account.id)}" type="text" maxlength="1000" class="q-input" placeholder="توضيح إداري موجز" /></div>` : ''}<div class="flex flex-wrap gap-2">${account.approvalStatus !== 'approved' ? `<button type="button" data-action="approve-staff" data-account="${escapeHtml(account.id)}" data-revision="${account.revision}" class="q-primary">اعتماد الانضمام والدور</button><button type="button" data-action="reject-staff" data-account="${escapeHtml(account.id)}" data-revision="${account.revision}" class="q-secondary">رفض طلب الانضمام</button>` : `<button type="button" data-action="assign-role" data-account="${escapeHtml(account.id)}" data-revision="${account.revision}" class="q-secondary">حفظ الدور المختار</button>`}<button type="button" data-action="toggle-staff" data-account="${escapeHtml(account.id)}" data-revision="${account.revision}" class="q-secondary">${account.status === 'active' ? 'إيقاف الحساب' : 'تنشيط الحساب'}</button></div></div>` : '';
-    return `<article class="rounded-2xl border border-[#E6C79C]/60 p-4 bg-white"><div class="flex flex-wrap justify-between items-start gap-2 mb-2"><h4 class="font-extrabold text-lg">${escapeHtml(profile.name)}</h4><span class="text-xs px-2 py-1 rounded-full ${profile.status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-700'}">${escapeHtml(accountStatusLabel(profile.status))}</span></div><p class="text-xs font-bold text-[#B56E45] mb-2">${account ? 'ملف مرتبط بحساب دخول' : 'سجل تواصل يدوي — لا يوجد حساب دخول'}</p><p class="text-sm text-gray-600">${escapeHtml(profile.department)} · ${escapeHtml(profile.job)}</p><p class="text-sm text-gray-600 mt-2">الهاتف: <bdi>${escapeHtml(profile.phone || 'غير مسجل')}</bdi></p><p class="text-sm text-gray-600">البريد: <bdi>${escapeHtml(profile.email || 'غير مسجل')}</bdi></p>${account ? `<p class="text-sm mt-2">الدور: ${escapeHtml(roleName(account.role))}</p><p class="text-sm font-bold">حالة الاعتماد: ${escapeHtml(accountApprovalLabel(account.approvalStatus))}</p>${account.approvalStatus === 'rejected' ? `<p class="text-sm text-red-800 mt-2">سبب الرفض: ${escapeHtml(account.rejectionReason || 'لم يُستكمل اعتماد الانضمام من المسؤول.')}</p>` : ''}` : '<p class="text-sm mt-2">الدور والاعتماد: غير منطبقين على سجل تواصل يدوي.</p>'}<div class="flex flex-wrap gap-2 mt-4"><button type="button" data-action="edit-employee" data-employee="${escapeHtml(profile.id)}" class="q-secondary">تعديل بيانات التواصل</button>${account ? '<span class="text-xs text-gray-500 self-center">لا يُحذف الملف المرتبط؛ استخدم إيقاف الحساب.</span>' : `<button type="button" data-action="delete-employee" data-employee="${escapeHtml(profile.id)}" class="q-secondary text-red-700">حذف السجل اليدوي</button>`}</div>${staffControls}</article>`;
+    return `<article class="rounded-2xl border border-[#E6C79C]/60 p-4 bg-white"><div class="flex flex-wrap justify-between items-start gap-2 mb-2"><h4 class="font-extrabold text-lg">${escapeHtml(profile.name)}</h4><span class="text-xs px-2 py-1 rounded-full ${profile.status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-700'}">${escapeHtml(accountStatusLabel(profile.status))}</span></div><p class="text-xs font-bold text-[#B56E45] mb-2">${account ? 'ملف مرتبط بحساب دخول' : 'سجل تواصل يدوي — لا يوجد حساب دخول'}</p><p class="text-sm text-gray-600">${escapeHtml(profile.department)} · ${escapeHtml(profile.job)}</p><p class="text-sm text-gray-600 mt-2">الهاتف: <bdi>${escapeHtml(profile.phone || 'غير مسجل')}</bdi></p><p class="text-sm text-gray-600">البريد: <bdi>${escapeHtml(profile.email || 'غير مسجل')}</bdi></p>${account ? `<p class="text-sm mt-2">الدور: ${escapeHtml(roleName(account.role))}</p><p class="text-sm font-bold">حالة الاعتماد: ${escapeHtml(accountApprovalLabel(account.approvalStatus))}</p>${account.approvalStatus === 'rejected' ? `<p class="text-sm text-red-800 mt-2">سبب الرفض: ${escapeHtml(account.rejectionReason || 'لم يُستكمل اعتماد الانضمام من المسؤول.')}</p>` : ''}` : '<p class="text-sm mt-2">الدور والاعتماد: غير منطبقين على سجل تواصل يدوي.</p>'}<div class="flex flex-wrap gap-2 mt-4">${sharedHistoryButton(account ? 'account' : 'contact',account ? account.id : profile.id,profile.name)}<button type="button" data-action="edit-employee" data-employee="${escapeHtml(profile.id)}" class="q-secondary">تعديل بيانات التواصل</button>${account ? '<span class="text-xs text-gray-500 self-center">لا يُحذف الملف المرتبط؛ استخدم إيقاف الحساب.</span>' : `<button type="button" data-action="delete-employee" data-employee="${escapeHtml(profile.id)}" class="q-secondary text-red-700">حذف السجل اليدوي</button>`}</div>${staffControls}</article>`;
   }).join('') : '<p class="col-span-full text-sm text-gray-500 rounded-xl border border-dashed border-[#E6C79C] p-5">لا توجد ملفات مطابقة للبحث.</p>';
 }
 function renderSharedResetEmployeeFormBase() {
@@ -1527,6 +1527,7 @@ async function sharedAPI(path, body, token = sharedToken) {
   } finally { clearTimeout(timer); }
 }
 function resetAccountViews() {
+  clearSharedHistory();
   $('requestForm').reset(); updateComplaintTypeField(); clearAttachments(); submitting = false;
   $('requestForm').querySelector('button[type="submit"]').disabled = false;
   $('reqImages').disabled = false;
@@ -1624,6 +1625,7 @@ function sharedShowFailure(error, id = '') {
   else notice(error.message || SHARED_UNAVAILABLE,true);
 }
 async function sharedAuthenticate(path, payload, formId) {
+  clearSharedHistory();
   const generation = ++authGeneration, tokenBefore = sharedToken, button = $(formId).querySelector('button[type="submit"]');
   button.disabled = true;
   const label = button.textContent; button.textContent = path === 'login' ? 'جارٍ التحقق...' : 'جارٍ إنشاء الحساب المشترك...';
@@ -1675,6 +1677,7 @@ function sharedRenderOnce(key, signature, render) {
   render(); sharedRenderSignatures[key] = signature;
 }
 function updateAccountUI() {
+  reconcileSharedHistory();
   const user = currentUser(), access = sessionFingerprint(), requests = JSON.stringify(visibleRequests());
   const pending = pendingCitizen(user) ? ' · بانتظار الاعتماد الداخلي' : user?.approvalStatus === 'pending' ? ' · بانتظار الموافقة' : '';
   $('citizenApprovalNotice').textContent = pendingCitizen(user) ? CITIZEN_PENDING_NOTICE : '';
@@ -1767,7 +1770,7 @@ function renderSharedAccountRegistry() {
   totals.textContent = 'إجمالي المسجلين: ' + numberAr(accounts.length) + ' · المواطنون: ' + numberAr(counts.citizen) + ' · الموظفون: ' + numberAr(counts.staff) + ' · المديرون: ' + numberAr(counts.admin) + ' · مواطنون بانتظار الاعتماد: ' + numberAr(pendingCitizens) + ' · نتائج العرض: ' + numberAr(visible.length);
   $('allAccountsList').innerHTML = visible.length ? visible.map(account => {
     const accountType = sharedAccountType(account);
-    return `<article data-registry-account="${escapeHtml(account.id)}" data-registry-type="${escapeHtml(accountType)}" class="min-w-0 rounded-2xl border border-[#E6C79C]/60 p-4 bg-[#F7F4EE]/40"><h5 class="font-extrabold text-lg mb-2">${escapeHtml(account.name)}</h5><p class="text-sm text-gray-600">البريد: <bdi dir="ltr">${escapeHtml(account.email || 'غير مسجل')}</bdi></p><p class="text-sm text-gray-600 mt-1">الهاتف: <bdi dir="ltr">${escapeHtml(account.phone || 'غير مسجل')}</bdi></p><p class="text-sm mt-2">نوع الحساب: ${escapeHtml(sharedAccountTypeLabel(accountType))}</p><p class="text-sm">الدور: ${escapeHtml(roleName(account.role))}</p><p class="text-sm">حالة الاعتماد: ${escapeHtml(accountApprovalLabel(account.approvalStatus))}</p><p class="text-sm">حالة الحساب: ${escapeHtml(accountStatusLabel(account.status))}</p><p class="text-xs text-gray-600 mt-2">تاريخ التسجيل: <time datetime="${escapeHtml(account.createdAt || '')}">${escapeHtml(sharedAccountRegistrationDate(account.createdAt))}</time></p>${pendingCitizen(account) ? `<div class="mt-3 pt-3 border-t border-[#E6C79C]/60"><p class="text-xs leading-7 mb-2">اعتماد داخلي لحساب مواطن فقط. يتيح بدء العمل على طلباته المحفوظة، ولا يعيّن له دورًا وظيفيًا أو يتخذ قرارًا نهائيًا عليها.</p><button type="button" data-action="approve-citizen" data-account="${escapeHtml(account.id)}" data-revision="${account.revision}" class="q-primary">مراجعة واعتماد حساب المواطن</button></div>` : ''}</article>`;
+    return `<article data-registry-account="${escapeHtml(account.id)}" data-registry-type="${escapeHtml(accountType)}" class="min-w-0 rounded-2xl border border-[#E6C79C]/60 p-4 bg-[#F7F4EE]/40"><h5 class="font-extrabold text-lg mb-2">${escapeHtml(account.name)}</h5><p class="text-sm text-gray-600">البريد: <bdi dir="ltr">${escapeHtml(account.email || 'غير مسجل')}</bdi></p><p class="text-sm text-gray-600 mt-1">الهاتف: <bdi dir="ltr">${escapeHtml(account.phone || 'غير مسجل')}</bdi></p><p class="text-sm mt-2">نوع الحساب: ${escapeHtml(sharedAccountTypeLabel(accountType))}</p><p class="text-sm">الدور: ${escapeHtml(roleName(account.role))}</p><p class="text-sm">حالة الاعتماد: ${escapeHtml(accountApprovalLabel(account.approvalStatus))}</p><p class="text-sm">حالة الحساب: ${escapeHtml(accountStatusLabel(account.status))}</p><p class="text-xs text-gray-600 mt-2">تاريخ التسجيل: <time datetime="${escapeHtml(account.createdAt || '')}">${escapeHtml(sharedAccountRegistrationDate(account.createdAt))}</time></p><div class="mt-3">${sharedHistoryButton('account',account.id,account.name)}</div>${pendingCitizen(account) ? `<div class="mt-3 pt-3 border-t border-[#E6C79C]/60"><p class="text-xs leading-7 mb-2">اعتماد داخلي لحساب مواطن فقط. يتيح بدء العمل على طلباته المحفوظة، ولا يعيّن له دورًا وظيفيًا أو يتخذ قرارًا نهائيًا عليها.</p><button type="button" data-action="approve-citizen" data-account="${escapeHtml(account.id)}" data-revision="${account.revision}" class="q-primary">مراجعة واعتماد حساب المواطن</button></div>` : ''}</article>`;
   }).join('') : '<p class="col-span-full text-sm text-gray-600 rounded-xl border border-dashed border-[#E6C79C] p-5">لا توجد حسابات مطابقة للبحث ونوع الحساب المحدد.</p>';
   sharedAccountRegistrySignature = signature;
 }
@@ -1819,6 +1822,197 @@ async function refreshSharedAccountRegistry() {
     if (button && sharedIsCurrent(generation,token) && isAdmin() && button === $('allAccountsRefresh')) { button.disabled = false; button.textContent = 'تحديث الحسابات'; }
   }
 }
+/* Admin history is fetched only after an explicit click, never during state polling.
+ * The native sharedAPI supplies bearer authentication, no-store and timeout handling.
+ * All private history is memory-only and invalidated by the native session guards. */
+let sharedHistoryGeneration = 0;
+let sharedHistoryContext = null;
+const HISTORY_FIELDS = {
+  id:'المعرّف',registrationRef:'مرجع التسجيل',name:'الاسم',email:'البريد الإلكتروني',phone:'الهاتف',contactEmail:'بريد التواصل',role:'الدور',requestedRole:'نوع التسجيل المطلوب',status:'الحالة',approvalStatus:'حالة الاعتماد',department:'القسم / الإدارة',job:'المسمى الوظيفي',accountId:'الحساب المرتبط',ownerId:'حساب صاحب الطلب',revision:'مراجعة السجل',createdAt:'تاريخ الإنشاء المسجّل',updatedAt:'آخر تحديث',updatedBy:'صاحب آخر تحديث',approvedAt:'وقت اعتماد الحساب',approvedBy:'معتمد الحساب',rejectionReason:'سبب رفض الانضمام',type:'نوع الطلب',complaintType:'نوع الشكوى',area:'الحي / المنطقة',desc:'تفاصيل الطلب',date:'تاريخ تقديم الطلب',stage:'مرحلة الطلب',activationStatus:'حالة بدء العمل',note:'الملاحظة / السبب',imageCount:'عدد المرفقات',attachmentCount:'عدد المرفقات',sample:'سجل توضيحي',deletedAt:'وقت حذف الملف',deleted:'ملف محذوف',decision:'القرار',signerName:'صاحب القرار',signedBy:'حساب صاحب القرار',at:'الوقت',delegatedBy:'صاحب التفويض',toId:'الحساب المفوّض',toName:'اسم المفوّض',byId:'حساب مانح التفويض',byName:'اسم مانح التفويض',digest:'بصمة المحتوى',index:'ترتيب المرفق',mediaType:'نوع المرفق',mime:'نوع المرفق',size:'حجم المرفق',bytes:'حجم المرفق',sha256:'بصمة المرفق',approval:'سجل القرار النهائي',delegation:'التفويض',attachments:'بيانات المرفقات',imageMetadata:'بيانات المرفقات'
+};
+const HISTORY_SCALARS = {
+  account:['id','registrationRef','name','email','phone','contactEmail','role','requestedRole','status','approvalStatus','department','job','revision','createdAt','updatedAt','approvedAt','approvedBy','rejectionReason'],
+  contact:['id','accountId','name','email','phone','department','job','status','role','approvalStatus','revision','createdAt','updatedAt','deletedAt','deleted'],
+  request:['id','ownerId','name','phone','type','complaintType','area','desc','date','status','stage','activationStatus','note','revision','createdAt','updatedAt','updatedBy','imageCount','attachmentCount','sample'],
+  approval:['id','signedBy','signerName','role','decision','note','at','delegatedBy','digest'],
+  delegation:['toId','toName','byId','byName','at','note'],
+  attachment:['index','type','mediaType','mime','size','bytes','digest','sha256']
+};
+function sharedHistorySafeRecord(value, kind) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const safe = {};
+  for (const key of HISTORY_SCALARS[kind] || []) {
+    if (Object.prototype.hasOwnProperty.call(value,key) && (value[key] === null || ['string','boolean'].includes(typeof value[key]) || typeof value[key] === 'number' && Number.isFinite(value[key]))) safe[key] = value[key];
+  }
+  if (kind === 'request' || kind === 'approval') {
+    for (const key of kind === 'request' ? ['approval','delegation'] : ['delegation']) {
+      if (Object.prototype.hasOwnProperty.call(value,key)) safe[key] = sharedHistorySafeRecord(value[key],key);
+    }
+  }
+  if (kind === 'request') {
+    if (Array.isArray(value.images) && safe.imageCount === undefined && safe.attachmentCount === undefined) safe.imageCount = value.images.length;
+    for (const key of ['attachments','imageMetadata']) if (Array.isArray(value[key])) safe[key] = value[key].map(item => sharedHistorySafeRecord(item,'attachment')).filter(Boolean);
+  }
+  return safe;
+}
+function clearSharedHistory(restoreFocus = false) {
+  const opener = sharedHistoryContext?.opener;
+  if (sharedHistoryContext) {
+    sharedHistoryContext.data = null; sharedHistoryContext.error = ''; sharedHistoryContext.opener = null;
+    sharedHistoryContext.token = ''; sharedHistoryContext.session = '';
+  }
+  sharedHistoryGeneration += 1;
+  sharedHistoryContext = null;
+  $('accountHistoryPanel')?.remove();
+  if (restoreFocus && isAdmin()) (opener?.isConnected ? opener : $('allAccountsSearch') || $('employeeSearch'))?.focus({preventScroll:true});
+}
+function sharedHistoryCurrent(context) {
+  return Boolean(context && context === sharedHistoryContext && context.ticket === sharedHistoryGeneration && sharedIsCurrent(context.generation,context.token) && context.session === sessionFingerprint() && isAdmin());
+}
+function reconcileSharedHistory() {
+  if (sharedHistoryContext && !sharedHistoryCurrent(sharedHistoryContext) || !isAdmin()) clearSharedHistory();
+}
+function sharedHistoryButton(kind, id, name) {
+  return `<button type="button" data-action="full-history" data-history-kind="${escapeHtml(kind)}" data-history-id="${escapeHtml(id)}" aria-label="${escapeHtml('السجل الكامل — ' + name)}" class="q-secondary" style="min-height:44px">السجل الكامل</button>`;
+}
+function sharedHistoryValue(key, value) {
+  if (value === null) return 'غير مسجل';
+  if (typeof value === 'boolean') return value ? 'نعم' : 'لا';
+  if (key === 'role') return roleName(value);
+  if (key === 'approvalStatus') return accountApprovalLabel(value);
+  if (key === 'status' && ['active','inactive','suspended'].includes(value)) return accountStatusLabel(value);
+  if (key === 'activationStatus') return value === 'waiting_account' ? REQUEST_HELD_NOTICE : value === 'active' ? 'نشط' : String(value);
+  if (key === 'decision') return value === 'approve' ? 'الموافقة على الطلب' : value === 'reject' ? 'رفض الطلب' : String(value);
+  if (key === 'stage' && Number.isInteger(value) && STAGES[value]) return STAGES[value];
+  return String(value);
+}
+function sharedHistoryDetails(record) {
+  if (!record || !Object.keys(record).length) return '<p class="text-xs text-gray-600 leading-7">لا توجد لقطة محفوظة في هذا الموضع؛ لا تُستنتج قيم تاريخية.</p>';
+  return '<dl class="space-y-2 text-sm">' + Object.entries(record).map(([key,value]) => {
+    let content;
+    if (Array.isArray(value)) content = value.length ? value.map(item => '<div class="border border-gray-200 rounded-lg p-2 mt-2">' + sharedHistoryDetails(item) + '</div>').join('') : '<span>لا توجد مرفقات مسجلة.</span>';
+    else if (value && typeof value === 'object') content = sharedHistoryDetails(value);
+    else content = '<span dir="auto" class="whitespace-pre-wrap">' + escapeHtml(sharedHistoryValue(key,value)) + '</span>';
+    return `<div class="min-w-0"><dt class="font-bold">${escapeHtml(HISTORY_FIELDS[key] || key)}</dt><dd class="min-w-0 mt-1">${content}</dd></div>`;
+  }).join('') + '</dl>';
+}
+function sharedHistoryValidate(data, context, before) {
+  const invalid = () => { throw sharedError('استجابة السجل غير مكتملة أو لا تطابق الحساب المطلوب. لم تُعرض بياناتها.','INVALID_HISTORY'); };
+  const sequence = value => typeof value === 'string' && /^\d{1,30}$/.test(value);
+  if (!data || !data.subject || data.subject.kind !== context.kind || data.subject.id !== context.id || typeof data.subject.name !== 'string' || !Array.isArray(data.requests) || !Array.isArray(data.events) || !(data.nextCursor === null || sequence(data.nextCursor)) || !(data.historyAvailableFrom === null || typeof data.historyAvailableFrom === 'string')) invalid();
+  const accountId = context.kind === 'account' ? context.id : data.subject.account?.id;
+  if (data.subject.account != null && (!safeId(data.subject.account.id) || context.kind === 'account' && data.subject.account.id !== context.id)) invalid();
+  if (data.subject.profile != null && (!safeId(data.subject.profile.id) || context.kind === 'contact' && data.subject.profile.id !== context.id)) invalid();
+  let previous = before;
+  const events = data.events.map(event => {
+    if (!event || !sequence(event.sequence) || previous !== null && BigInt(event.sequence) >= BigInt(previous) || !['account','request','contact'].includes(event.entityType) || !['history','legacy-audit','baseline'].includes(event.source) || !['id','action'].every(key => typeof event[key] === 'string') || !['at','actorId','actorName','targetId','note','subjectAccountId'].every(key => event[key] === null || typeof event[key] === 'string')) invalid();
+    if (context.kind === 'account' ? event.subjectAccountId !== context.id && event.actorId !== context.id : event.entityType !== 'contact' || event.targetId !== context.id) invalid();
+    previous = event.sequence;
+    return {sequence:event.sequence,id:event.id,action:event.action,at:event.at,actorId:event.actorId,actorName:event.actorName,targetId:event.targetId,note:event.note,subjectAccountId:event.subjectAccountId,entityType:event.entityType,source:event.source,before:sharedHistorySafeRecord(event.before,event.entityType),after:sharedHistorySafeRecord(event.after,event.entityType)};
+  });
+  if (data.nextCursor !== null && (!events.length || before !== null && BigInt(data.nextCursor) >= BigInt(before) || BigInt(data.nextCursor) > BigInt(events[events.length-1].sequence))) invalid();
+  // Validate native request shape without putting history records into polled state.
+  const requests = validateState({...state,requests:data.requests}).requests;
+  if (requests.some(request => !accountId || request.ownerId !== accountId)) invalid();
+  return {subject:{kind:data.subject.kind,id:data.subject.id,name:data.subject.name,account:sharedHistorySafeRecord(data.subject.account,'account'),profile:sharedHistorySafeRecord(data.subject.profile,'contact')},requests:requests.map(request => sharedHistorySafeRecord(request,'request')),events,nextCursor:data.nextCursor,historyAvailableFrom:data.historyAvailableFrom};
+}
+function sharedHistoryRequestCard(request) {
+  const decision = request.approval?.decision;
+  const outcome = decision === 'approve' ? 'النتيجة: تمت الموافقة' : decision === 'reject' ? 'النتيجة: رُفض الطلب' : request.stage === 3 ? 'طلب مغلق سابقاً؛ لا يوجد قرار نهائي مسجّل في سجل الاعتماد الحالي.' : 'لم يُسجّل قرار نهائي بعد.';
+  return `<article data-history-request="${escapeHtml(request.id)}" class="min-w-0 rounded-xl border border-[#E6C79C]/60 p-4 bg-white"><h5 class="font-extrabold">${escapeHtml(requestCategoryLabel(request))}</h5><bdi class="block text-sm font-bold mt-1">${escapeHtml(request.id)}</bdi><p class="text-sm font-bold mt-2">${escapeHtml(requestStatusLabel(request))}</p><p class="text-sm mt-2">${escapeHtml(outcome)}</p>${request.approval ? `<p class="text-sm mt-2 whitespace-pre-wrap"><strong>سبب القرار:</strong> ${escapeHtml(request.approval.note || 'غير مسجل')}</p><p class="text-xs leading-7">صاحب القرار: ${escapeHtml(request.approval.signerName || 'غير مسجل')} · ${escapeHtml(sharedAccountRegistrationDate(request.approval.at))}</p>` : ''}<details class="mt-3"><summary class="cursor-pointer font-bold text-sm leading-7">تفاصيل الطلب والقرار والتفويض</summary><div class="mt-3">${sharedHistoryDetails(request)}</div></details><button type="button" data-action="history-track" data-request="${escapeHtml(request.id)}" class="q-secondary mt-3" style="min-height:44px">فتح تفاصيل الطلب والتتبع والإيصال</button></article>`;
+}
+function sharedHistoryEvent(event, context) {
+  const labels = {register:'تسجيل حساب', 'citizen-approve':'اعتماد حساب المواطن','activate-request':'تفعيل الطلب بعد اعتماد الحساب','submit-request':'تقديم طلب','import-local-request':'استيراد طلب محلي','advance-stage':'تحديث مرحلة الطلب','delegate-approval':'تفويض القرار النهائي','revoke-delegation':'إلغاء التفويض','final-approve':'الموافقة النهائية','final-reject':'الرفض النهائي','final-decision':'تسجيل القرار النهائي','staff-approve':'اعتماد الموظف','staff-reject':'رفض انضمام الموظف','staff-role':'تغيير الدور الوظيفي','staff-status':'تغيير حالة حساب الموظف','contact-save':'حفظ بيانات التواصل','contact-create':'إضافة ملف تواصل','contact-update':'تعديل ملف تواصل','contact-delete':'حذف سجل التواصل','baseline':'لقطة مرجعية عند بدء حفظ السجل'};
+  const sources = {history:'حدث محفوظ في السجل الكامل', 'legacy-audit':'سجل تدقيق سابق (legacy-audit) — قد لا تتوفر لقطات قبل / بعد',baseline:'لقطة مرجعية (baseline) — حالة موجودة عند بدء حفظ السجل، وليست حدث إنشاء تاريخياً'};
+  const accountId = context.kind === 'account' ? context.id : context.data?.subject.account?.id;
+  const other = accountId && event.actorId === accountId && (event.entityType === 'request' ? event.subjectAccountId !== accountId && !context.data.requests.some(request => request.id === event.targetId) : event.entityType === 'account' ? event.targetId !== accountId : event.subjectAccountId !== accountId);
+  const unknownOwnership = accountId && event.actorId === accountId && event.entityType === 'request' && !event.subjectAccountId && !context.data.requests.some(request => request.id === event.targetId);
+  const scope = unknownOwnership ? 'إجراء مسجّل بواسطة هذا الحساب على طلب غير مثبت الملكية — ليس ضمن الطلبات الشخصية المعروضة' : other ? 'إجراء وظيفي على سجل آخر — ليس طلباً شخصياً لهذا الحساب' : event.entityType === 'request' ? 'حدث يتعلق بطلب صاحب الحساب' : event.entityType === 'contact' ? 'حدث يتعلق بملف التواصل' : 'حدث يتعلق بالحساب';
+  return `<li data-history-event="${escapeHtml(event.sequence)}" class="min-w-0 border-r-4 border-[#B56E45]/60 rounded-xl bg-[#F7F4EE]/70 p-4"><p class="text-xs font-bold text-[#B56E45] leading-7">${escapeHtml(scope)}</p><h5 class="font-extrabold mt-1">${escapeHtml(labels[event.action] || event.action)}</h5><p class="text-xs leading-7 mt-1"><time datetime="${escapeHtml(event.at)}">${escapeHtml(sharedAccountRegistrationDate(event.at))}</time> · <bdi>${escapeHtml(event.at)}</bdi></p><p class="text-sm leading-7">المنفّذ: ${escapeHtml(event.actorName || (event.actorId ? 'اسم غير متاح' : 'غير مسجل / النظام'))}${event.actorId ? ' · <bdi>' + escapeHtml(event.actorId) + '</bdi>' : ''}</p><p class="text-xs leading-7">السجل المستهدف: <bdi>${escapeHtml(event.targetId || 'غير مسجل')}</bdi> · تسلسل: <bdi>${escapeHtml(event.sequence)}</bdi> · معرّف الحدث: <bdi>${escapeHtml(event.id)}</bdi></p><p class="text-xs leading-7 mt-2">${escapeHtml(sources[event.source])}</p>${event.note ? '<p class="text-sm whitespace-pre-wrap leading-7 mt-2">' + escapeHtml(event.note) + '</p>' : ''}<details class="mt-3"><summary class="cursor-pointer font-bold text-sm leading-7">القيم المحفوظة قبل / بعد</summary><div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3"><section class="min-w-0 border border-gray-200 rounded-xl p-3 bg-white"><h6 class="font-extrabold mb-3">قبل الإجراء</h6>${sharedHistoryDetails(event.before)}</section><section class="min-w-0 border border-gray-200 rounded-xl p-3 bg-white"><h6 class="font-extrabold mb-3">بعد الإجراء</h6>${sharedHistoryDetails(event.after)}</section></div></details>${event.entityType === 'request' && safeId(event.targetId) ? `<button type="button" data-action="history-track" data-request="${escapeHtml(event.targetId)}" class="q-secondary mt-3" style="min-height:44px">تتبع الطلب المستهدف</button>` : event.entityType === 'contact' && safeId(event.targetId) ? `<div class="mt-3">${sharedHistoryButton('contact',event.targetId,'ملف التواصل المستهدف، بما فيه السجل اليدوي المحذوف')}</div>` : ''}</li>`;
+}
+function renderSharedHistory(context) {
+  if (!sharedHistoryCurrent(context)) return;
+  const data = context.data, box = $('accountHistoryBody');
+  if (data && !context.rendered) {
+    $('accountHistoryTitle').textContent = 'السجل الكامل — ' + data.subject.name;
+    const subject = data.subject;
+    box.innerHTML = `<p class="text-xs leading-7 mb-3">هذا العرض للمدير فقط، ويمثل البيانات عند جلبها؛ لا يتحدث تلقائياً. وقت بدء توفر السجل الكامل: ${escapeHtml(data.historyAvailableFrom ? sharedAccountRegistrationDate(data.historyAvailableFrom) : 'غير مسجل')}. الأحداث من الأحدث إلى الأقدم؛ التاريخ السابق قد يقتصر على تدقيق قديم أو لقطة مرجعية، ولا تُنشأ لقطات تاريخية غير محفوظة.</p><section class="min-w-0 rounded-xl border border-[#E6C79C] p-4 bg-[#F7F4EE]"><h4 class="font-extrabold mb-3">البيانات الحالية الآمنة</h4><p class="text-xs leading-7 mb-3">نوع السجل: ${subject.kind === 'account' ? 'حساب مسجّل' : 'ملف تواصل'} · المعرّف: <bdi>${escapeHtml(subject.id)}</bdi></p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><section class="min-w-0"><h5 class="font-bold mb-2">الحساب الحالي</h5>${subject.account ? sharedHistoryDetails(subject.account) : '<p class="text-sm leading-7">لا يوجد حساب دخول مرتبط بهذا الملف.</p>'}</section><section class="min-w-0"><h5 class="font-bold mb-2">ملف التواصل الحالي</h5>${subject.profile ? sharedHistoryDetails(subject.profile) : '<p class="text-sm leading-7">لا يوجد ملف حالي؛ قد يكون الملف اليدوي محذوفاً. تبقى الوقائع المحفوظة أدناه دون اختلاق بيانات حالية.</p>'}</section></div></section><section class="mt-5 min-w-0" aria-labelledby="accountHistoryRequestsTitle"><h4 id="accountHistoryRequestsTitle" class="font-extrabold text-lg mb-2">الطلبات الشخصية المملوكة للحساب ونتائجها</h4><p class="text-xs leading-7 mb-3">هذه الطلبات تخص صاحب الحساب فقط. إجراءات الموظف على طلبات الآخرين تظهر في الخط الزمني بوسم مستقل ولا تُحسب ضمن طلباته الشخصية. المرفقات الكاملة وسجل الاعتماد والإيصال متاحة عبر التتبع بحسب الصلاحية الحالية.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">${data.requests.length ? data.requests.map(sharedHistoryRequestCard).join('') : '<p class="text-sm leading-7">لا توجد طلبات شخصية مملوكة لهذا الحساب ضمن الاستجابة؛ سجل التواصل اليدوي ليس حساب دخول.</p>'}</div></section><section class="mt-5 min-w-0" aria-labelledby="accountHistoryEventsTitle"><h4 id="accountHistoryEventsTitle" class="font-extrabold text-lg mb-2">الخط الزمني · من الأحدث إلى الأقدم</h4><p id="accountHistoryEventCount" class="text-xs leading-7 mb-3"></p><ol id="accountHistoryEvents" class="space-y-3 min-w-0"></ol></section>`;
+    context.rendered = true;
+  }
+  if (data) {
+    const events = $('accountHistoryEvents');
+    if (context.shown < data.events.length) {
+      if (!context.shown) events.innerHTML = '';
+      events.insertAdjacentHTML('beforeend',data.events.slice(context.shown).map(event => sharedHistoryEvent(event,context)).join(''));
+      context.shown = data.events.length;
+    }
+    if (!data.events.length) events.innerHTML = '<li class="text-sm leading-7">لا توجد أحداث محفوظة لهذا السجل.</li>';
+    $('accountHistoryEventCount').textContent = 'الأحداث المعروضة: ' + numberAr(data.events.length);
+  }
+  const status = $('accountHistoryStatus'), more = $('accountHistoryMore'), retry = $('accountHistoryRetry');
+  status.textContent = context.loading ? 'جارٍ تحميل السجل من الخادم...' : context.error || (data ? data.nextCursor ? 'توجد أحداث أقدم؛ اختر تحميل المزيد.' : 'انتهت الأحداث المتاحة في السجل المحفوظ.' : '');
+  status.classList.toggle('text-red-800',Boolean(context.error));
+  $('accountHistoryBody').setAttribute('aria-busy',String(context.loading));
+  more.classList.toggle('hidden',!data?.nextCursor); more.disabled = context.loading;
+  retry.classList.toggle('hidden',!context.error); retry.disabled = context.loading;
+  more.textContent = context.loading ? 'جارٍ التحميل...' : 'تحميل أحداث أقدم';
+}
+async function loadSharedHistory() {
+  const context = sharedHistoryContext;
+  if (!sharedHistoryCurrent(context) || context.loading || context.data && context.data.nextCursor === null) return;
+  const before = context.data?.nextCursor || null;
+  context.loading = true; context.error = ''; renderSharedHistory(context);
+  const query = new URLSearchParams({[context.kind === 'account' ? 'accountId' : 'contactId']:context.id,limit:'40'});
+  if (before !== null) query.set('before',before);
+  try {
+    const reply = await sharedAPI('history?' + query.toString(),undefined,context.token);
+    if (!sharedHistoryCurrent(context)) return;
+    const data = sharedHistoryValidate(reply,context,before);
+    if (!sharedHistoryCurrent(context)) return;
+    if (context.data) { context.data.events.push(...data.events); context.data.nextCursor = data.nextCursor; }
+    else context.data = data;
+  } catch (error) {
+    if (!sharedHistoryCurrent(context)) return;
+    if ([401,403].includes(error.status) || ['UNAUTHENTICATED','ACCOUNT_DISABLED','SESSION_ENDED','FORBIDDEN'].includes(error.code)) {
+      clearSharedHistory();
+      if (error.status === 401 || ['UNAUTHENTICATED','ACCOUNT_DISABLED','SESSION_ENDED'].includes(error.code)) sharedClearSession();
+      else void sharedRefresh();
+      notice('تعذر التحقق من صلاحية المدير لعرض السجل. أُخفيت بياناته؛ حدّث الجلسة أو سجّل الدخول مجدداً.',true); return;
+    }
+    context.error = 'تعذر تحميل السجل. ' + (error.message || SHARED_UNAVAILABLE) + ' يمكنك إعادة المحاولة دون فقد الأحداث المحمّلة.';
+  } finally {
+    if (sharedHistoryCurrent(context)) { context.loading = false; renderSharedHistory(context); }
+  }
+}
+function openSharedHistory(kind, id, opener = null) {
+  if (!isAdmin() || !sharedToken) { clearSharedHistory(); notice('السجل الكامل متاح للمدير المعتمد والنشط فقط.',true); return false; }
+  if (!['account','contact'].includes(kind) || !safeId(id)) return false;
+  if (sharedHistoryCurrent(sharedHistoryContext) && sharedHistoryContext.kind === kind && sharedHistoryContext.id === id) { $('accountHistoryTitle')?.focus({preventScroll:true}); return false; }
+  clearSharedHistory(); switchTab('officer');
+  const panel = document.createElement('section'); panel.id = 'accountHistoryPanel';
+  panel.className = 'min-w-0 mt-6 border border-[#E6C79C] rounded-2xl bg-white p-4 sm:p-6'; panel.style.overflowWrap = 'anywhere'; panel.setAttribute('aria-labelledby','accountHistoryTitle');
+  panel.innerHTML = '<div class="flex flex-wrap items-start justify-between gap-3 mb-4"><h3 id="accountHistoryTitle" tabindex="-1" class="min-w-0 text-xl font-extrabold">السجل الكامل · المدير فقط</h3><button id="accountHistoryClose" type="button" class="q-secondary" style="min-height:44px">إغلاق السجل</button></div><div id="accountHistoryBody" class="min-w-0" aria-busy="true"></div><p id="accountHistoryStatus" class="text-sm leading-7 mt-4" role="status" aria-live="polite" aria-atomic="true"></p><div class="flex flex-wrap gap-2 mt-3"><button id="accountHistoryMore" type="button" class="hidden q-secondary" style="min-height:44px">تحميل أحداث أقدم</button><button id="accountHistoryRetry" type="button" class="hidden q-secondary" style="min-height:44px">إعادة المحاولة</button></div>';
+  $('adminConsole').appendChild(panel);
+  sharedHistoryContext = {kind,id,opener,ticket:sharedHistoryGeneration,generation:authGeneration,token:sharedToken,session:sessionFingerprint(),data:null,loading:false,error:'',rendered:false,shown:0};
+  $('accountHistoryClose').addEventListener('click',() => clearSharedHistory(true));
+  for (const button of [$('accountHistoryMore'),$('accountHistoryRetry')]) button.addEventListener('click',() => { void loadSharedHistory(); });
+  panel.addEventListener('keydown',event => { if (event.key === 'Escape') { event.preventDefault(); clearSharedHistory(true); } });
+  $('accountHistoryTitle').focus({preventScroll:true}); panel.scrollIntoView({block:'start'});
+  void loadSharedHistory(); return true;
+}
+async function sharedHistoryOpenTracker(id) {
+  const context = sharedHistoryContext;
+  if (!sharedHistoryCurrent(context) || !safeId(id)) return;
+  if (!visibleRequests().some(request => request.id === id)) {
+    if (context.tracking) return;
+    context.tracking = true;
+    try { await sharedRefresh(); } finally { if (sharedHistoryCurrent(context)) context.tracking = false; }
+    if (!sharedHistoryCurrent(context)) return;
+  }
+  if (!visibleRequests().some(request => request.id === id)) { notice('الطلب المستهدف غير متاح في الحالة الحالية. حدّث الحسابات أو راجع السجل المحفوظ؛ لم تُنشأ نسخة بديلة من الطلب.',true); return; }
+  clearSharedHistory(); openTracker(id);
+}
+
 function sharedRequestPayload(value, {allowLegacy = false} = {}) {
   const result = {};
   for (const key of ['name','phone','type','area','desc']) result[key] = typeof value[key] === 'string' ? value[key].trim() : '';
@@ -2031,6 +2225,8 @@ async function sharedBoot() {
     document.addEventListener('click', event => {
       const button = event.target.closest('button[data-action]');
       if (!button) return;
+      if (button.dataset.action === 'full-history') openSharedHistory(button.dataset.historyKind,button.dataset.historyId,button);
+      if (button.dataset.action === 'history-track') void sharedHistoryOpenTracker(button.dataset.request);
       if (button.dataset.action === 'track') openTracker(button.dataset.request);
       if (button.dataset.action === 'advance') void advanceStage(button.dataset.request,Number(button.dataset.stage),Number(button.dataset.revision));
       if (button.dataset.action === 'approve-citizen') void approveCitizenAccount(button.dataset.account,Number(button.dataset.revision));
