@@ -205,7 +205,7 @@
   </header>
   <aside class="rounded-2xl border border-[#E6C79C]/60 bg-white p-5" aria-label="مساعدة في كتابة الطلب">
     <h3 class="font-extrabold">اكتب طلبًا واضحًا</h3>
-    <p class="mt-2 text-sm leading-7">حدّد موضوع الطلب وموقعه، وأضف التفاصيل التي تساعد على فهمه. المعلومات المقترحة أدناه تساعدك في صياغة الطلب؛ متطلبات الوثائق والرسوم ومدد الإنجاز الرسمية غير متاحة في المنصة.</p>
+    <p class="mt-2 text-sm leading-7">حدّد موضوع الطلب وموقعه، وأضف التفاصيل التي تساعد على فهمه. راجع الأوراق المطلوبة لخدمة البناء والترميم أدناه، وأكمل بيانات المهندس المشرف عند تقديم الطلب. تُراجع متطلبات الخدمات الأخرى والرسوم ومدد الإنجاز لدى الجهة المختصة.</p>
   </aside>
 
   <div class="grid gap-5 md:grid-cols-2">
@@ -233,6 +233,15 @@
       <div class="mt-4 rounded-xl bg-[#F7F4EE] p-4">
         <h4 class="text-sm font-extrabold">معلومات مقترحة للطلب</h4>
         <p class="mt-2 text-sm leading-7">وضّح موقع العمل ونوعه ونطاقه، وبيّن ما إذا كان يتعلق ببناء جديد أو ترميم قائم.</p>
+      </div>
+      <div class="mt-4 rounded-xl bg-[#F7F4EE] p-4" data-building-papers="service">
+        <h4 class="text-sm font-extrabold">الأوراق المطلوبة</h4>
+        <ul class="mt-2 list-disc pr-5 text-sm leading-7">
+          <li>إخراج قيد عقاري</li>
+          <li>بيان مساحة</li>
+          <li>مخطط مساحة</li>
+          <li>إحداثيات العقار</li>
+        </ul>
       </div>
       <button type="button" class="q-primary mt-5 self-start" onclick="startCitizenService(&#39;ترخيص بناء / ترميم&#39;)" aria-label="بدء طلب مواطن لخدمة ترخيص بناء أو ترميم">بدء طلب الخدمة</button>
     </article>
@@ -456,6 +465,29 @@
               <option value="أخرى">أخرى</option>
             </select>
             <p id="complaintTypeHint" class="text-xs text-gray-600 leading-7 mt-1">اختر التصنيف المناسب، ووضّح موضوع الشكوى في تفاصيل الطلب، خاصة عند اختيار «أخرى».</p>
+          </div>
+
+          <div id="buildingDetailsField" class="hidden rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4 space-y-4">
+            <div data-building-papers="form">
+              <h3 class="text-sm font-extrabold">الأوراق المطلوبة</h3>
+              <ul class="mt-2 list-disc pr-5 text-sm leading-7">
+                <li>إخراج قيد عقاري</li>
+                <li>بيان مساحة</li>
+                <li>مخطط مساحة</li>
+                <li>إحداثيات العقار</li>
+              </ul>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="min-w-0">
+                <label for="reqEngineerName" class="block text-sm font-bold mb-1.5">اسم المهندس المشرف</label>
+                <input id="reqEngineerName" type="text" minlength="2" maxlength="100" class="q-input" disabled aria-required="false" aria-describedby="buildingEngineerHint" />
+              </div>
+              <div class="min-w-0">
+                <label for="reqEngineerPhone" class="block text-sm font-bold mb-1.5">رقم هاتف المهندس المشرف</label>
+                <input id="reqEngineerPhone" type="tel" maxlength="25" class="q-input" disabled aria-required="false" aria-describedby="buildingEngineerHint" />
+              </div>
+            </div>
+            <p id="buildingEngineerHint" class="text-xs text-gray-600 leading-7">بيانات المهندس المشرف مطلوبة لطلبات البناء والترميم. الاسم من حرفين إلى ١٠٠ حرف، والهاتف من ٧ إلى ١٥ رقمًا في سطر واحد.</p>
           </div>
 
           <div>
@@ -846,11 +878,37 @@
     function requestStatusLabel(request) { return requestHeld(request) ? REQUEST_HELD_NOTICE : request.status; }
     function requestBadgeClass(request) { return requestHeld(request) ? 'bg-amber-100 text-amber-900' : statusBadge(request.stage); }
     function updateComplaintTypeField() {
+      updateBuildingDetailsField();
       const field = $('reqComplaintType'), complaint = $('reqType').value === 'شكاوى';
       $('complaintTypeField').classList.toggle('hidden',!complaint);
       field.required = complaint; field.disabled = !complaint;
       field.setAttribute('aria-required',String(complaint)); field.setCustomValidity('');
       if (!complaint) field.value = '';
+    }
+    function updateBuildingDetailsField() {
+      const building = $('reqType').value === 'ترخيص بناء / ترميم';
+      $('buildingDetailsField').classList.toggle('hidden',!building);
+      for (const id of ['reqEngineerName','reqEngineerPhone']) {
+        const field = $(id);
+        field.required = building; field.disabled = !building;
+        field.setAttribute('aria-required',String(building)); field.setCustomValidity('');
+        if (!building) field.value = '';
+      }
+    }
+    function normalizedBuildingDetails(value, {allowLegacy = false} = {}) {
+      if (value === undefined && allowLegacy) return undefined;
+      if (!value || typeof value !== 'object' || Array.isArray(value)) throw sharedError('أكمل بيانات المهندس المشرف قبل إرسال طلب البناء أو الترميم.','INVALID_BUILDING_DETAILS');
+      const engineerName = typeof value.engineerName === 'string' ? value.engineerName.trim() : '';
+      if (engineerName.length < 2 || engineerName.length > 100 || /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(value.engineerName)) throw sharedError('أدخل اسم المهندس المشرف من حرفين إلى ١٠٠ حرف.','INVALID_ENGINEER_NAME');
+      const rawPhone = value.engineerPhone;
+      if (typeof rawPhone !== 'string' || rawPhone.length > 25 || /[^+0-9٠-٩۰-۹ ()-]/.test(rawPhone)) throw sharedError('أدخل رقم هاتف المهندس المشرف في سطر واحد من ٧ إلى ١٥ رقمًا.','INVALID_ENGINEER_PHONE');
+      const engineerPhone = normalizeDigits(rawPhone.trim());
+      if (!validPhone(engineerPhone)) throw sharedError('أدخل رقم هاتف المهندس المشرف من ٧ إلى ١٥ رقمًا.','INVALID_ENGINEER_PHONE');
+      return {engineerName,engineerPhone};
+    }
+    function buildingDetailsMarkup(request) {
+      if (request.type !== 'ترخيص بناء / ترميم' || !request.buildingDetails) return '';
+      return `<dl class="mt-4 rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4 text-sm space-y-2" aria-label="بيانات المهندس المشرف"><div><dt class="font-bold">اسم المهندس المشرف</dt><dd class="break-words">${escapeHtml(request.buildingDetails.engineerName)}</dd></div><div><dt class="font-bold">رقم هاتف المهندس المشرف</dt><dd><bdi dir="ltr">${escapeHtml(request.buildingDetails.engineerPhone)}</bdi></dd></div></dl>`;
     }
     function statusBadge(stage) {
       return stage === 3 ? 'bg-emerald-100 text-emerald-800' : stage === 2 ? 'bg-amber-100 text-amber-800' : stage === 1 ? 'bg-sky-100 text-sky-800' : 'bg-gray-100 text-gray-800';
@@ -878,6 +936,7 @@
       }
       const images = request.images.filter(validImage);
       box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-gray-100"><div><h3 class="text-lg font-extrabold"><bdi>${escapeHtml(request.id)}</bdi> — ${escapeHtml(requestCategoryLabel(request))}</h3><p class="text-xs text-gray-500">مقدم الطلب: ${escapeHtml(request.name)} | الحي: ${escapeHtml(request.area)} | التاريخ: <bdi>${escapeHtml(request.date)}</bdi></p>${request.sample ? '<p class="text-xs font-bold text-[#B56E45] mt-2">طلب توضيحي لتجربة المنصة</p>' : ''}</div><span class="px-3 py-1 rounded-full text-xs font-bold ${requestBadgeClass(request)}">${escapeHtml(requestStatusLabel(request))}</span></div><ol class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-5">${STAGES.map((label,index) => `<li ${!requestHeld(request) && index === request.stage ? 'aria-current="step"' : ''} class="flex items-center gap-2.5 p-3 rounded-xl border ${!requestHeld(request) && index <= request.stage ? 'border-[#4A7C59]/40 bg-[#F7F4EE]' : 'border-gray-200 bg-white'}"><span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${!requestHeld(request) && index < request.stage ? 'step-done' : !requestHeld(request) && index === request.stage ? 'step-active' : 'step-pending'}">${numberAr(index+1)}</span><span class="text-xs font-bold ${!requestHeld(request) && index <= request.stage ? 'text-[#2B3A32]' : 'text-gray-400'}">${label}<span class="sr-only">${!requestHeld(request) && index < request.stage ? '، مرحلة سابقة' : !requestHeld(request) && index === request.stage ? '، المرحلة الحالية' : '، لم تبدأ بعد'}</span></span></li>`).join('')}</ol><div class="bg-[#F7F4EE] rounded-xl p-4 text-sm space-y-2"><div><span class="font-bold">الوصف:</span> ${escapeHtml(request.desc)}</div><div><span class="font-bold text-[#B56E45]">آخر تحديث مسجّل:</span> ${escapeHtml(request.note)}</div></div>${images.length ? `<div class="mt-4"><p class="text-xs font-bold text-gray-500 mb-2">الصور المرفقة:</p><div class="flex flex-wrap gap-2">${images.map(src => `<img src="${src}" alt="صورة مرفقة بالطلب" class="w-24 h-24 rounded-xl object-cover border" />`).join('')}</div></div>` : ''}`;
+      box.insertAdjacentHTML('beforeend',buildingDetailsMarkup(request));
       appendApprovalRecord(request,box);
     }
     function renderAttachments() {
@@ -1190,7 +1249,7 @@ function accountGuideMarkup(account) {
       $('approvalDecision').focus({preventScroll:true});
     }
     function canonicalApproval(request,approval) {
-      return JSON.stringify({request:{id:request.id,ownerId:request.ownerId || null,name:request.name,phone:request.phone || '',type:request.type,...(request.type === 'شكاوى' ? {complaintType:request.complaintType} : {}),area:request.area,desc:request.desc,date:request.date,images:request.images},approval:{id:approval.id,signedBy:approval.signedBy,signerName:approval.signerName,role:approval.role,decision:approval.decision,note:approval.note,at:approval.at,delegatedBy:approval.delegatedBy || null,delegation:approval.delegation || null}});
+      return JSON.stringify({request:{id:request.id,ownerId:request.ownerId || null,name:request.name,phone:request.phone || '',type:request.type,...(request.type === 'شكاوى' ? {complaintType:request.complaintType} : {}),area:request.area,desc:request.desc,date:request.date,images:request.images,...(request.type === 'ترخيص بناء / ترميم' && request.buildingDetails ? {buildingDetails:{engineerName:request.buildingDetails.engineerName,engineerPhone:request.buildingDetails.engineerPhone}} : {})},approval:{id:approval.id,signedBy:approval.signedBy,signerName:approval.signerName,role:approval.role,decision:approval.decision,note:approval.note,at:approval.at,delegatedBy:approval.delegatedBy || null,delegation:approval.delegation || null}});
     }
     async function contentFingerprint(content) {
       const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(content));
@@ -1241,7 +1300,8 @@ function accountGuideMarkup(account) {
       const request = visibleRequests().find(item => item.id === id), approval = request?.approval;
       if (!approval) return;
       const fields = [['رقم الطلب',request.id],['نوع الطلب',requestCategoryLabel(request)],['القرار',approval.decision === 'approve' ? 'موافقة' : 'رفض'],['الموقّع',approval.signerName],['الدور',roleName(approval.role)],['وقت القرار',approval.at],['سبب القرار',approval.note],['بصمة المحتوى',approval.digest]];
-      const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>منصة قارة الرقمية — إيصال الاعتماد المسجّل — ${escapeHtml(id)}</title><style>body{font-family:Arial,sans-serif;margin:30px auto;padding:20px;max-width:800px;color:#2B3A32;line-height:1.8}h1{border-bottom:3px solid #B56E45;padding-bottom:12px}dl div{border-bottom:1px solid #E6C79C;padding:10px}dt{font-weight:bold}dd{margin:0;overflow-wrap:anywhere}aside{background:#F7F4EE;padding:16px;margin-top:20px}@media print{button{display:none}}</style></head><body><h1>منصة قارة الرقمية — إيصال الاعتماد المسجّل</h1><dl>${fields.map(([label,value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl><aside>هذا إيصال لسجل قرار محفوظ في الخادم بعد التحقق من كلمة مرور صاحب الصلاحية. البصمة تفحص مطابقة المحتوى؛ الإيصال ليس توقيعاً رقمياً معتمداً قانونياً أو إثباتاً حكومياً للهوية.</aside><button onclick="window.print()">طباعة الإيصال</button></body></html>`;
+      if (request.type === 'ترخيص بناء / ترميم' && request.buildingDetails) fields.push(['اسم المهندس المشرف',request.buildingDetails.engineerName],['رقم هاتف المهندس المشرف',request.buildingDetails.engineerPhone]);
+      const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>منصة قارة الرقمية — إيصال الاعتماد المسجّل — ${escapeHtml(id)}</title><style>body{font-family:Arial,sans-serif;margin:30px auto;padding:20px;max-width:800px;color:#2B3A32;line-height:1.8}h1{border-bottom:3px solid #B56E45;padding-bottom:12px}dl div{border-bottom:1px solid #E6C79C;padding:10px}dt{font-weight:bold}dd{margin:0;overflow-wrap:anywhere}aside{background:#F7F4EE;padding:16px;margin-top:20px}@media print{button{display:none}}</style></head><body><h1>منصة قارة الرقمية — إيصال الاعتماد المسجّل</h1><dl>${fields.map(([label,value]) => `<div><dt>${label}</dt><dd>${label === 'رقم هاتف المهندس المشرف' ? '<bdi dir="ltr">' + escapeHtml(value) + '</bdi>' : escapeHtml(value)}</dd></div>`).join('')}</dl><aside>هذا إيصال لسجل قرار محفوظ في الخادم بعد التحقق من كلمة مرور صاحب الصلاحية. البصمة تفحص مطابقة المحتوى؛ الإيصال ليس توقيعاً رقمياً معتمداً قانونياً أو إثباتاً حكومياً للهوية.</aside><button onclick="window.print()">طباعة الإيصال</button></body></html>`;
       const url = URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
       const link = document.createElement('a'); link.href = url; link.download = 'approval-' + id + '.html'; link.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
     }
@@ -1838,6 +1898,7 @@ const HISTORY_SCALARS = {
   delegation:['toId','toName','byId','byName','at','note'],
   attachment:['index','type','mediaType','mime','size','bytes','digest','sha256']
 };
+Object.assign(HISTORY_FIELDS,{buildingDetails:'بيانات المهندس المشرف',engineerName:'اسم المهندس المشرف',engineerPhone:'رقم هاتف المهندس المشرف'});
 function sharedHistorySafeRecord(value, kind) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const safe = {};
@@ -1851,6 +1912,10 @@ function sharedHistorySafeRecord(value, kind) {
   }
   if (kind === 'request') {
     if (Array.isArray(value.images) && safe.imageCount === undefined && safe.attachmentCount === undefined) safe.imageCount = value.images.length;
+    if (value.type === 'ترخيص بناء / ترميم' && value.buildingDetails && typeof value.buildingDetails === 'object' && !Array.isArray(value.buildingDetails)) {
+      safe.buildingDetails = {};
+      for (const key of ['engineerName','engineerPhone']) if (Object.prototype.hasOwnProperty.call(value.buildingDetails,key) && typeof value.buildingDetails[key] === 'string') safe.buildingDetails[key] = value.buildingDetails[key];
+    }
     for (const key of ['attachments','imageMetadata']) if (Array.isArray(value[key])) safe[key] = value[key].map(item => sharedHistorySafeRecord(item,'attachment')).filter(Boolean);
   }
   return safe;
@@ -1892,6 +1957,7 @@ function sharedHistoryDetails(record) {
     let content;
     if (Array.isArray(value)) content = value.length ? value.map(item => '<div class="border border-gray-200 rounded-lg p-2 mt-2">' + sharedHistoryDetails(item) + '</div>').join('') : '<span>لا توجد مرفقات مسجلة.</span>';
     else if (value && typeof value === 'object') content = sharedHistoryDetails(value);
+    else if (key === 'engineerPhone' && typeof value === 'string') content = '<bdi dir="ltr">' + escapeHtml(value) + '</bdi>';
     else content = '<span dir="auto" class="whitespace-pre-wrap">' + escapeHtml(sharedHistoryValue(key,value)) + '</span>';
     return `<div class="min-w-0"><dt class="font-bold">${escapeHtml(HISTORY_FIELDS[key] || key)}</dt><dd class="min-w-0 mt-1">${content}</dd></div>`;
   }).join('') + '</dl>';
@@ -2023,6 +2089,10 @@ function sharedRequestPayload(value, {allowLegacy = false} = {}) {
     if (!COMPLAINT_TYPES.includes(subtype)) throw sharedError('اختر نوع الشكوى من القائمة قبل إرسال الطلب.','INVALID_COMPLAINT_TYPE');
     result.complaintType = subtype;
   }
+  if (result.type === 'ترخيص بناء / ترميم') {
+    const buildingDetails = normalizedBuildingDetails(value.buildingDetails,{allowLegacy});
+    if (buildingDetails) result.buildingDetails = buildingDetails;
+  }
   if (result.images.length > MAX_IMAGES || result.images.some(src => !validImage(src))) throw sharedError('المرفقات يجب أن تكون ثلاث صور مدعومة كحد أقصى.','INVALID_IMAGES');
   for (const src of result.images) {
     try { if (atob(src.split(',')[1].replace(/\s/g,'')).length > MAX_FILE_SIZE) throw new Error(); }
@@ -2035,7 +2105,7 @@ async function submitRequest(event) {
   $('submitSuccess').classList.add('hidden');
   const user = currentUser(), authAttempt = authGeneration, imageAttempt = imageGeneration;
   if (!user || user.role !== 'citizen') { notice('تقديم الطلبات يتطلب الدخول إلى حساب مواطن مشترك.',true); return; }
-  const fields = {name:$('reqName').value,phone:$('reqPhone').value,type:$('reqType').value,complaintType:$('reqComplaintType').value,area:$('reqArea').value,desc:$('reqDesc').value};
+  const fields = {name:$('reqName').value,phone:$('reqPhone').value,type:$('reqType').value,complaintType:$('reqComplaintType').value,area:$('reqArea').value,desc:$('reqDesc').value,...($('reqType').value === 'ترخيص بناء / ترميم' ? {buildingDetails:{engineerName:$('reqEngineerName').value,engineerPhone:$('reqEngineerPhone').value}} : {})};
   const button = $('requestForm').querySelector('button[type="submit"]');
   submitting = true; button.disabled = true; $('reqImages').disabled = true; button.textContent = 'جارٍ حفظ الطلب في الخادم...';
   try {
@@ -2057,6 +2127,7 @@ function renderSubmissionReceipt() {
   if (!request || currentUser()?.role !== 'citizen') { box.innerHTML = ''; delete box.dataset.request; box.classList.add('hidden'); return; }
   box.classList.remove('hidden');
   box.innerHTML = `<strong>${escapeHtml(requestHeld(request) ? REQUEST_HELD_NOTICE : 'حُفظ طلبك في الخادم المشترك بنجاح.')}</strong><br>الرقم المرجعي: <bdi class="text-base font-extrabold">${escapeHtml(id)}</bdi><p class="mt-2">${escapeHtml(requestCategoryLabel(request))}</p><p class="mt-2 text-xs">${requestHeld(request) ? 'طلبك محفوظ ويمكنك متابعته. يبدأ العمل عليه بعد اعتماد حسابك، دون الحاجة إلى إعادة تقديمه.' : 'يمكنك متابعة هذا الطلب من حسابك على أجهزتك الأخرى، ويظهر للموظفين المعتمدين.'}</p><button type="button" data-action="track" data-request="${escapeHtml(id)}" class="mt-3 underline font-bold">تتبع الطلب الآن</button>`;
+  box.insertAdjacentHTML('beforeend',buildingDetailsMarkup(request));
 }
 async function advanceStage(id, expectedStage, expectedRevision) {
   const request = state.requests.find(item => item.id === id);
