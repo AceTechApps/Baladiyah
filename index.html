@@ -487,6 +487,34 @@
                 <input id="reqEngineerPhone" type="tel" maxlength="25" class="q-input" disabled aria-required="false" aria-describedby="buildingEngineerHint" />
               </div>
             </div>
+            <!-- Required building documents: private draft only. -->
+            <div id="buildingDocumentsField" class="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0" aria-describedby="buildingDocumentsHint">
+              <div class="min-w-0 rounded-xl border border-[#E6C79C] bg-white p-3" data-document-slot="property_record" style="overflow-wrap:anywhere">
+                <label for="reqDocument-property_record" class="block text-sm font-bold mb-2">إخراج قيد عقاري <span class="text-xs text-gray-500">(مطلوب)</span></label>
+                <input id="reqDocument-property_record" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" class="q-input w-full min-w-0" style="max-width:100%" disabled aria-required="false" aria-describedby="buildingDocumentsHint reqDocumentStatus-property_record" />
+                <p id="reqDocumentStatus-property_record" class="text-xs leading-7 mt-2" role="status" aria-live="polite" aria-atomic="true"></p>
+                <div class="flex flex-wrap gap-2 mt-2"><button type="button" data-action="replace-document" data-document="property_record" class="q-secondary text-xs" style="min-height:44px" disabled>استبدال الملف</button><button type="button" data-action="remove-document" data-document="property_record" class="q-secondary text-xs" style="min-height:44px" disabled>إزالة الملف</button></div>
+              </div>
+              <div class="min-w-0 rounded-xl border border-[#E6C79C] bg-white p-3" data-document-slot="area_statement" style="overflow-wrap:anywhere">
+                <label for="reqDocument-area_statement" class="block text-sm font-bold mb-2">بيان مساحة <span class="text-xs text-gray-500">(مطلوب)</span></label>
+                <input id="reqDocument-area_statement" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" class="q-input w-full min-w-0" style="max-width:100%" disabled aria-required="false" aria-describedby="buildingDocumentsHint reqDocumentStatus-area_statement" />
+                <p id="reqDocumentStatus-area_statement" class="text-xs leading-7 mt-2" role="status" aria-live="polite" aria-atomic="true"></p>
+                <div class="flex flex-wrap gap-2 mt-2"><button type="button" data-action="replace-document" data-document="area_statement" class="q-secondary text-xs" style="min-height:44px" disabled>استبدال الملف</button><button type="button" data-action="remove-document" data-document="area_statement" class="q-secondary text-xs" style="min-height:44px" disabled>إزالة الملف</button></div>
+              </div>
+              <div class="min-w-0 rounded-xl border border-[#E6C79C] bg-white p-3" data-document-slot="survey_plan" style="overflow-wrap:anywhere">
+                <label for="reqDocument-survey_plan" class="block text-sm font-bold mb-2">مخطط مساحة <span class="text-xs text-gray-500">(مطلوب)</span></label>
+                <input id="reqDocument-survey_plan" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" class="q-input w-full min-w-0" style="max-width:100%" disabled aria-required="false" aria-describedby="buildingDocumentsHint reqDocumentStatus-survey_plan" />
+                <p id="reqDocumentStatus-survey_plan" class="text-xs leading-7 mt-2" role="status" aria-live="polite" aria-atomic="true"></p>
+                <div class="flex flex-wrap gap-2 mt-2"><button type="button" data-action="replace-document" data-document="survey_plan" class="q-secondary text-xs" style="min-height:44px" disabled>استبدال الملف</button><button type="button" data-action="remove-document" data-document="survey_plan" class="q-secondary text-xs" style="min-height:44px" disabled>إزالة الملف</button></div>
+              </div>
+              <div class="min-w-0 rounded-xl border border-[#E6C79C] bg-white p-3" data-document-slot="property_coordinates" style="overflow-wrap:anywhere">
+                <label for="reqDocument-property_coordinates" class="block text-sm font-bold mb-2">إحداثيات العقار <span class="text-xs text-gray-500">(مطلوب)</span></label>
+                <input id="reqDocument-property_coordinates" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" class="q-input w-full min-w-0" style="max-width:100%" disabled aria-required="false" aria-describedby="buildingDocumentsHint reqDocumentStatus-property_coordinates" />
+                <p id="reqDocumentStatus-property_coordinates" class="text-xs leading-7 mt-2" role="status" aria-live="polite" aria-atomic="true"></p>
+                <div class="flex flex-wrap gap-2 mt-2"><button type="button" data-action="replace-document" data-document="property_coordinates" class="q-secondary text-xs" style="min-height:44px" disabled>استبدال الملف</button><button type="button" data-action="remove-document" data-document="property_coordinates" class="q-secondary text-xs" style="min-height:44px" disabled>إزالة الملف</button></div>
+              </div>
+            </div>
+            <p id="buildingDocumentsHint" class="text-xs text-gray-600 leading-7">أرفق ملفًا واحدًا لكل ورقة: PDF أو JPEG أو PNG، بحد أقصى ٢ ميبيبايت (٢٬٠٩٧٬١٥٢ بايت) لكل ملف. لا تُحفظ الملفات في الخادم إلا بعد نجاح إرسال الطلب. هذه الفحوص لا تثبت أصالة الوثائق ولا تُعدّ فحصًا للبرمجيات الضارة.</p>
             <p id="buildingEngineerHint" class="text-xs text-gray-600 leading-7">بيانات المهندس المشرف مطلوبة لطلبات البناء والترميم. الاسم من حرفين إلى ١٠٠ حرف، والهاتف من ٧ إلى ١٥ رقمًا في سطر واحد.</p>
           </div>
 
@@ -839,6 +867,17 @@
     const STORAGE_KEY = 'qarah.local.v1';
     const MAX_FILE_SIZE = 1048576;
     const MAX_IMAGES = 3;
+    const BUILDING_DOCUMENTS = Object.freeze([
+      {key:'property_record',label:'إخراج قيد عقاري'},
+      {key:'area_statement',label:'بيان مساحة'},
+      {key:'survey_plan',label:'مخطط مساحة'},
+      {key:'property_coordinates',label:'إحداثيات العقار'}
+    ]);
+    const MAX_DOCUMENT_SIZE = 2097152;
+    const DOCUMENT_MIMES = Object.freeze({'application/pdf':['pdf'],'image/jpeg':['jpg','jpeg'],'image/png':['png']});
+    let documentGeneration = 0, documentDownloadGeneration = 0;
+    const documentSlots = new Map(BUILDING_DOCUMENTS.map(({key}) => [key,{generation:0,document:null,pending:null,reader:null,status:'',error:false}]));
+    const documentDownloads = new Set(), privateDownloadURLs = new Set();
     const STAGES = ['تقديم الطلب', 'المراجعة الأولية', 'الكشف / المعالجة', 'القرار والإغلاق'];
     const REQUEST_TYPES = ['سند إقامة','ترخيص بناء / ترميم','ترخيص محل تجاري','شكاوى'];
     const COMPLAINT_TYPES = ['نظافة وجمع نفايات','مياه','كهرباء وإنارة','مواصلات','تعديات الجوار','أخرى'];
@@ -890,10 +929,12 @@
       $('buildingDetailsField').classList.toggle('hidden',!building);
       for (const id of ['reqEngineerName','reqEngineerPhone']) {
         const field = $(id);
-        field.required = building; field.disabled = !building;
+        field.required = building; field.disabled = !building || submitting;
         field.setAttribute('aria-required',String(building)); field.setCustomValidity('');
         if (!building) field.value = '';
       }
+      if (!building) clearBuildingDocuments();
+      renderBuildingDocuments();
     }
     function normalizedBuildingDetails(value, {allowLegacy = false} = {}) {
       if (value === undefined && allowLegacy) return undefined;
@@ -909,6 +950,166 @@
     function buildingDetailsMarkup(request) {
       if (request.type !== 'ترخيص بناء / ترميم' || !request.buildingDetails) return '';
       return `<dl class="mt-4 rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4 text-sm space-y-2" aria-label="بيانات المهندس المشرف"><div><dt class="font-bold">اسم المهندس المشرف</dt><dd class="break-words">${escapeHtml(request.buildingDetails.engineerName)}</dd></div><div><dt class="font-bold">رقم هاتف المهندس المشرف</dt><dd><bdi dir="ltr">${escapeHtml(request.buildingDetails.engineerPhone)}</bdi></dd></div></dl>`;
+    }
+
+    function validDocumentName(name,mime) {
+      return typeof name === 'string' && name.length > 4 && name.length <= 180 && name === name.trim() && !name.startsWith('.') && !/[\\/\x00-\x1f\x7f-\x9f\u061c\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]/.test(name) && Object.hasOwn(DOCUMENT_MIMES,mime) && DOCUMENT_MIMES[mime].includes(name.split('.').pop().toLowerCase());
+    }
+    function documentBytes(data,mime) {
+      const prefix = 'data:' + mime + ';base64,';
+      if (typeof data !== 'string' || !data.startsWith(prefix) || data.length > prefix.length + Math.ceil(MAX_DOCUMENT_SIZE / 3) * 4) throw sharedError('الملف غير صالح أو يتجاوز ٢ ميبيبايت.','INVALID_DOCUMENT');
+      const encoded = data.slice(prefix.length);
+      if (!encoded || encoded.length % 4 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(encoded)) throw sharedError('تعذر التحقق من ترميز الملف. اختر ملفًا صالحًا.','INVALID_DOCUMENT');
+      let raw;
+      try { raw = atob(encoded); } catch (error) { throw sharedError('تعذر قراءة الملف. اختر ملفًا صالحًا.','INVALID_DOCUMENT'); }
+      if (!raw.length || raw.length > MAX_DOCUMENT_SIZE || btoa(raw) !== encoded) throw sharedError('الملف فارغ أو غير صالح أو يتجاوز ٢ ميبيبايت.','INVALID_DOCUMENT');
+      const bytes = Uint8Array.from(raw,char => char.charCodeAt(0));
+      const starts = values => values.every((byte,index) => bytes[index] === byte);
+      const view = new DataView(bytes.buffer);
+      const pngEnd = [0,0,0,0,73,69,78,68,174,66,96,130];
+      const signature = mime === 'application/pdf' ? bytes.length >= 14 && /^%PDF-(?:1\.[0-7]|2\.0)\s/.test(raw.slice(0,12)) && /%%EOF[\t\r\n ]*$/.test(raw.slice(-1024)) : mime === 'image/jpeg' ? bytes.length >= 4 && starts([255,216,255]) && bytes[bytes.length-2] === 255 && bytes[bytes.length-1] === 217 : mime === 'image/png' ? bytes.length >= 45 && starts([137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82]) && view.getUint32(16) > 0 && view.getUint32(20) > 0 && pngEnd.every((byte,index) => bytes[bytes.length-12+index] === byte) : false;
+      if (!signature) throw sharedError('محتوى الملف لا يطابق صيغته أو الملف مبتور. اختر PDF أو JPEG أو PNG صالحًا.','INVALID_DOCUMENT_SIGNATURE');
+      return bytes;
+    }
+    function normalizedBuildingDocuments(value,{allowLegacy = false} = {}) {
+      if (value === undefined && allowLegacy) return undefined;
+      if (!Array.isArray(value) || value.length !== BUILDING_DOCUMENTS.length) throw sharedError('أرفق الملفات الأربعة المطلوبة للبناء والترميم، ملفًا واحدًا لكل ورقة.','INVALID_DOCUMENTS');
+      const found = new Map();
+      for (const item of value) {
+        if (!item || typeof item !== 'object' || Array.isArray(item) || !documentSlots.has(item.key) || found.has(item.key) || !validDocumentName(item.name,item.mime)) throw sharedError('راجع أسماء الملفات وصيغها والأوراق الأربعة المطلوبة.','INVALID_DOCUMENTS');
+        documentBytes(item.data,item.mime);
+        found.set(item.key,{key:item.key,name:item.name,mime:item.mime,data:item.data});
+      }
+      return BUILDING_DOCUMENTS.map(({key}) => found.get(key));
+    }
+    function safeDocumentMetadata(value) {
+      if (!Array.isArray(value) || value.length !== BUILDING_DOCUMENTS.length) return [];
+      const found = new Map();
+      for (const item of value) {
+        if (!item || typeof item !== 'object' || Array.isArray(item) || !documentSlots.has(item.key) || found.has(item.key) || !validDocumentName(item.name,item.mime) || !Number.isInteger(item.size) || item.size < 1 || item.size > MAX_DOCUMENT_SIZE || typeof item.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(item.sha256)) return [];
+        found.set(item.key,{key:item.key,name:item.name,mime:item.mime,size:item.size,sha256:item.sha256});
+      }
+      return BUILDING_DOCUMENTS.map(({key}) => found.get(key));
+    }
+    function renderBuildingDocuments() {
+      const building = $('reqType').value === 'ترخيص بناء / ترميم', allowed = currentUser()?.role === 'citizen';
+      for (const {key,label} of BUILDING_DOCUMENTS) {
+        const slot = documentSlots.get(key), input = $('reqDocument-' + key), status = $('reqDocumentStatus-' + key);
+        input.required = building; input.disabled = !building || !allowed || submitting;
+        input.setAttribute('aria-required',String(building));
+        status.textContent = slot.status;
+        status.className = 'text-xs leading-7 mt-2 ' + (slot.error ? 'text-red-700 font-bold' : 'text-gray-600');
+        input.setAttribute('aria-invalid',String(slot.error));
+        if (!slot.error) input.setCustomValidity('');
+        for (const button of document.querySelectorAll('[data-document="' + key + '"]')) {
+          button.disabled = !building || !allowed || submitting || (!slot.document && !slot.pending);
+          button.setAttribute('aria-label',(button.dataset.action === 'remove-document' ? 'إزالة ملف ' : 'استبدال ملف ') + label);
+        }
+      }
+    }
+    function clearDocumentSlot(key,keepInput = false) {
+      const slot = documentSlots.get(key);
+      if (!slot) return;
+      slot.generation += 1;
+      const reader = slot.reader;
+      slot.document = null; slot.pending = null; slot.reader = null; slot.status = ''; slot.error = false;
+      if (reader && reader.readyState === 1) reader.abort();
+      const input = $('reqDocument-' + key);
+      if (input) { if (!keepInput) input.value = ''; input.setCustomValidity(''); }
+    }
+    function clearBuildingDocuments() {
+      documentGeneration += 1;
+      for (const {key} of BUILDING_DOCUMENTS) clearDocumentSlot(key);
+      renderBuildingDocuments();
+    }
+    function removeBuildingDocument(key) {
+      if (submitting) return;
+      clearDocumentSlot(key); renderBuildingDocuments();
+    }
+    function selectBuildingDocument(event) {
+      if (submitting || currentUser()?.role !== 'citizen' || $('reqType').value !== 'ترخيص بناء / ترميم') return;
+      const key = event.target.id.slice('reqDocument-'.length), slot = documentSlots.get(key), file = event.target.files?.[0];
+      if (!slot || !file) return;
+      // Retain the new native FileList for required validation, never the old body.
+      const input = event.target;
+      clearDocumentSlot(key,true);
+      const generation = documentGeneration, ticket = slot.generation, auth = authGeneration, token = sharedToken, session = currentUser()?.id;
+      const current = () => generation === documentGeneration && ticket === slot.generation && sharedIsCurrent(auth,token) && session === currentUser()?.id && currentUser()?.role === 'citizen' && currentUser()?.status === 'active' && currentUser()?.approvalStatus !== 'rejected' && $('reqType').value === 'ترخيص بناء / ترميم';
+      const fail = text => {
+        if (!current()) return;
+        slot.document = null; slot.status = text; slot.error = true; input.value = ''; input.setCustomValidity(text); renderBuildingDocuments();
+      };
+      if (!validDocumentName(file.name,file.type)) { fail('اسم أو صيغة الملف غير صالحين. استخدم اسمًا من سطر واحد حتى ١٨٠ حرفًا وامتداد PDF أو JPEG أو PNG مطابقًا للصيغة.'); return; }
+      if (!file.size || file.size > MAX_DOCUMENT_SIZE) { fail('الملف فارغ أو يتجاوز الحد الأقصى: ٢ ميبيبايت لكل ملف.'); return; }
+      slot.status = 'جارٍ قراءة الملف «' + file.name + '»…'; slot.error = false;
+      const reader = new FileReader(); slot.reader = reader;
+      const work = new Promise((resolve,reject) => {
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(sharedError('تعذر قراءة الملف. أعد اختياره أو استبدله بملف صالح.','DOCUMENT_READ_FAILED'));
+        reader.onabort = () => resolve(null);
+        try { reader.readAsDataURL(file); } catch (error) { reject(sharedError('تعذر قراءة الملف. أعد اختياره.','DOCUMENT_READ_FAILED')); }
+      });
+      const task = work.then(data => {
+        if (!current() || data === null) return;
+        const item = {key,name:file.name,mime:file.type,data};
+        if (documentBytes(data,file.type).length !== file.size) throw sharedError('تعذر التحقق من حجم الملف المقروء. أعد اختياره.','INVALID_DOCUMENT');
+        slot.document = item; slot.status = 'جاهز للإرسال: ' + file.name + ' — ' + numberAr(file.size) + ' بايت';
+      }).catch(error => fail(error.message || 'تعذر قراءة الملف. أعد اختياره.')).finally(() => {
+        if (!current()) return;
+        slot.pending = null; slot.reader = null; renderBuildingDocuments();
+      });
+      slot.pending = task; renderBuildingDocuments();
+    }
+    function buildingDocumentsMarkup(request,{downloads = true} = {}) {
+      if (request.type !== 'ترخيص بناء / ترميم') return '';
+      const documents = safeDocumentMetadata(request.documents);
+      if (!documents.length) return '<p class="mt-4 text-xs text-gray-600 leading-7">لا توجد وثائق بناء مرفوعة مسجّلة لهذا الطلب القديم.</p>';
+      return '<section class="mt-4 min-w-0 rounded-xl border border-[#E6C79C] bg-[#F7F4EE] p-4" style="overflow-wrap:anywhere" aria-label="وثائق البناء المرفوعة"><h4 class="font-extrabold text-sm mb-3">وثائق البناء المرفوعة</h4><ul class="space-y-3">' + documents.map(item => `<li class="min-w-0 text-sm"><p class="font-bold">${escapeHtml(BUILDING_DOCUMENTS.find(doc => doc.key === item.key).label)}</p><p dir="auto">${escapeHtml(item.name)}</p><p class="text-xs">${escapeHtml(item.mime)} · ${numberAr(item.size)} بايت</p><p class="text-xs font-bold mt-1">بصمة SHA-256</p><bdi class="block break-all text-xs leading-6">${escapeHtml(item.sha256)}</bdi>${downloads ? `<button type="button" data-action="download-document" data-request="${escapeHtml(request.id)}" data-document-key="${item.key}" data-revision="${request.revision}" class="q-secondary mt-2" style="min-height:44px" aria-label="تنزيل ${escapeHtml(BUILDING_DOCUMENTS.find(doc => doc.key === item.key).label)}">تنزيل الملف</button>` : ''}</li>`).join('') + '</ul></section>';
+    }
+    function clearDocumentDownloads() {
+      documentDownloadGeneration += 1;
+      for (const controller of documentDownloads) controller.abort();
+      documentDownloads.clear();
+      for (const url of privateDownloadURLs) URL.revokeObjectURL(url);
+      privateDownloadURLs.clear();
+    }
+    async function downloadBuildingDocument(id,key,revision,button) {
+      const request = visibleRequests().find(item => item.id === id), metadata = safeDocumentMetadata(request?.documents).find(item => item.key === key);
+      if (!sharedToken || !safeId(id) || request?.type !== 'ترخيص بناء / ترميم' || !metadata || request.revision !== revision) { notice('الوثيقة غير متاحة أو تغير الطلب. حدّث تفاصيله وأعد المحاولة.',true); return; }
+      const generation = authGeneration, token = sharedToken, session = sessionFingerprint(), ticket = documentDownloadGeneration, signature = JSON.stringify(metadata);
+      const current = () => sharedIsCurrent(generation,token) && session === sessionFingerprint() && ticket === documentDownloadGeneration && visibleRequests().some(item => item.id === id && item.revision === revision && JSON.stringify(safeDocumentMetadata(item.documents).find(doc => doc.key === key)) === signature);
+      const controller = new AbortController(), timer = setTimeout(() => controller.abort(),25000), label = button?.textContent;
+      documentDownloads.add(controller);
+      if (button) { button.disabled = true; button.textContent = 'جارٍ التحقق والتنزيل…'; }
+      try {
+        const response = await fetch(sharedBaseURL() + '/api/qarah/requests/' + encodeURIComponent(id) + '/documents/' + key,{method:'GET',cache:'no-store',credentials:'omit',headers:{Accept:metadata.mime,Authorization:'Bearer ' + token},signal:controller.signal});
+        if (!current()) return;
+        if (!response.ok) {
+          if (response.status === 401) { sharedClearSession(); notice('انتهت الجلسة. سجّل الدخول لتنزيل الوثيقة.',true); return; }
+          if (response.status === 403) { void sharedRefresh(); }
+          throw sharedError('تعذر تنزيل الوثيقة أو لا تتوفر صلاحية الوصول إليها.','DOCUMENT_DOWNLOAD_FAILED');
+        }
+        if (response.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== metadata.mime || response.headers.has('Content-Length') && Number(response.headers.get('Content-Length')) !== metadata.size) throw sharedError('نوع الملف أو حجمه لا يطابق البيانات المسجّلة. لم يُنزّل الملف.','DOCUMENT_DOWNLOAD_MISMATCH');
+        const reader = response.body.getReader(), parts = []; let length = 0;
+        while (true) {
+          const {done,value} = await reader.read();
+          if (!current()) { await reader.cancel(); return; }
+          if (done) break;
+          length += value.byteLength;
+          if (length > metadata.size) { await reader.cancel(); throw sharedError('حجم الملف لا يطابق البيانات المسجّلة.','DOCUMENT_DOWNLOAD_MISMATCH'); }
+          parts.push(value);
+        }
+        if (length !== metadata.size) throw sharedError('الملف مبتور أو حجمه غير مطابق. لم يُنزّل الملف.','DOCUMENT_DOWNLOAD_MISMATCH');
+        const bytes = new Uint8Array(length); let offset = 0;
+        for (const part of parts) { bytes.set(part,offset); offset += part.byteLength; }
+        const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(byte => byte.toString(16).padStart(2,'0')).join('');
+        if (!current()) return;
+        if (hash !== metadata.sha256) throw sharedError('بصمة الملف لا تطابق الوثيقة المسجّلة. لم يُنزّل الملف.','DOCUMENT_DOWNLOAD_MISMATCH');
+        const url = URL.createObjectURL(new Blob([bytes],{type:metadata.mime})); privateDownloadURLs.add(url);
+        const link = document.createElement('a'); link.href = url; link.download = metadata.name; link.click();
+        setTimeout(() => { if (privateDownloadURLs.delete(url)) URL.revokeObjectURL(url); },1000);
+      } catch (error) { if (current()) notice(error.code ? error.message : 'تعذر تنزيل الملف. تحقق من الاتصال وأعد المحاولة.',true); }
+      finally { clearTimeout(timer); documentDownloads.delete(controller); if (button?.isConnected && current()) { button.disabled = false; button.textContent = label; } }
     }
     function statusBadge(stage) {
       return stage === 3 ? 'bg-emerald-100 text-emerald-800' : stage === 2 ? 'bg-amber-100 text-amber-800' : stage === 1 ? 'bg-sky-100 text-sky-800' : 'bg-gray-100 text-gray-800';
@@ -936,7 +1137,7 @@
       }
       const images = request.images.filter(validImage);
       box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-gray-100"><div><h3 class="text-lg font-extrabold"><bdi>${escapeHtml(request.id)}</bdi> — ${escapeHtml(requestCategoryLabel(request))}</h3><p class="text-xs text-gray-500">مقدم الطلب: ${escapeHtml(request.name)} | الحي: ${escapeHtml(request.area)} | التاريخ: <bdi>${escapeHtml(request.date)}</bdi></p>${request.sample ? '<p class="text-xs font-bold text-[#B56E45] mt-2">طلب توضيحي لتجربة المنصة</p>' : ''}</div><span class="px-3 py-1 rounded-full text-xs font-bold ${requestBadgeClass(request)}">${escapeHtml(requestStatusLabel(request))}</span></div><ol class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-5">${STAGES.map((label,index) => `<li ${!requestHeld(request) && index === request.stage ? 'aria-current="step"' : ''} class="flex items-center gap-2.5 p-3 rounded-xl border ${!requestHeld(request) && index <= request.stage ? 'border-[#4A7C59]/40 bg-[#F7F4EE]' : 'border-gray-200 bg-white'}"><span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${!requestHeld(request) && index < request.stage ? 'step-done' : !requestHeld(request) && index === request.stage ? 'step-active' : 'step-pending'}">${numberAr(index+1)}</span><span class="text-xs font-bold ${!requestHeld(request) && index <= request.stage ? 'text-[#2B3A32]' : 'text-gray-400'}">${label}<span class="sr-only">${!requestHeld(request) && index < request.stage ? '، مرحلة سابقة' : !requestHeld(request) && index === request.stage ? '، المرحلة الحالية' : '، لم تبدأ بعد'}</span></span></li>`).join('')}</ol><div class="bg-[#F7F4EE] rounded-xl p-4 text-sm space-y-2"><div><span class="font-bold">الوصف:</span> ${escapeHtml(request.desc)}</div><div><span class="font-bold text-[#B56E45]">آخر تحديث مسجّل:</span> ${escapeHtml(request.note)}</div></div>${images.length ? `<div class="mt-4"><p class="text-xs font-bold text-gray-500 mb-2">الصور المرفقة:</p><div class="flex flex-wrap gap-2">${images.map(src => `<img src="${src}" alt="صورة مرفقة بالطلب" class="w-24 h-24 rounded-xl object-cover border" />`).join('')}</div></div>` : ''}`;
-      box.insertAdjacentHTML('beforeend',buildingDetailsMarkup(request));
+      box.insertAdjacentHTML('beforeend',buildingDetailsMarkup(request) + buildingDocumentsMarkup(request));
       appendApprovalRecord(request,box);
     }
     function renderAttachments() {
@@ -1187,7 +1388,8 @@ function accountGuideMarkup(account) {
     }
     function updateSubmissionAccess() {
       const user = currentUser(), allowed = Boolean(user && user.role === 'citizen');
-      $('requestFields').disabled = !allowed;
+      $('requestFields').disabled = !allowed || submitting;
+      renderBuildingDocuments();
       $('submitLoginNotice').classList.toggle('hidden',allowed);
       if (user && !allowed) $('submitLoginNotice').innerHTML = 'تقديم الطلبات مخصص لحساب المواطن. استخدم بوابة الموظفين لمراجعة الطلبات وفق صلاحياتك، أو بدّل إلى حساب مواطن.';
       else if (!user) $('submitLoginNotice').innerHTML = 'سجّل الدخول بحساب مواطن لحفظ الطلب وربطه بحسابك المشترك. <button type="button" onclick="showAuth(\'login\')" class="font-bold text-[#B56E45] underline">تسجيل الدخول</button> أو <button type="button" onclick="showAuth(\'register\')" class="font-bold text-[#B56E45] underline">إنشاء حساب</button>.';
@@ -1249,7 +1451,7 @@ function accountGuideMarkup(account) {
       $('approvalDecision').focus({preventScroll:true});
     }
     function canonicalApproval(request,approval) {
-      return JSON.stringify({request:{id:request.id,ownerId:request.ownerId || null,name:request.name,phone:request.phone || '',type:request.type,...(request.type === 'شكاوى' ? {complaintType:request.complaintType} : {}),area:request.area,desc:request.desc,date:request.date,images:request.images,...(request.type === 'ترخيص بناء / ترميم' && request.buildingDetails ? {buildingDetails:{engineerName:request.buildingDetails.engineerName,engineerPhone:request.buildingDetails.engineerPhone}} : {})},approval:{id:approval.id,signedBy:approval.signedBy,signerName:approval.signerName,role:approval.role,decision:approval.decision,note:approval.note,at:approval.at,delegatedBy:approval.delegatedBy || null,delegation:approval.delegation || null}});
+      return JSON.stringify({request:{id:request.id,ownerId:request.ownerId || null,name:request.name,phone:request.phone || '',type:request.type,...(request.type === 'شكاوى' ? {complaintType:request.complaintType} : {}),area:request.area,desc:request.desc,date:request.date,images:request.images,...(request.type === 'ترخيص بناء / ترميم' && request.buildingDetails ? {buildingDetails:{engineerName:request.buildingDetails.engineerName,engineerPhone:request.buildingDetails.engineerPhone}} : {}),...(request.type === 'ترخيص بناء / ترميم' && Array.isArray(request.documents) && request.documents.length ? {documents:request.documents.map(({key,name,mime,size,sha256}) => ({key,name,mime,size,sha256}))} : {})},approval:{id:approval.id,signedBy:approval.signedBy,signerName:approval.signerName,role:approval.role,decision:approval.decision,note:approval.note,at:approval.at,delegatedBy:approval.delegatedBy || null,delegation:approval.delegation || null}});
     }
     async function contentFingerprint(content) {
       const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(content));
@@ -1301,9 +1503,10 @@ function accountGuideMarkup(account) {
       if (!approval) return;
       const fields = [['رقم الطلب',request.id],['نوع الطلب',requestCategoryLabel(request)],['القرار',approval.decision === 'approve' ? 'موافقة' : 'رفض'],['الموقّع',approval.signerName],['الدور',roleName(approval.role)],['وقت القرار',approval.at],['سبب القرار',approval.note],['بصمة المحتوى',approval.digest]];
       if (request.type === 'ترخيص بناء / ترميم' && request.buildingDetails) fields.push(['اسم المهندس المشرف',request.buildingDetails.engineerName],['رقم هاتف المهندس المشرف',request.buildingDetails.engineerPhone]);
-      const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>منصة قارة الرقمية — إيصال الاعتماد المسجّل — ${escapeHtml(id)}</title><style>body{font-family:Arial,sans-serif;margin:30px auto;padding:20px;max-width:800px;color:#2B3A32;line-height:1.8}h1{border-bottom:3px solid #B56E45;padding-bottom:12px}dl div{border-bottom:1px solid #E6C79C;padding:10px}dt{font-weight:bold}dd{margin:0;overflow-wrap:anywhere}aside{background:#F7F4EE;padding:16px;margin-top:20px}@media print{button{display:none}}</style></head><body><h1>منصة قارة الرقمية — إيصال الاعتماد المسجّل</h1><dl>${fields.map(([label,value]) => `<div><dt>${label}</dt><dd>${label === 'رقم هاتف المهندس المشرف' ? '<bdi dir="ltr">' + escapeHtml(value) + '</bdi>' : escapeHtml(value)}</dd></div>`).join('')}</dl><aside>هذا إيصال لسجل قرار محفوظ في الخادم بعد التحقق من كلمة مرور صاحب الصلاحية. البصمة تفحص مطابقة المحتوى؛ الإيصال ليس توقيعاً رقمياً معتمداً قانونياً أو إثباتاً حكومياً للهوية.</aside><button onclick="window.print()">طباعة الإيصال</button></body></html>`;
+      const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>منصة قارة الرقمية — إيصال الاعتماد المسجّل — ${escapeHtml(id)}</title><style>body{font-family:Arial,sans-serif;margin:30px auto;padding:20px;max-width:800px;color:#2B3A32;line-height:1.8}h1{border-bottom:3px solid #B56E45;padding-bottom:12px}dl div{border-bottom:1px solid #E6C79C;padding:10px}dt{font-weight:bold}dd{margin:0;overflow-wrap:anywhere}aside{background:#F7F4EE;padding:16px;margin-top:20px}@media print{button{display:none}}</style></head><body><h1>منصة قارة الرقمية — إيصال الاعتماد المسجّل</h1><dl>${fields.map(([label,value]) => `<div><dt>${label}</dt><dd>${label === 'رقم هاتف المهندس المشرف' ? '<bdi dir="ltr">' + escapeHtml(value) + '</bdi>' : escapeHtml(value)}</dd></div>`).join('')}</dl>${buildingDocumentsMarkup(request,{downloads:false})}<aside>هذا إيصال لسجل قرار محفوظ في الخادم بعد التحقق من كلمة مرور صاحب الصلاحية. البصمة تفحص مطابقة المحتوى؛ الإيصال ليس توقيعاً رقمياً معتمداً قانونياً أو إثباتاً حكومياً للهوية.</aside><button onclick="window.print()">طباعة الإيصال</button></body></html>`;
       const url = URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
-      const link = document.createElement('a'); link.href = url; link.download = 'approval-' + id + '.html'; link.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
+      privateDownloadURLs.add(url);
+      const link = document.createElement('a'); link.href = url; link.download = 'approval-' + id + '.html'; link.click(); setTimeout(() => { if (privateDownloadURLs.delete(url)) URL.revokeObjectURL(url); },1000);
     }
 
     let selectedPublicService = null;
@@ -1508,7 +1711,12 @@ function validateState(value) {
   return {
     version:3, sessionId:own.id,
     accounts:admin ? value.accounts : value.accounts.filter(account => account.id === own.id),
-    requests:staff ? value.requests.filter(request => !request.sample) : own.role === 'citizen' ? value.requests.filter(request => !request.sample && request.ownerId === own.id) : [],
+    requests:(staff ? value.requests.filter(request => !request.sample) : own.role === 'citizen' ? value.requests.filter(request => !request.sample && request.ownerId === own.id) : []).map(request => {
+      if (!Object.prototype.hasOwnProperty.call(request,'documents')) return request;
+      const {documents,...safe} = request;
+      const metadata = request.type === 'ترخيص بناء / ترميم' ? safeDocumentMetadata(documents) : [];
+      return metadata.length ? {...safe,documents:metadata} : safe;
+    }),
     employees:admin ? value.employees : [], audit:admin ? value.audit : []
   };
 }
@@ -1587,10 +1795,11 @@ async function sharedAPI(path, body, token = sharedToken) {
   } finally { clearTimeout(timer); }
 }
 function resetAccountViews() {
-  clearSharedHistory();
+  clearSharedHistory(); clearDocumentDownloads(); clearBuildingDocuments();
   $('requestForm').reset(); updateComplaintTypeField(); clearAttachments(); submitting = false;
   $('requestForm').querySelector('button[type="submit"]').disabled = false;
   $('reqImages').disabled = false;
+  $('requestForm').querySelector('button[type="submit"]').textContent = 'إرسال الطلب وإصدار الرقم المرجعي';
   $('submitSuccess').innerHTML = ''; delete $('submitSuccess').dataset.request; $('submitSuccess').classList.add('hidden');
   $('trackInput').value = ''; $('trackResult').innerHTML = ''; $('trackResult').classList.add('hidden');
   resetEmployeeForm(); cancelEmployeeDelete(); closeApproval(); closeDelegation();
@@ -1656,11 +1865,14 @@ async function sharedCommand(action, payload, target = {}) {
   if (!sharedToken || !currentUser()) throw sharedError('سجّل الدخول إلى حسابك المشترك أولاً.','LOGIN_REQUIRED');
   if (sharedCommandBusy) throw sharedError('توجد عملية حفظ قيد التنفيذ. انتظر نتيجتها ثم أعد الإجراء.','COMMAND_BUSY');
   const token = sharedToken, generation = authGeneration;
-  const key = JSON.stringify([action,target,payload]);
-  const mutationId = sharedMutationId(key);
   const ticket = ++sharedCommandTicket;
   sharedCommandBusy = true; sharedReadGeneration += 1;
+  let key;
   try {
+    // Document retries retain a digest, never the private body in a Map key.
+    key = Array.isArray(payload.documents) ? action + ':' + await contentFingerprint(JSON.stringify([action,target,payload])) : JSON.stringify([action,target,payload]);
+    if (!sharedIsCurrent(generation,token)) throw sharedError('تغيرت الجلسة أثناء العملية.','STALE_SESSION');
+    const mutationId = sharedMutationId(key);
     const data = await sharedAPI('commands',{action,...target,mutationId,payload},token);
     if (!sharedIsCurrent(generation,token)) throw sharedError('تغيرت الجلسة أثناء العملية.','STALE_SESSION');
     if (!data.result || typeof data.result !== 'object') throw sharedError('لم يُرجع الخادم نتيجة حفظ مؤكدة. حدّث الطلبات قبل إعادة المحاولة.','INVALID_RESPONSE');
@@ -1685,7 +1897,7 @@ function sharedShowFailure(error, id = '') {
   else notice(error.message || SHARED_UNAVAILABLE,true);
 }
 async function sharedAuthenticate(path, payload, formId) {
-  clearSharedHistory();
+  clearSharedHistory(); clearBuildingDocuments(); clearDocumentDownloads();
   const generation = ++authGeneration, tokenBefore = sharedToken, button = $(formId).querySelector('button[type="submit"]');
   button.disabled = true;
   const label = button.textContent; button.textContent = path === 'login' ? 'جارٍ التحقق...' : 'جارٍ إنشاء الحساب المشترك...';
@@ -1898,7 +2110,7 @@ const HISTORY_SCALARS = {
   delegation:['toId','toName','byId','byName','at','note'],
   attachment:['index','type','mediaType','mime','size','bytes','digest','sha256']
 };
-Object.assign(HISTORY_FIELDS,{buildingDetails:'بيانات المهندس المشرف',engineerName:'اسم المهندس المشرف',engineerPhone:'رقم هاتف المهندس المشرف'});
+Object.assign(HISTORY_FIELDS,{documents:'وثائق البناء المرفوعة',key:'نوع الوثيقة',buildingDetails:'بيانات المهندس المشرف',engineerName:'اسم المهندس المشرف',engineerPhone:'رقم هاتف المهندس المشرف'});
 function sharedHistorySafeRecord(value, kind) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const safe = {};
@@ -1915,6 +2127,10 @@ function sharedHistorySafeRecord(value, kind) {
     if (value.type === 'ترخيص بناء / ترميم' && value.buildingDetails && typeof value.buildingDetails === 'object' && !Array.isArray(value.buildingDetails)) {
       safe.buildingDetails = {};
       for (const key of ['engineerName','engineerPhone']) if (Object.prototype.hasOwnProperty.call(value.buildingDetails,key) && typeof value.buildingDetails[key] === 'string') safe.buildingDetails[key] = value.buildingDetails[key];
+    }
+    if (value.type === 'ترخيص بناء / ترميم') {
+      const metadata = safeDocumentMetadata(value.documents);
+      if (metadata.length) safe.documents = metadata;
     }
     for (const key of ['attachments','imageMetadata']) if (Array.isArray(value[key])) safe[key] = value[key].map(item => sharedHistorySafeRecord(item,'attachment')).filter(Boolean);
   }
@@ -1943,6 +2159,7 @@ function sharedHistoryButton(kind, id, name) {
 function sharedHistoryValue(key, value) {
   if (value === null) return 'غير مسجل';
   if (typeof value === 'boolean') return value ? 'نعم' : 'لا';
+  if (key === 'key' && documentSlots.has(value)) return BUILDING_DOCUMENTS.find(item => item.key === value).label;
   if (key === 'role') return roleName(value);
   if (key === 'approvalStatus') return accountApprovalLabel(value);
   if (key === 'status' && ['active','inactive','suspended'].includes(value)) return accountStatusLabel(value);
@@ -2092,6 +2309,8 @@ function sharedRequestPayload(value, {allowLegacy = false} = {}) {
   if (result.type === 'ترخيص بناء / ترميم') {
     const buildingDetails = normalizedBuildingDetails(value.buildingDetails,{allowLegacy});
     if (buildingDetails) result.buildingDetails = buildingDetails;
+    const documents = normalizedBuildingDocuments(value.documents,{allowLegacy});
+    if (documents) result.documents = documents;
   }
   if (result.images.length > MAX_IMAGES || result.images.some(src => !validImage(src))) throw sharedError('المرفقات يجب أن تكون ثلاث صور مدعومة كحد أقصى.','INVALID_IMAGES');
   for (const src of result.images) {
@@ -2103,22 +2322,22 @@ function sharedRequestPayload(value, {allowLegacy = false} = {}) {
 async function submitRequest(event) {
   event.preventDefault(); if (submitting) return;
   $('submitSuccess').classList.add('hidden');
-  const user = currentUser(), authAttempt = authGeneration, imageAttempt = imageGeneration;
+  const user = currentUser(), authAttempt = authGeneration, imageAttempt = imageGeneration, documentAttempt = documentGeneration, documentTickets = [...documentSlots.values()].map(slot => slot.generation).join(',');
   if (!user || user.role !== 'citizen') { notice('تقديم الطلبات يتطلب الدخول إلى حساب مواطن مشترك.',true); return; }
   const fields = {name:$('reqName').value,phone:$('reqPhone').value,type:$('reqType').value,complaintType:$('reqComplaintType').value,area:$('reqArea').value,desc:$('reqDesc').value,...($('reqType').value === 'ترخيص بناء / ترميم' ? {buildingDetails:{engineerName:$('reqEngineerName').value,engineerPhone:$('reqEngineerPhone').value}} : {})};
   const button = $('requestForm').querySelector('button[type="submit"]');
-  submitting = true; button.disabled = true; $('reqImages').disabled = true; button.textContent = 'جارٍ حفظ الطلب في الخادم...';
+  submitting = true; updateSubmissionAccess(); button.disabled = true; $('reqImages').disabled = true; button.textContent = 'جارٍ حفظ الطلب في الخادم...';
   try {
-    await Promise.all([...pendingImages]);
-    if (authAttempt !== authGeneration || imageAttempt !== imageGeneration || currentUser()?.id !== user.id) throw sharedError('تغير الحساب أو المرفقات أثناء العملية.','STALE_SESSION');
-    const payload = sharedRequestPayload({...fields,images:uploadedImages.map(image => image.src)});
+    await Promise.all([...pendingImages,...[...documentSlots.values()].map(slot => slot.pending).filter(Boolean)]);
+    if (authAttempt !== authGeneration || imageAttempt !== imageGeneration || documentAttempt !== documentGeneration || documentTickets !== [...documentSlots.values()].map(slot => slot.generation).join(',') || currentUser()?.id !== user.id) throw sharedError('تغير الحساب أو المرفقات أثناء العملية.','STALE_SESSION');
+    const payload = sharedRequestPayload({...fields,images:uploadedImages.map(image => image.src),...(fields.type === 'ترخيص بناء / ترميم' ? {documents:BUILDING_DOCUMENTS.map(({key}) => documentSlots.get(key).document).filter(Boolean)} : {})});
     const reply = await sharedCommand('submit-request',payload);
     if (!sharedIsCurrent(reply.generation,reply.token)) return;
     const id = reply.result.requestId;
-    $('requestForm').reset(); updateComplaintTypeField(); clearAttachments(); updateSubmissionAccess();
+    $('requestForm').reset(); updateComplaintTypeField(); clearAttachments(); clearBuildingDocuments(); updateSubmissionAccess();
     $('submitSuccess').dataset.request = id; renderSubmissionReceipt();
   } catch (error) { if (authAttempt === authGeneration) sharedShowFailure(error); }
-  finally { if (authAttempt === authGeneration) { submitting = false; button.disabled = false; $('reqImages').disabled = false; button.textContent = 'إرسال الطلب وإصدار الرقم المرجعي'; } }
+  finally { if (authAttempt === authGeneration) { submitting = false; updateSubmissionAccess(); updateBuildingDetailsField(); button.disabled = false; $('reqImages').disabled = false; button.textContent = 'إرسال الطلب وإصدار الرقم المرجعي'; } }
 }
 function renderSubmissionReceipt() {
   const box = $('submitSuccess'), id = box.dataset.request;
@@ -2127,7 +2346,7 @@ function renderSubmissionReceipt() {
   if (!request || currentUser()?.role !== 'citizen') { box.innerHTML = ''; delete box.dataset.request; box.classList.add('hidden'); return; }
   box.classList.remove('hidden');
   box.innerHTML = `<strong>${escapeHtml(requestHeld(request) ? REQUEST_HELD_NOTICE : 'حُفظ طلبك في الخادم المشترك بنجاح.')}</strong><br>الرقم المرجعي: <bdi class="text-base font-extrabold">${escapeHtml(id)}</bdi><p class="mt-2">${escapeHtml(requestCategoryLabel(request))}</p><p class="mt-2 text-xs">${requestHeld(request) ? 'طلبك محفوظ ويمكنك متابعته. يبدأ العمل عليه بعد اعتماد حسابك، دون الحاجة إلى إعادة تقديمه.' : 'يمكنك متابعة هذا الطلب من حسابك على أجهزتك الأخرى، ويظهر للموظفين المعتمدين.'}</p><button type="button" data-action="track" data-request="${escapeHtml(id)}" class="mt-3 underline font-bold">تتبع الطلب الآن</button>`;
-  box.insertAdjacentHTML('beforeend',buildingDetailsMarkup(request));
+  box.insertAdjacentHTML('beforeend',buildingDetailsMarkup(request) + buildingDocumentsMarkup(request));
 }
 async function advanceStage(id, expectedStage, expectedRevision) {
   const request = state.requests.find(item => item.id === id);
@@ -2298,6 +2517,9 @@ async function sharedBoot() {
       if (!button) return;
       if (button.dataset.action === 'full-history') openSharedHistory(button.dataset.historyKind,button.dataset.historyId,button);
       if (button.dataset.action === 'history-track') void sharedHistoryOpenTracker(button.dataset.request);
+      if (button.dataset.action === 'download-document' && !button.disabled) void downloadBuildingDocument(button.dataset.request,button.dataset.documentKey,Number(button.dataset.revision),button);
+      if (button.dataset.action === 'remove-document' && !button.disabled) removeBuildingDocument(button.dataset.document);
+      if (button.dataset.action === 'replace-document' && !button.disabled && !submitting) $('reqDocument-' + button.dataset.document)?.click();
       if (button.dataset.action === 'track') openTracker(button.dataset.request);
       if (button.dataset.action === 'advance') void advanceStage(button.dataset.request,Number(button.dataset.stage),Number(button.dataset.revision));
       if (button.dataset.action === 'approve-citizen') void approveCitizenAccount(button.dataset.account,Number(button.dataset.revision));
@@ -2321,7 +2543,8 @@ async function sharedBoot() {
     $('confirmEmployeeDelete').addEventListener('click',deleteEmployee);
     $('employeeSearch').addEventListener('input',renderDirectory);
     $('reqType').addEventListener('change',updateComplaintTypeField);
-    $('requestForm').addEventListener('reset',() => queueMicrotask(updateComplaintTypeField));
+    $('requestForm').addEventListener('reset',() => { clearBuildingDocuments(); queueMicrotask(updateComplaintTypeField); });
+    for (const {key} of BUILDING_DOCUMENTS) $('reqDocument-' + key).addEventListener('change',selectBuildingDocument);
     for (const id of ['officerSearch','officerCategory','officerActivation']) $(id).addEventListener(id === 'officerSearch' ? 'input' : 'change',renderOfficer);
     $('reqImages').addEventListener('change',selectImages);
     $('requestForm').addEventListener('submit',submitRequest);
